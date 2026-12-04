@@ -121,3 +121,14 @@ export function toAgreement(l: any): Agreement {
 /** Text colour for a date: red only when it needs action within 30 days (or has passed), amber to 90 days. */
 export const urgencyColor = (d: number | null, amberTo = 90) =>
   d == null ? '#374151' : d <= 30 ? '#b91c1c' : d <= amberTo ? '#b45309' : '#374151';
+
+/** Download agreements as a CSV file, in the order given. */
+export function downloadAgreementsCsv(list: Agreement[], fileName = 'license-tracker.csv') {
+  const cols = ['License ID', 'Location', 'Operator', 'Type', 'Seats', 'Cost per month (USD)', 'Rate vs market', 'Term end', 'Notice period', 'Notice date'];
+  const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = list.map((a) => [a.id, a.place, a.operator, a.type, a.seats ?? '', a.cost, a.rec.marketRateComparison ?? '', a.termEnd ?? 'Rolling', a.rec.notificationPeriod ?? '', a.noticeDate ?? ''].map(esc).join(','));
+  const url = URL.createObjectURL(new Blob([[cols.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv' }));
+  const link = document.createElement('a');
+  link.href = url; link.download = fileName; link.click();
+  URL.revokeObjectURL(url);
+}

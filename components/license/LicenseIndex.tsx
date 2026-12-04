@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { DollarSign, CalendarClock, Users, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { DollarSign, CalendarClock, Users, ArrowUp, ArrowUpDown, Download } from 'lucide-react';
 import { FootprintMap } from './FootprintMap';
 import {
-  Agreement, BUCKET, GROUP_COLOR, Group, money, typeBadge, urgencyColor, fmtShort,
+  Agreement, BUCKET, GROUP_COLOR, Group, money, typeBadge, urgencyColor, fmtShort, downloadAgreementsCsv,
 } from './agreements';
 
 // License Tracker portfolio index: overview, footprint, dates to track, all agreements.
@@ -395,6 +395,11 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate, renderCol
               {ops.map(o => <option key={o} value={o}>{o}</option>)}
             </select>
             {any && <button type="button" onClick={clear} style={{ height: 34, padding: '0 8px', border: 0, background: 'transparent', color: C.ls500, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>Clear filters</button>}
+            <button type="button" onClick={() => downloadAgreementsCsv(rows, any ? 'license-table-filtered.csv' : 'license-table.csv')} disabled={rows.length === 0}
+              title={any ? `Download the ${rows.length} agreements shown` : 'Download all agreements'} className="hover:bg-gray-50"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 34, padding: '0 12px', borderRadius: 10, border: '1px solid #d1d5db', background: '#fff', color: C.text, fontSize: 13, fontWeight: 500, cursor: rows.length ? 'pointer' : 'not-allowed', opacity: rows.length ? 1 : 0.5, fontFamily: 'inherit', whiteSpace: 'nowrap' }}>
+              <Download size={15} />Download CSV
+            </button>
           </div>
         </div>
         <div style={{ overflowX: 'auto' }}>

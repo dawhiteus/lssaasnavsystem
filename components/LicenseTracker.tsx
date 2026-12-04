@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Upload, Download, Plus, FileText } from 'lucide-react';
 import { StatusBadge } from './wm/ds';
 import { LicenseIndex } from './license/LicenseIndex';
-import { toAgreement, type Agreement } from './license/agreements';
+import { toAgreement, type Agreement, downloadAgreementsCsv } from './license/agreements';
 import { UploadLicenseModal } from './UploadLicenseModal';
 import { LicenseDetailModal } from './LicenseDetailModal';
 import { AddLicenseModal } from './AddLicenseModal';
@@ -374,15 +374,7 @@ export function LicenseTracker({
 
   const agreements = licenses.filter((l) => l.status !== 'Archived').map(toAgreement);
 
-  const exportCsv = () => {
-    const cols = ['License ID', 'Location', 'Operator', 'Type', 'Seats', 'Cost per month (USD)', 'Rate vs market', 'Term end', 'Notice period', 'Notice date'];
-    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const lines = agreements.map((a) => [a.id, a.place, a.operator, a.type, a.seats ?? '', a.cost, a.rec.marketRateComparison ?? '', a.termEnd ?? 'Rolling', a.rec.notificationPeriod ?? '', a.noticeDate ?? ''].map(esc).join(','));
-    const url = URL.createObjectURL(new Blob([[cols.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv' }));
-    const link = document.createElement('a');
-    link.href = url; link.download = 'license-tracker.csv'; link.click();
-    URL.revokeObjectURL(url);
-  };
+  const exportCsv = () => downloadAgreementsCsv(agreements);
 
   const renderRate = (a: Agreement) => {
     if (a.rvm == null) return <span style={{ color: '#9ca3af' }}>—</span>;
