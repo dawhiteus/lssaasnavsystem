@@ -140,7 +140,7 @@ function Overview({ list, onDates }: { list: Agreement[]; onDates: () => void })
 }
 
 // ─── Footprint ───────────────────────────────────────────────────────────────
-function Footprint({ list, onAll }: { list: Agreement[]; onAll: () => void }) {
+function Footprint({ list, onAll, onOpen }: { list: Agreement[]; onAll: () => void; onOpen: (rec: any) => void }) {
   const [view, setView] = useState<'us' | 'world'>('us');
   const us = list.filter(a => !a.intl);
   const usCities = new Set(us.map(a => a.city)).size;
@@ -160,7 +160,7 @@ function Footprint({ list, onAll }: { list: Agreement[]; onAll: () => void }) {
             </div>
             <Toggle aria="Map view" value={view} onChange={setView} options={[{ v: 'us', l: 'United States' }, { v: 'world', l: 'Global' }]} />
           </div>
-          <FootprintMap agreements={list} view={view} onView={setView} />
+          <FootprintMap agreements={list} view={view} onView={setView} onOpen={onOpen} />
         </div>
         <aside aria-labelledby="rk-h" style={{ flex: '1 1 300px', maxWidth: '100%', borderLeft: `1px solid ${C.border}`, padding: '22px 24px 20px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
           <h3 id="rk-h" style={{ margin: 0, fontSize: 15, fontWeight: 600, color: C.heading }}>Locations by cost</h3>
@@ -469,7 +469,7 @@ export function LicenseIndex({ agreements, onOpen, renderActions, renderRate, re
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 28, fontSize: 13, color: C.text, fontVariantNumeric: 'tabular-nums' }}>
       <Overview list={agreements} onDates={() => go(datesRef)} />
-      <Footprint list={agreements} onAll={() => go(tableRef)} />
+      <Footprint list={agreements} onAll={() => go(tableRef)} onOpen={onOpen} />
       <DatesToTrack list={agreements} anchor={datesRef} />
       <Agreements list={agreements} anchor={tableRef} onOpen={onOpen} renderActions={renderActions} renderRate={renderRate} renderCollection={renderCollection} />
     </div>

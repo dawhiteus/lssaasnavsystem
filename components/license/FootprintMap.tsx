@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
-import { Agreement, BUCKET, BUCKET_ORDER, Bucket, money } from './agreements';
+import { Agreement, BUCKET, BUCKET_ORDER, Bucket, money, fmtDate, relDays, typeBadge } from './agreements';
 
 // Map shapes load once per session from the same CDN the Workplace Manager map uses.
 const SRC = {
@@ -16,10 +16,68 @@ const W = 960;
 const H = { us: 560, world: 560 };
 const RANK: Record<Bucket, number> = { now: 0, d90: 1, m6: 2, m12: 3, none: 4 };
 
-interface Props { agreements: Agreement[]; view: 'us' | 'world'; onView: (v: 'us' | 'world') => void }
+interface Props { agreements: Agreement[]; view: 'us' | 'world'; onView: (v: 'us' | 'world') => void; onOpen?: (rec: any) => void }
+// ─── Tooltip ─────────────────────────────────────────────────────────────────
 
-export function FootprintMap({ agreements, view, onView }: Props) {
+/** The one thing to know about a location: its most urgent decision, else its rate, else that it rolls. */
+function insight(list: Agreement[]): { text: string; tone: [string, string] } {
+  const dated = list.filter(a => a.ndD != null).sort((a, b) => (a.ndD as number) - (b.ndD as number));
+  const a = dated[0];
+  const red: [string, string] = ['#fef2f2', '#b91c1c'], amber: [string, string] = ['#fffbeb', '#b45309'], blue: [string, string] = ['#e6f1f8', '#004d7d'], grey: [string, string] = ['#f3f4f6', '#475569'];
+  if (a && (a.ndD as number) < 0) return { text: `Renewal decision overdue · notice date passed ${relDays(a.ndD as number)}`, tone: red };
+  if (a && (a.ndD as number) <= 30) return { text: `Renewal decision due ${relDays(a.ndD as number)}`, tone: red };
+  if (a && (a.ndD as number) <= 90) return { text: `Renewal decision due ${relDays(a.ndD as number)}`, tone: amber };
+  const high = list.filter(x => (x.rvm ?? 0) >= 10).sort((x, y) => (y.rvm as number) - (x.rvm as number))[0];
+  if (high) return { text: `Paying ${high.rvm}% above market`, tone: amber };
+  if (a) return { text: `Next decision ${fmtDate(a.noticeDate as string)}`, tone: blue };
+  return { text: 'Rolling agreements · no decision date', tone: grey };
+}
+
+function Tip({ city, list, x, y }: { city: string; list: Agreement[]; x: number; y: number }) {
+  const total = list.reduce((s, a) => s + a.cost, 0);
+  const seats = list.reduce((s, a) => s + (a.seats ?? 0), 0);
+  const ins = insight(list);
+  const high = list.filter(a => (a.rvm ?? 0) >= 10).sort((a, b) => (b.rvm as number) - (a.rvm as number))[0];
+  const rows = list.slice().sort((a, b) => b.cost - a.cost);
+  const right = x > 0.6, below = y < 0.32;
+  return (
+    <div role="tooltip" style={{
+      position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, zIndex: 5, width: 330, pointerEvents: 'none',
+      transform: `translate(${right ? 'calc(-100% - 16px)' : '16px'}, ${below ? '8px' : 'calc(-100% - 8px)'})`,
+      background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, boxShadow: '0 8px 24px rgba(0,34,56,0.14)', padding: '12px 14px', fontSize: 12, color: '#374151',
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+        <span style={{ fontSize: 14, fontWeight: 700, color: '#002238' }}>{rows[0].place}</span>
+        <span style={{ fontWeight: 700, color: '#002238', whiteSpace: 'nowrap' }}>{money(total)}<span style={{ fontWeight: 400, color: '#6b7280' }}>/mo</span></span>
+      </div>
+      <div style={{ color: '#6b7280', marginTop: 1 }}>{list.length} agreement{list.length > 1 ? 's' : ''}{seats ? ` · ${seats} seats` : ''}</div>
+      <div style={{ marginTop: 8, padding: '5px 8px', borderRadius: 8, background: ins.tone[0], color: ins.tone[1], fontWeight: 600 }}>{ins.text}</div>
+      {high && !ins.text.includes('market') && (
+        <div style={{ marginTop: 4, padding: '5px 8px', borderRadius: 8, background: '#fffbeb', color: '#b45309', fontWeight: 600 }}>Paying {high.rvm}% above market</div>
+      )}
+      <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        {rows.slice(0, 3).map(a => (
+          <li key={a.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0 8px' }}>
+            <span style={{ fontWeight: 600, color: '#002238', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.operator}</span>
+            <span style={{ fontWeight: 600, color: '#002238' }}>{money(a.cost)}</span>
+            <span style={{ color: '#6b7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{typeBadge(a.type).label}{a.rvm != null ? ` · ${a.rvm > 0 ? '+' : ''}${a.rvm}% vs market` : ''}</span>
+            <span style={{ color: '#6b7280', textAlign: 'right', whiteSpace: 'nowrap' }}>{a.noticeDate ? `Notice ${fmtDate(a.noticeDate)}` : 'Rolling'}</span>
+          </li>
+        ))}
+        {rows.length > 3 && <li style={{ color: '#6b7280' }}>+{rows.length - 3} more</li>}
+      </ul>
+      <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid #f3f4f6', color: '#005b94', fontWeight: 600 }}>
+        Click to open {list.length > 1 ? 'the most urgent license' : 'the license'} →
+      </div>
+    </div>
+  );
+}
+
+
+export function FootprintMap({ agreements, view, onView, onOpen }: Props) {
   const [topo, setTopo] = useState<{ us?: any; world?: any }>({});
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => setActive(null), [view]);
   useEffect(() => {
     let live = true;
     load(view).then(t => live && setTopo(p => ({ ...p, [view]: t }))).catch(() => {});
@@ -54,14 +112,14 @@ export function FootprintMap({ agreements, view, onView }: Props) {
   // One marker per city: summed cost, most urgent notice date.
   const markers = useMemo(() => {
     if (!geo) return [];
-    const by = new Map<string, { city: string; cost: number; bucket: Bucket; n: number; xy: [number, number] }>();
+    const by = new Map<string, { city: string; cost: number; bucket: Bucket; n: number; xy: [number, number]; list: Agreement[] }>();
     agreements.forEach(a => {
       if (!a.coords || (view === 'us' && a.intl)) return;
       const xy = geo.projection(a.coords) as [number, number] | null;
       if (!xy) return;
       const m = by.get(a.city);
-      if (m) { m.cost += a.cost; m.n += 1; if (RANK[a.bucket] < RANK[m.bucket]) m.bucket = a.bucket; }
-      else by.set(a.city, { city: a.city, cost: a.cost, bucket: a.bucket, n: 1, xy });
+      if (m) { m.cost += a.cost; m.n += 1; m.list.push(a); if (RANK[a.bucket] < RANK[m.bucket]) m.bucket = a.bucket; }
+      else by.set(a.city, { city: a.city, cost: a.cost, bucket: a.bucket, n: 1, xy, list: [a] });
     });
     return Array.from(by.values()).sort((a, b) => b.cost - a.cost || RANK[b.bucket] - RANK[a.bucket]);
   }, [agreements, geo, view]);
@@ -105,11 +163,22 @@ export function FootprintMap({ agreements, view, onView }: Props) {
         )}
         {markers.slice().reverse().map(m => {
           const r = Math.max(5, 4 + Math.sqrt(m.cost) * scale);
+          const on = active === m.city;
+          // Click opens the most urgent agreement here: soonest notice date first, then the costliest.
+          const target = m.list.slice().sort((a, b) => (a.ndD ?? 1e9) - (b.ndD ?? 1e9) || b.cost - a.cost)[0];
           return (
-            <g key={m.city}>
-              <circle cx={m.xy[0]} cy={m.xy[1]} r={r} fill={BUCKET[m.bucket].dot} fillOpacity={0.92} stroke="#ffffff" strokeWidth={2}>
-                <title>{`${m.city} · ${money(m.cost)} per month · ${m.n} agreement${m.n > 1 ? 's' : ''} · notice ${BUCKET[m.bucket].label.toLowerCase()}`}</title>
-              </circle>
+            <g key={m.city} tabIndex={0} role="button"
+              aria-label={`${m.city}: ${money(m.cost)} per month, ${m.n} agreement${m.n > 1 ? 's' : ''}. ${insight(m.list).text}. Open license.`}
+              onMouseEnter={() => setActive(m.city)} onMouseLeave={() => setActive(a => (a === m.city ? null : a))}
+              onFocus={() => setActive(m.city)} onBlur={() => setActive(a => (a === m.city ? null : a))}
+              onClick={() => onOpen?.(target.rec)}
+              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen?.(target.rec); } }}
+              style={{ cursor: onOpen ? 'pointer' : 'default', outline: 'none' }}>
+              <circle cx={m.xy[0]} cy={m.xy[1]} r={Math.max(r, 12)} fill="transparent" />
+              {on && <circle cx={m.xy[0]} cy={m.xy[1]} r={r + 6} fill={BUCKET[m.bucket].dot} fillOpacity={0.18} />}
+              <circle cx={m.xy[0]} cy={m.xy[1]} r={r} fill={BUCKET[m.bucket].dot}
+                fillOpacity={active && !on ? 0.45 : 0.92} stroke={on ? '#002238' : '#ffffff'} strokeWidth={on ? 2.5 : 2}
+                style={{ transition: 'fill-opacity 120ms' }} />
             </g>
           );
         })}
@@ -118,6 +187,11 @@ export function FootprintMap({ agreements, view, onView }: Props) {
             stroke="#f6f8fa" strokeWidth={4} paintOrder="stroke" style={{ fontFamily: 'Inter, sans-serif', pointerEvents: 'none' }}>{l.city}</text>
         ))}
       </svg>
+
+      {(() => {
+        const m = markers.find(x => x.city === active);
+        return m ? <Tip city={m.city} list={m.list} x={m.xy[0] / W} y={m.xy[1] / h} /> : null;
+      })()}
 
       {usAnchor && usCount > 0 && (
         <button type="button" onClick={() => onView('us')}
