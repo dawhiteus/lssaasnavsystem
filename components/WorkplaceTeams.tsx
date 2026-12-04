@@ -22,6 +22,8 @@ interface Team {
   name: string;
   owner: string;
   members: TeamMember[];
+  /** Members not listed here (the team sizes on the Workplace Manager dashboard). */
+  unlisted?: number;
 }
 
 type TabId = 'members' | 'general' | 'permissions' | 'communications' | 'reports';
@@ -34,35 +36,91 @@ const MOCK_TEAMS: Team[] = [
   {
     id: '1',
     name: 'License Tracker – Admins',
-    owner: 'matt@liquidspace.com',
+    owner: 'darren.toshi@teltech.com',
     members: [
-      { id: '1', name: 'Darren Toshi', email: 'darren.toshi@teltech.com', created: '01/15/2018', notes: '', homeBase: 'Chicago, IL', status: 'Active' },
-      { id: '2', name: 'Drew Maclean', email: 'drew.maclean@teltech.com', created: '11/20/2025', notes: '', homeBase: 'New York, NY', status: 'Active' },
+      { id: '1', name: 'Darren Toshi', email: 'darren.toshi@teltech.com', created: '01/15/2018', notes: 'Owns renewal decisions', homeBase: 'Chicago, IL', status: 'Active' },
+      { id: '2', name: 'Drew Maclean', email: 'drew.maclean@teltech.com', created: '11/20/2025', notes: 'Owns payments and setup', homeBase: 'New York, NY', status: 'Active' },
     ],
   },
   {
     id: '2',
-    name: 'EMEA',
-    owner: 'sarah@liquidspace.com',
+    name: 'Tel Tech Enterprise',
+    owner: 'dana.ortiz@teltech.com',
+    unlisted: 858,
     members: [
-      { id: '3', name: 'James Whitfield', email: 'james.w@teltech.com', created: '03/10/2023', notes: '', homeBase: 'London, UK', status: 'Active' },
-      { id: '4', name: 'Sophie Müller', email: 'sophie.m@teltech.com', created: '05/22/2023', notes: '', homeBase: 'Berlin, DE', status: 'Active' },
-      { id: '5', name: 'Luca Ferrari', email: 'luca.f@teltech.com', created: '07/01/2024', notes: '', homeBase: 'Milan, IT', status: 'Active' },
-      { id: '6', name: 'Elena Rossi', email: 'elena.r@teltech.com', created: '09/15/2024', notes: '', homeBase: 'Rome, IT', status: 'Inactive' },
+      { id: '3', name: 'Dana Ortiz', email: 'dana.ortiz@teltech.com', created: '06/02/2019', notes: '', homeBase: 'New York, NY', status: 'Active' },
+      { id: '4', name: 'Jamie Chen', email: 'jamie.chen@teltech.com', created: '03/18/2021', notes: '', homeBase: 'Austin, TX', status: 'Active' },
     ],
   },
   {
     id: '3',
     name: 'Engineering',
-    owner: 'dev-lead@liquidspace.com',
+    owner: 'raj.mehta@teltech.com',
+    unlisted: 409,
     members: [
-      { id: '7', name: 'Priya Kapoor', email: 'priya.k@liquidspace.com', created: '02/14/2022', notes: 'Senior engineer', homeBase: 'Austin, TX', status: 'Active' },
-      { id: '8', name: 'Marcus Chen', email: 'marcus.c@liquidspace.com', created: '04/30/2023', notes: '', homeBase: 'Seattle, WA', status: 'Active' },
-      { id: '9', name: 'Aisha Okonkwo', email: 'aisha.o@liquidspace.com', created: '11/01/2024', notes: '', homeBase: 'Atlanta, GA', status: 'Active' },
+      { id: '5', name: 'Raj Mehta', email: 'raj.mehta@teltech.com', created: '02/14/2020', notes: 'Team owner', homeBase: 'Austin, TX', status: 'Active' },
+      { id: '6', name: 'Alex Morgan', email: 'alex.morgan@teltech.com', created: '04/30/2022', notes: '', homeBase: 'Seattle, WA', status: 'Active' },
+      { id: '7', name: 'Priya Sharma', email: 'priya.sharma@teltech.com', created: '11/01/2023', notes: '', homeBase: 'San Francisco, CA', status: 'Active' },
     ],
   },
   {
     id: '4',
+    name: 'Finance & Risk',
+    owner: 'casey.nguyen@teltech.com',
+    unlisted: 169,
+    members: [
+      { id: '8', name: 'Casey Nguyen', email: 'casey.nguyen@teltech.com', created: '09/12/2021', notes: '', homeBase: 'Chicago, IL', status: 'Active' },
+    ],
+  },
+  {
+    id: '5',
+    name: 'Legal & Compliance',
+    owner: 'taylor.brooks@teltech.com',
+    unlisted: 51,
+    members: [
+      { id: '9', name: 'Taylor Brooks', email: 'taylor.brooks@teltech.com', created: '05/03/2020', notes: '', homeBase: 'Washington, DC', status: 'Active' },
+    ],
+  },
+  {
+    id: '6',
+    name: 'People & Culture',
+    owner: 'maya.ellis@teltech.com',
+    unlisted: 117,
+    members: [
+      { id: '10', name: 'Maya Ellis', email: 'maya.ellis@teltech.com', created: '08/21/2022', notes: '', homeBase: 'Atlanta, GA', status: 'Active' },
+    ],
+  },
+  {
+    id: '7',
+    name: 'Marketing',
+    owner: 'alex.rivera@teltech.com',
+    unlisted: 144,
+    members: [
+      { id: '11', name: 'Alex Rivera', email: 'alex.rivera@teltech.com', created: '01/09/2023', notes: '', homeBase: 'Los Angeles, CA', status: 'Active' },
+    ],
+  },
+  {
+    id: '8',
+    name: 'Sales',
+    owner: 'james.walker@teltech.com',
+    unlisted: 180,
+    members: [
+      { id: '12', name: 'James Walker', email: 'james.walker@teltech.com', created: '07/15/2021', notes: '', homeBase: 'Boston, MA', status: 'Active' },
+      { id: '13', name: 'James Whitfield', email: 'james.whitfield@teltech.com', created: '03/10/2023', notes: '', homeBase: 'London, UK', status: 'Active' },
+      { id: '14', name: 'Sam Patel', email: 'sam.patel@teltech.com', created: '02/27/2024', notes: '', homeBase: 'Dallas, TX', status: 'Active' },
+    ],
+  },
+  {
+    id: '9',
+    name: 'Product & Design',
+    owner: 'jordan.kim@teltech.com',
+    unlisted: 99,
+    members: [
+      { id: '15', name: 'Jordan Kim', email: 'jordan.kim@teltech.com', created: '10/04/2022', notes: '', homeBase: 'San Francisco, CA', status: 'Active' },
+    ],
+  },
+  {
+    id: '10',
     name: 'Domain Unassigned',
     owner: '',
     members: [],
@@ -424,7 +482,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                   </span>
                 </div>
                 <span style={{ fontSize: 11, fontFamily: 'Inter, sans-serif', color: '#9CA3AF', flexShrink: 0, marginLeft: 6, backgroundColor: '#F3F4F6', padding: '2px 7px', borderRadius: 20 }}>
-                  {team.members.length}
+                  {(team.members.length + (team.unlisted ?? 0)).toLocaleString()}
                 </span>
               </button>
             ))}
@@ -538,7 +596,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                   </Table>
 
                   <p style={{ marginTop: 12, fontSize: 13, color: '#9CA3AF', fontFamily: 'Inter, sans-serif' }}>
-                    Showing {visibleMembers.length} of {selectedTeam.members.length} member{selectedTeam.members.length !== 1 ? 's' : ''}
+                    Showing {visibleMembers.length} of {(selectedTeam.members.length + (selectedTeam.unlisted ?? 0)).toLocaleString()} member{selectedTeam.members.length + (selectedTeam.unlisted ?? 0) !== 1 ? 's' : ''}
                   </p>
                 </div>
               )}

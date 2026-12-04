@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
+import { ACTIVITY_TEAMS, dateRanges, shiftDeep, shiftText, longDate, monthLabels, reservationsByMonth } from './data/teltechActivity';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Activity, ChevronDown, MoreHorizontal, Search, Star } from 'lucide-react';
 import {
@@ -9,57 +10,58 @@ import { toast } from './ui/toast';
 
 // ─── Mock data ────────────────────────────────────────────────────────────────
 
+const L = monthLabels(13);
 const CHART_DATA = [
-  { month: 'Jul 25', reviews: 26 },
-  { month: 'Aug 25', reviews: 32 },
-  { month: 'Sep 25', reviews: 43 },
-  { month: 'Oct 25', reviews: 20 },
-  { month: 'Nov 25', reviews: 22 },
-  { month: 'Dec 25', reviews: 26 },
-  { month: 'Jan 26', reviews: 30 },
-  { month: 'Feb 26', reviews: 21 },
-  { month: 'Mar 26', reviews: 13 },
-  { month: 'Apr 26', reviews: 15 },
-  { month: 'May 26', reviews: 28 },
-  { month: 'Jun 26', reviews: 40 },
-  { month: 'Jul 26', reviews: 20 },
+  { month: L[0], reviews: 26 },
+  { month: L[1], reviews: 32 },
+  { month: L[2], reviews: 43 },
+  { month: L[3], reviews: 20 },
+  { month: L[4], reviews: 22 },
+  { month: L[5], reviews: 26 },
+  { month: L[6], reviews: 30 },
+  { month: L[7], reviews: 21 },
+  { month: L[8], reviews: 13 },
+  { month: L[9], reviews: 15 },
+  { month: L[10], reviews: 28 },
+  { month: L[11], reviews: 40 },
+  { month: L[12], reviews: 20 },
 ];
 
-const REVIEWS = [
+const REVIEWS = shiftDeep([
   {
-    id:'1', date:'07/02/2026', member:'Maite Cirauqui Diaz', memberEmail:'maite.cirauquidiaz@teltech.com', team:'50+ Mile Members (Global)',
+    id:'1', date:'07/02/2026', member:'Maite Cirauqui Diaz', memberEmail:'maite.cirauquidiaz@teltech.com', team:'Sales',
     venue:'Regus | Madrid Jose Abascal 41 – Day Desk', venueAddress:'Madrid, MD, ES', rating:5,
     comment:'Good space and very quick to confirm',
     reservationDate:'Tue, Jun 23, 2026 from 10:00 AM – 3:00 PM RDT', createdDate:'Thu, Jul 2, 2026 2:19 AM', source:'SYS',
   },
   {
-    id:'2', date:'07/02/2026', member:'Monica May', memberEmail:'monica.may@teltech.com', team:'50+ Mile Members (Global)',
+    id:'2', date:'07/02/2026', member:'Monica May', memberEmail:'monica.may@teltech.com', team:'Sales',
     venue:'Trick Hat Workway – Day Pass: Open Desk', venueAddress:'Austin, TX, US', rating:5,
     comment:"Really enjoyed this space! The amenities and snacks available were great; since this place is right next to the town lake trail, a wonderful perk is that they have a shower; you can get some exercise, rinse off and have a full work day undisrupted.",
     reservationDate:'Mon, Jun 30, 2026 from 8:00 AM – 5:00 PM CDT', createdDate:'Thu, Jul 2, 2026 9:14 AM', source:'SYS',
   },
   {
-    id:'3', date:'07/01/2026', member:'Jordan Meeker', memberEmail:'jordan.meeker@teltech.com', team:'Los Angeles Metro Area',
+    id:'3', date:'07/01/2026', member:'Jordan Meeker', memberEmail:'jordan.meeker@teltech.com', team:'Marketing',
     venue:'BLANKSPACES Venice – WorkCafé Desk', venueAddress:'Los Angeles, CA, US', rating:5,
     comment:'Great spot, easy to book and very comfortable.',
     reservationDate:'Fri, Jun 27, 2026 from 9:00 AM – 5:00 PM PDT', createdDate:'Wed, Jul 1, 2026 8:00 AM', source:'SYS',
   },
   {
-    id:'4', date:'06/30/2026', member:'Tyler Brooks', memberEmail:'tyler.brooks@teltech.com', team:'New York Metro Area',
+    id:'4', date:'06/30/2026', member:'Tyler Brooks', memberEmail:'tyler.brooks@teltech.com', team:'Tel Tech Enterprise',
     venue:'Industrious | Bryant Park – Private Office', venueAddress:'New York, NY, US', rating:4,
     comment:'Nice office with a great view. Could use more natural light but overall solid.',
     reservationDate:'Mon, Jun 23, 2026 from 9:00 AM – 6:00 PM EDT', createdDate:'Mon, Jun 30, 2026 10:30 AM', source:'SYS',
   },
   {
-    id:'5', date:'06/28/2026', member:'Maria Chen', memberEmail:'maria.chen@teltech.com', team:'Chicago Metro Area',
+    id:'5', date:'06/28/2026', member:'Maria Chen', memberEmail:'maria.chen@teltech.com', team:'Finance & Risk',
     venue:'WeWork | 1 N Dearborn – Hot Desk', venueAddress:'Chicago, IL, US', rating:4,
     comment:'Good location downtown. The space was clean and well organized.',
     reservationDate:'Thu, Jun 26, 2026 from 8:00 AM – 4:00 PM CDT', createdDate:'Sat, Jun 28, 2026 7:45 AM', source:'SYS',
   },
-];
+]);
 
-const TEAMS = ['All Teams', 'Los Angeles Metro Area', '50+ Mile Members (Global)', 'Chicago Metro Area', 'New York Metro Area', 'Bay Area', 'Seattle Metro Area'];
-const DATE_RANGES = ['July 1, 2026 – July 31, 2026', 'June 1, 2026 – June 30, 2026', 'Q2 2026 (Apr–Jun)', 'Last 12 months'];
+const TEAMS = ACTIVITY_TEAMS;
+const DATE_RANGES = dateRanges();
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
 
@@ -222,7 +224,7 @@ interface WorkplaceReviewsProps {
 
 export function WorkplaceReviews({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: WorkplaceReviewsProps) {
   const [selectedTeam, setSelectedTeam] = useState('All Teams');
-  const [selectedDate, setSelectedDate] = useState('July 1, 2026 – July 31, 2026');
+  const [selectedDate, setSelectedDate] = useState(DATE_RANGES[0]);
   const [searchValue, setSearchValue] = useState('');
   const [detailReview, setDetailReview] = useState<typeof REVIEWS[0] | null>(null);
 

@@ -7,8 +7,9 @@ import { Star, ArrowUpRight, ArrowDownRight, Minus, Search, LayoutDashboard, Arr
 import { T, Card, Section, CardHead, Badge, FilterButton, btn, th, td, Bar as Progress, axisTick, tooltipStyle, NUM, FONT } from './wm/ds';
 import { PageHeader } from './PageHeader';
 import USActivityHeatmap from './USActivityHeatmap';
-import rawMetros from './data/allstate-metros.json';
+import rawMetros from './data/teltech-metros.json';
 import { DataAssistant } from './DataAssistant';
+import { MONTHLY_RES } from './data/teltechActivity';
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
 
@@ -22,95 +23,49 @@ const C = {
   primary: T.ls500,
 };
 
-// ─── Real Allstate data (seeded from HourlyDailyReservations.parquet) ─────────
+// ─── Tel Tech on-demand activity, last 12 months, by metro ────────────────────
+// Every figure on this page derives from these metros and the team tables below, so the cards agree.
 
-const ALLSTATE_METROS = rawMetros as Array<{
-  city: string; state: string; reservations: number; total_spend: number; venues: number; members: number;
+const METROS = rawMetros as Array<{
+  city: string; state: string; lat: number; lon: number; reservations: number; total_spend: number; venues: number; members: number;
 }>;
 
-const TOTAL_RESERVATIONS = ALLSTATE_METROS.reduce((s, m) => s + m.reservations, 0);
-const TOTAL_SPEND        = ALLSTATE_METROS.reduce((s, m) => s + m.total_spend,  0);
-const TOTAL_VENUES       = ALLSTATE_METROS.reduce((s, m) => s + m.venues,       0);
-const TOTAL_MEMBERS      = ALLSTATE_METROS.reduce((s, m) => s + m.members,      0);
+const TOTAL_RESERVATIONS = METROS.reduce((s, m) => s + m.reservations, 0);
+const TOTAL_SPEND        = METROS.reduce((s, m) => s + m.total_spend,  0);
+const TOTAL_VENUES       = METROS.reduce((s, m) => s + m.venues,       0);
+/** Employees who booked in the last 12 months (= Engagement · Active). */
+const TOTAL_MEMBERS      = METROS.reduce((s, m) => s + m.members,      0);
 const AVG_COST_PER_RES   = Math.round(TOTAL_SPEND / TOTAL_RESERVATIONS);
 
-// Lat/lon lookup for the top Allstate metros (Albers-compatible coordinates)
-const METRO_LATLON: Record<string, [number, number]> = {
-  'Atlanta-GA':           [33.75, -84.39],
-  'New York-NY':          [40.71, -74.00],
-  'Columbia-MD':          [39.20, -76.86],
-  'Tampa-FL':             [27.94, -82.46],
-  'Los Angeles-CA':       [34.05, -118.24],
-  'Pleasanton-CA':        [37.66, -121.87],
-  'Austin-TX':            [30.27,  -97.74],
-  'Columbus-OH':          [39.96,  -82.99],
-  'Roseville-CA':         [38.75, -121.29],
-  'Nashville-TN':         [36.17,  -86.78],
-  'Orlando-FL':           [28.54,  -81.38],
-  'San Ramon-CA':         [37.78, -121.98],
-  'Philadelphia-PA':      [39.95,  -75.17],
-  'Roanoke-VA':           [37.27,  -79.94],
-  'Houston-TX':           [29.76,  -95.37],
-  'Washington-DC':        [38.90,  -77.04],
-  'Denver-CO':            [39.74, -104.98],
-  'Bellevue-WA':          [47.61, -122.20],
-  'Minneapolis-MN':       [44.98,  -93.27],
-  'Carmel-IN':            [39.97,  -86.12],
-  'Seattle-WA':           [47.61, -122.33],
-  'Portland-OR':          [45.52, -122.68],
-  'Bridgewater-NJ':       [40.59,  -74.61],
-  'Richmond-VA':          [37.54,  -77.43],
-  'Chicago-IL':           [41.85,  -87.65],
-  'Sandy-UT':             [40.57, -111.88],
-  'Fort Lauderdale-FL':   [26.12,  -80.14],
-  'Sioux Falls-SD':       [43.55,  -96.73],
-  'Saint Charles-MO':     [38.79,  -90.50],
-};
-
-// Build USActivityHeatmap metros from real data
-const MAP_METROS = ALLSTATE_METROS
-  .map(m => {
-    const key = `${m.city}-${m.state}`.replace(/\s+/g, ' ');
-    const latlon = METRO_LATLON[key];
-    if (!latlon) return null;
-    const tier =
-      m.total_spend >= 50000 ? 'very-high' :
-      m.total_spend >= 20000 ? 'high'      :
-      m.total_spend >= 10000 ? 'moderate'  :
-      m.total_spend >=  5000 ? 'low-moderate' : 'low';
-    return {
-      city: m.city, state: m.state,
-      lat: latlon[0], lon: latlon[1],
-      util: Math.round((m.total_spend / TOTAL_SPEND) * 1000), // relative utilization
-      spaces: m.reservations,
-      tier,
-    };
-  })
-  .filter(Boolean) as Array<{ city: string; state: string; lat: number; lon: number; util: number; spaces: number; tier: string }>;
+const MAP_METROS = METROS.map(m => ({
+  city: m.city, state: m.state, lat: m.lat, lon: m.lon,
+  util: Math.round((m.total_spend / TOTAL_SPEND) * 1000), // relative utilization
+  spaces: m.reservations,
+  tier:
+    m.total_spend >= 60000 ? 'very-high' :
+    m.total_spend >= 30000 ? 'high'      :
+    m.total_spend >= 15000 ? 'moderate'  :
+    m.total_spend >=  7000 ? 'low-moderate' : 'low',
+}));
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-const ADOPTION_TABLE = [
-  { team: 'Tel Tech Enterprise', invited: 6860, joined: 5840, rate: 85.1 },
-  { team: 'Engineering',         invited:  176, joined:  145, rate: 82.4 },
-  { team: 'Finance & Risk',      invited:  170, joined:  114, rate: 67.1 },
-  { team: 'Legal & Compliance',  invited:   52, joined:   52, rate:100.0 },
-  { team: 'People & Culture',    invited:  285, joined:  213, rate: 74.6 },
-  { team: 'Marketing',           invited:  145, joined:  110, rate: 75.9 },
-  { team: 'Sales',               invited:  320, joined:  248, rate: 77.5 },
-  { team: 'Product & Design',    invited:  140, joined:  118, rate: 84.3 },
+// [team, invited, joined, booked in the last 12 months]
+const TEAMS: [string, number, number, number][] = [
+  ['Tel Tech Enterprise', 860, 718, 498],
+  ['Engineering',         412, 364, 318],
+  ['Finance & Risk',      170, 126,  84],
+  ['Legal & Compliance',   52,  48,  40],
+  ['People & Culture',    118,  96,  70],
+  ['Marketing',           145, 118,  92],
+  ['Sales',               183, 156, 128],
+  ['Product & Design',    100,  86,  71],
 ];
-
-const ENGAGEMENT_TABLE = [
-  { team: 'Tel Tech Enterprise', joined: 5840, booked: 4263, pct: 73 },
-  { team: 'Engineering',         joined:  145, booked:  133, pct: 92 },
-  { team: 'Finance & Risk',      joined:  114, booked:   68, pct: 60 },
-  { team: 'Legal & Compliance',  joined:   52, booked:   52, pct:100 },
-  { team: 'People & Culture',    joined:  213, booked:  162, pct: 76 },
-  { team: 'Marketing',           joined:  110, booked:   98, pct: 89 },
-  { team: 'Sales',               joined:  248, booked:  218, pct: 88 },
-  { team: 'Product & Design',    joined:  118, booked:  101, pct: 86 },
-];
+const ADOPTION_TABLE = TEAMS.map(([team, invited, joined]) => ({ team, invited, joined, rate: +(joined / invited * 100).toFixed(1) }));
+const ENGAGEMENT_TABLE = TEAMS.map(([team, , joined, booked]) => ({ team, joined, booked, pct: Math.round(booked / joined * 100) }));
+const INVITED = TEAMS.reduce((s, t) => s + t[1], 0);
+const JOINED  = TEAMS.reduce((s, t) => s + t[2], 0);
+const ACTIVE  = TEAMS.reduce((s, t) => s + t[3], 0);
 
 const SPEND_TABLE = [
   { team: 'Tel Tech Enterprise', odCount: 1842, odSpend: 195340, dedCount: 11, dedSpend: 127619 },
@@ -123,31 +78,31 @@ const SPEND_TABLE = [
   { team: 'Product & Design',    odCount:  112, odSpend:  14800, dedCount:  0, dedSpend:      0 },
 ];
 
+const daysAgo = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' }); };
 const REVIEWS_TABLE = [
-  { name: 'Jamie Chen',     team: 'Tel Tech Enterprise', date: '06/15/2026', rating: 5, comment: 'N/A' },
-  { name: 'Morgan Lee',     team: 'Engineering',         date: '06/10/2026', rating: 4, comment: 'N/A' },
-  { name: 'Alex Rivera',    team: 'Marketing',           date: '05/28/2026', rating: 5, comment: 'Great location and workspace.' },
-  { name: 'Sam Patel',      team: 'Sales',               date: '05/14/2026', rating: 3, comment: 'N/A' },
-  { name: 'Jordan Kim',     team: 'Product & Design',    date: '05/02/2026', rating: 4, comment: 'N/A' },
-  { name: 'Taylor Brooks',  team: 'People & Culture',    date: '04/30/2026', rating: 5, comment: 'N/A' },
-  { name: 'Casey Nguyen',   team: 'Finance & Risk',      date: '04/22/2026', rating: 4, comment: 'N/A' },
-  { name: 'Priya Sharma',   team: 'Engineering',         date: '04/18/2026', rating: 5, comment: 'Would book again.' },
+  { name: 'Jamie Chen',     team: 'Tel Tech Enterprise', date: daysAgo(3),  rating: 5, comment: 'N/A' },
+  { name: 'Morgan Lee',     team: 'Engineering',         date: daysAgo(8),  rating: 4, comment: 'N/A' },
+  { name: 'Alex Rivera',    team: 'Marketing',           date: daysAgo(15), rating: 5, comment: 'Great location and workspace.' },
+  { name: 'Sam Patel',      team: 'Sales',               date: daysAgo(22), rating: 3, comment: 'N/A' },
+  { name: 'Jordan Kim',     team: 'Product & Design',    date: daysAgo(31), rating: 4, comment: 'N/A' },
+  { name: 'Taylor Brooks',  team: 'People & Culture',    date: daysAgo(38), rating: 5, comment: 'N/A' },
+  { name: 'Casey Nguyen',   team: 'Finance & Risk',      date: daysAgo(46), rating: 4, comment: 'N/A' },
+  { name: 'Priya Sharma',   team: 'Engineering',         date: daysAgo(53), rating: 5, comment: 'Would book again.' },
 ];
 
-const TREND_DATA = [
-  { month: 'Oct 2024', adoption: 70, engagement: 62, spend: 2.9 },
-  { month: 'Nov 2024', adoption: 71, engagement: 63, spend: 3.0 },
-  { month: 'Dec 2024', adoption: 72, engagement: 64, spend: 3.1 },
-  { month: 'Jan 2025', adoption: 73, engagement: 65, spend: 3.2 },
-  { month: 'Feb 2025', adoption: 74, engagement: 66, spend: 3.3 },
-  { month: 'Mar 2025', adoption: 75, engagement: 67, spend: 3.4 },
-  { month: 'Apr 2025', adoption: 77, engagement: 68, spend: 3.5 },
-  { month: 'May 2025', adoption: 78, engagement: 70, spend: 3.7 },
-  { month: 'Jun 2025', adoption: 79, engagement: 71, spend: 3.8 },
-  { month: 'Jul 2025', adoption: 81, engagement: 72, spend: 3.9 },
-  { month: 'Aug 2025', adoption: 83, engagement: 74, spend: 4.0 },
-  { month: 'Sep 2025', adoption: 84, engagement: 76, spend: 4.1 },
-];
+const ADOPTION_PCT   = [70, 71, 72, 73, 74, 75, 77, 78, 79, 81, 83, 84];
+const ENGAGEMENT_PCT = [62, 63, 64, 65, 66, 67, 68, 70, 71, 72, 74, 76];
+const TREND_DATA = MONTHLY_RES.map((res, i) => {
+  const now = new Date();
+  const m = new Date(now.getFullYear(), now.getMonth() - 12 + i, 1);
+  return {
+    month: m.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+    adoption: ADOPTION_PCT[i], engagement: ENGAGEMENT_PCT[i], reservations: res,
+    spend: +(res * TOTAL_SPEND / TOTAL_RESERVATIONS / 1000).toFixed(1), // $K
+  };
+});
+const LAST_MONTH_RES = MONTHLY_RES[MONTHLY_RES.length - 1];
+const LAST_90_RES = MONTHLY_RES.slice(-3).reduce((s, v) => s + v, 0);
 
 // Map summary stats derived from trend data
 const _TD_ADOPTIONS = TREND_DATA.map(d => d.adoption);
@@ -156,21 +111,21 @@ const MAP_PEAK_VALUE = Math.max(..._TD_ADOPTIONS);
 const MAP_GROWTH     = parseFloat(((_TD_ADOPTIONS[_TD_ADOPTIONS.length - 1] - _TD_ADOPTIONS[0]) / _TD_ADOPTIONS[0] * 100).toFixed(1));
 
 const EMPLOYEES = [
-  { rank: 1, name: 'Alex Morgan',    team: 'Engineering',  bookings:  12, spend: 924455 },
-  { rank: 2, name: 'Priya Sharma',   team: 'Engineering',  bookings:  11, spend: 786312 },
-  { rank: 3, name: 'James Walker',   team: 'Product',      bookings: 454, spend: 203891 },
-  { rank: 4, name: 'Casey Nguyen',   team: 'Finance',      bookings: 454, spend: 234561 },
-  { rank: 5, name: 'Taylor Brooks',  team: 'Legal',        bookings:   9, spend: 612443 },
+  { rank: 1, name: 'Alex Morgan',    team: 'Engineering',         bookings: 34, spend: 6920 },
+  { rank: 2, name: 'Priya Sharma',   team: 'Engineering',         bookings: 31, spend: 5870 },
+  { rank: 3, name: 'James Walker',   team: 'Sales',               bookings: 28, spend: 5410 },
+  { rank: 4, name: 'Casey Nguyen',   team: 'Finance & Risk',      bookings: 24, spend: 4630 },
+  { rank: 5, name: 'Taylor Brooks',  team: 'Legal & Compliance',  bookings: 21, spend: 3980 },
 ];
 
-// Top 5 markets by total spend — real data from allstate-metros.json
-const MARKETS = [...ALLSTATE_METROS]
+// Top 5 markets by total spend
+const MARKETS = [...METROS]
   .sort((a, b) => b.total_spend - a.total_spend)
   .slice(0, 5)
   .map(m => {
     const regionMap: Record<string, string> = {
-      GA:'Southeast', NY:'Northeast', MD:'Mid-Atlantic', FL:'Southeast',
-      CA:'West', TX:'South', OH:'Midwest', IN:'Midwest', VA:'Mid-Atlantic',
+      NY:'Northeast', MA:'Northeast', PA:'Mid-Atlantic', DC:'Mid-Atlantic', GA:'Southeast', FL:'Southeast', NC:'Southeast', TN:'Southeast',
+      TX:'South', IL:'Midwest', MN:'Midwest', CO:'Mountain', UT:'Mountain', AZ:'Southwest', CA:'West', WA:'West', OR:'West',
     };
     return {
       name: `${m.city}, ${m.state}`,
@@ -182,11 +137,11 @@ const MARKETS = [...ALLSTATE_METROS]
     };
   });
 
-// Booking status split derived from real reservation total (seed data = completed+cancellation policy)
-const _COMPLETED  = Math.round(TOTAL_RESERVATIONS * 0.943);
-const _ACTIVE     = Math.round(TOTAL_RESERVATIONS * 0.016);
-const _SCHEDULED  = Math.round(TOTAL_RESERVATIONS * 0.028);
-const _CANCELLED  = TOTAL_RESERVATIONS - _COMPLETED - _ACTIVE - _SCHEDULED;
+// Last 30 days: last month's reservations by status
+const _COMPLETED  = Math.round(LAST_MONTH_RES * 0.943);
+const _ACTIVE     = Math.round(LAST_MONTH_RES * 0.016);
+const _SCHEDULED  = Math.round(LAST_MONTH_RES * 0.028);
+const _CANCELLED  = LAST_MONTH_RES - _COMPLETED - _ACTIVE - _SCHEDULED;
 const BOOKING_STATUS = [
   { name: 'Completed', value: _COMPLETED,  color: C.navy,  pct: 94.3, trend:  1.8 },
   { name: 'Active',    value: _ACTIVE,     color: C.blue,  pct:  1.6, trend: 12.0 },
@@ -195,21 +150,21 @@ const BOOKING_STATUS = [
 ];
 
 const WEEKLY_USAGE = [
-  { day: 'Mon', bookings: 7200, color: C.navy,  trend: -3.1 },
-  { day: 'Tue', bookings: 9100, color: C.blue,  trend: 15.7 },
-  { day: 'Wed', bookings: 8400, color: C.teal,  trend:  4.2 },
-  { day: 'Thu', bookings: 8900, color: C.amber, trend: 11.4 },
-  { day: 'Fri', bookings: 6100, color: C.slate, trend: -8.9 },
+  { day: 'Mon', bookings: 66, color: C.navy,  trend: -3.1 },
+  { day: 'Tue', bookings: 89, color: C.blue,  trend: 15.7 },
+  { day: 'Wed', bookings: 80, color: C.teal,  trend:  4.2 },
+  { day: 'Thu', bookings: 84, color: C.amber, trend: 11.4 },
+  { day: 'Fri', bookings: 51, color: C.slate, trend: -8.9 },
 ];
 const WEEKLY_AVG = Math.round(WEEKLY_USAGE.reduce((s, d) => s + d.bookings, 0) / WEEKLY_USAGE.length);
 
 const SPACE_TYPES = [
-  { type: 'Meeting Room',    bookings: 423, pct: 38, color: C.navy  },
-  { type: 'Private Office',  bookings: 312, pct: 28, color: C.blue  },
-  { type: 'Hot Desk',        bookings: 198, pct: 18, color: C.teal  },
-  { type: 'Focus Room',      bookings: 134, pct: 12, color: C.amber },
-  { type: 'Conference Room', bookings:  53, pct:  5, color: C.slate },
-];
+  { type: 'Meeting Room',    pct: 38, color: C.navy  },
+  { type: 'Private Office',  pct: 28, color: C.blue  },
+  { type: 'Hot Desk',        pct: 18, color: C.teal  },
+  { type: 'Focus Room',      pct: 12, color: C.amber },
+  { type: 'Conference Room', pct:  4, color: C.slate },
+].map(t => ({ ...t, bookings: Math.round(LAST_90_RES * t.pct / 100) })); // past 90 days
 
 const GATHERING_TYPES = [
   { name: 'Individual Work',     value: 58, color: C.navy  },
@@ -222,23 +177,23 @@ const METRIC_CARDS = [
   {
     key: 'adoption', tone:'blue' as const,
     label:'Adoption', trend:12.5,
-    mainVal:'6,840', mainLabel:'Joined',
-    subLabel:'Adoption rate', subVal:84, subSuffix:'%',
-    progressVal:84, footnote:'6,840 of 8,148 invited',
+    mainVal: JOINED.toLocaleString(), mainLabel:'Joined',
+    subLabel:'Adoption rate', subVal: Math.round(JOINED / INVITED * 100), subSuffix:'%',
+    progressVal: Math.round(JOINED / INVITED * 100), footnote:`${JOINED.toLocaleString()} of ${INVITED.toLocaleString()} invited`,
   },
   {
     key:'engagement', tone:'purple' as const,
     label:'Engagement', trend:8.3,
-    mainVal:'5,198', mainLabel:'Active',
-    subLabel:'Monthly active users', subVal:76, subSuffix:'%',
-    progressVal:76, footnote:'5,198 of 6,840 employees',
+    mainVal: ACTIVE.toLocaleString(), mainLabel:'Active',
+    subLabel:'Booked in the last 12 months', subVal: Math.round(ACTIVE / JOINED * 100), subSuffix:'%',
+    progressVal: Math.round(ACTIVE / JOINED * 100), footnote:`${ACTIVE.toLocaleString()} of ${JOINED.toLocaleString()} joined`,
   },
   {
     key:'spend', tone:'green' as const,
     label:'Spend', trend:23.1,
     mainVal:'$' + (TOTAL_SPEND / 1000).toFixed(0) + 'K', mainLabel:'Total',
-    subLabel:'Atlanta share of spend', subVal: Math.round((83007 / TOTAL_SPEND) * 100), subSuffix:'%',
-    progressVal: Math.round((83007 / TOTAL_SPEND) * 100), footnote:`$${AVG_COST_PER_RES} per reservation`,
+    subLabel:`${MARKETS[0].name.split(',')[0]} share of spend`, subVal: Math.round((MARKETS[0].total / TOTAL_SPEND) * 100), subSuffix:'%',
+    progressVal: Math.round((MARKETS[0].total / TOTAL_SPEND) * 100), footnote:`$${AVG_COST_PER_RES} per reservation`,
   },
   {
     key:'reviews', tone:'amber' as const,
@@ -314,7 +269,8 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
   const periodAvg = (trendData.reduce((s, d) => s + (d[trendKey] as number), 0) / trendData.length).toFixed(1);
   const peak = Math.max(...trendData.map(d => d[trendKey] as number)).toFixed(1);
   const growth = ((last - (trendData[0][trendKey] as number)) / (trendData[0][trendKey] as number) * 100).toFixed(1);
-  const unit = trendMetric === 'spend' ? 'M' : '%';
+  const unit = trendMetric === 'spend' ? 'K' : '%';
+  const pre = trendMetric === 'spend' ? '$' : '';
 
   const totalBookings = BOOKING_STATUS.reduce((s, b) => s + b.value, 0);
   const marketsTotal = MARKETS.reduce((s, m) => s + m.total, 0);
@@ -351,7 +307,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
       >
         <FilterButton label="Region" value="US" />
         <FilterButton label="Team" value="All" />
-        <FilterButton label="Period" value="This Month" />
+        <FilterButton label="Period" value="Last 12 months" />
       </PageHeader>
 
       <div style={{ maxWidth:1440, margin:'0 auto', padding:'20px 32px 56px', display:'flex', flexDirection:'column', gap:32 }}>
@@ -363,7 +319,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
               { val: TOTAL_MEMBERS.toLocaleString(),          label:'Active team members',  detail:'Joined and booking',                 tone:'blue' as const },
               { val: TOTAL_RESERVATIONS.toLocaleString(),     label:'Total reservations',   detail:'All space types',             tone:'purple' as const },
               { val: '$' + AVG_COST_PER_RES.toLocaleString(), label:'Cost per reservation', detail:`${fmtFull(Math.round(TOTAL_SPEND))} total spend`, tone:'green' as const },
-              { val: TOTAL_VENUES.toLocaleString(),           label:'Active venues',        detail:`${ALLSTATE_METROS.length} metros`,   tone:'amber' as const },
+              { val: TOTAL_VENUES.toLocaleString(),           label:'Active venues',        detail:`${METROS.length} metros`,   tone:'amber' as const },
             ].map(({ val, label, detail, tone }) => (
               <Card key={label} pad="20px 22px">
                 <div style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color:T.muted }}>{label}</div>
@@ -466,7 +422,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
                           </tr>
                         ))}
                         <tr>
-                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>8,148</td><td style={{ ...totalTd, textAlign:'right' }}>6,840</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>84.0%</td>
+                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>{INVITED.toLocaleString()}</td><td style={{ ...totalTd, textAlign:'right' }}>{JOINED.toLocaleString()}</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>{(JOINED / INVITED * 100).toFixed(1)}%</td>
                         </tr>
                       </tbody>
                     </table>
@@ -495,7 +451,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
                           </tr>
                         ))}
                         <tr>
-                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>6,840</td><td style={{ ...totalTd, textAlign:'right' }}>5,095</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>75%</td>
+                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>{JOINED.toLocaleString()}</td><td style={{ ...totalTd, textAlign:'right' }}>{ACTIVE.toLocaleString()}</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>{Math.round(ACTIVE / JOINED * 100)}%</td>
                         </tr>
                       </tbody>
                     </table>
@@ -578,7 +534,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
           <Card pad="20px 24px">
             <CardHead
               title="Trends over time"
-              sub={<span>Historical performance across key KPIs · <span style={{ color:T.tint.green[2], fontWeight:600 }}>+{latestDiff}{unit} latest month</span></span>}
+              sub={<span>Historical performance across key KPIs · <span style={{ color:T.tint.green[2], fontWeight:600 }}>+{pre}{latestDiff}{unit} latest month</span></span>}
               right={
                 <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
                   <Segmented value={trendMetric} onChange={setTrendMetric} options={[{ value:'adoption', label:'Adoption' }, { value:'engagement', label:'Engagement' }, { value:'spend', label:'Spend' }]} />
@@ -591,12 +547,12 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
                 <CartesianGrid vertical={false} stroke={T.hairline} />
                 <XAxis dataKey="month" tick={axisTick} axisLine={false} tickLine={false} />
                 <YAxis tick={axisTick} axisLine={false} tickLine={false} width={40}
-                  tickFormatter={v => trendMetric === 'spend' ? `$${v}M` : `${v}%`}
-                  domain={trendMetric === 'spend' ? [2, 5] : [50, 100]}
-                  ticks={trendMetric === 'spend' ? [2, 3, 4, 5] : [50, 60, 70, 80, 90, 100]}
+                  tickFormatter={v => trendMetric === 'spend' ? `$${v}K` : `${v}%`}
+                  domain={trendMetric === 'spend' ? [30, 70] : [50, 100]}
+                  ticks={trendMetric === 'spend' ? [30, 40, 50, 60, 70] : [50, 60, 70, 80, 90, 100]}
                 />
                 <Tooltip
-                  formatter={(val: number) => [trendMetric === 'spend' ? `$${val}M` : `${val}%`, trendMetric.charAt(0).toUpperCase() + trendMetric.slice(1)]}
+                  formatter={(val: number) => [trendMetric === 'spend' ? `$${val}K` : `${val}%`, trendMetric.charAt(0).toUpperCase() + trendMetric.slice(1)]}
                   contentStyle={tooltipStyle}
                 />
                 <Area type="monotone" dataKey={trendMetric} stroke={T.ls500} strokeWidth={2} fill={T.ls500} fillOpacity={0.08} dot={{ r:3, fill:T.ls500, strokeWidth:0 }} activeDot={{ r:5 }} />
@@ -604,8 +560,8 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
             </ResponsiveContainer>
             <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:12, marginTop:16 }}>
               {[
-                { label:'Period average', val:`${periodAvg}${unit}`, color:T.heading },
-                { label:'Peak',           val:`${peak}${unit}`,      color:T.heading },
+                { label:'Period average', val:`${pre}${periodAvg}${unit}`, color:T.heading },
+                { label:'Peak',           val:`${pre}${peak}${unit}`,      color:T.heading },
                 { label:'Total growth',   val:`+${growth}%`,          color:T.tint.green[2] },
               ].map(({ label, val, color }) => (
                 <div key={label} style={{ border:`1px solid ${T.border}`, borderRadius:12, padding:'12px 14px' }}>
@@ -630,7 +586,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
 
             {/* Top markets, ranked like Locations by cost */}
             <Card pad="20px 24px" style={{ display:'flex', flexDirection:'column' }}>
-              <CardHead title="Top markets" sub={`Top 5 of ${ALLSTATE_METROS.length} metros by spend`} />
+              <CardHead title="Top markets" sub={`Top 5 of ${METROS.length} metros by spend`} />
               <div style={{ display:'flex', flexDirection:'column', flex:1 }}>
                 {MARKETS.map((m, i) => (
                   <div key={m.name} style={{ display:'flex', gap:12, padding:'12px 0', borderTop: i ? `1px solid ${T.hairline}` : 'none' }}>
@@ -719,14 +675,14 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
             <Card pad="20px 24px">
               <CardHead
                 title="Weekly usage"
-                sub="Peak day Tuesday (9,100) · Last 30 days"
+                sub={`Peak day Tuesday (${WEEKLY_USAGE[1].bookings}) · Last 30 days`}
                 right={<FilterButton value="Last 30 days" />}
               />
               <ResponsiveContainer width="100%" height={170}>
                 <BarChart data={WEEKLY_USAGE} margin={{ top:4, right:4, left:0, bottom:0 }}>
                   <CartesianGrid vertical={false} stroke={T.hairline} />
                   <XAxis dataKey="day" tick={axisTick} axisLine={false} tickLine={false} />
-                  <YAxis tick={axisTick} axisLine={false} tickLine={false} width={36} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+                  <YAxis tick={axisTick} axisLine={false} tickLine={false} width={36}  />
                   <Tooltip formatter={(val: number) => [fmtK(val), 'Bookings']} contentStyle={tooltipStyle} cursor={{ fill:T.page }} />
                   <ReferenceLine y={WEEKLY_AVG} stroke={T.disabled} strokeDasharray="4 3" />
                   <Bar dataKey="bookings" radius={[6,6,0,0]} maxBarSize={56}>

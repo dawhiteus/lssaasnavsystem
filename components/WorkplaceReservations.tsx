@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
+import { ACTIVITY_TEAMS, dateRanges, shiftDeep, shiftText, longDate, monthLabels, reservationsByMonth } from './data/teltechActivity';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Calendar, ChevronDown, ChevronRight, MoreHorizontal, Search, Download } from 'lucide-react';
@@ -30,36 +31,23 @@ interface Report {
 
 // ─── Mock data ────────────────────────────────────────────────────────────────
 
-const CHART_DATA = [
-  { month: 'Jul 25', onDemandRes: 450, dedicatedRes: 0,   onDemandSpend: 38000, dedicatedSpend: 4000  },
-  { month: 'Aug 25', onDemandRes: 462, dedicatedRes: 0,   onDemandSpend: 40000, dedicatedSpend: 4500  },
-  { month: 'Sep 25', onDemandRes: 608, dedicatedRes: 10,  onDemandSpend: 49000, dedicatedSpend: 7000  },
-  { month: 'Oct 25', onDemandRes: 572, dedicatedRes: 16,  onDemandSpend: 46000, dedicatedSpend: 9000  },
-  { month: 'Nov 25', onDemandRes: 382, dedicatedRes: 22,  onDemandSpend: 31000, dedicatedSpend: 11000 },
-  { month: 'Dec 25', onDemandRes: 418, dedicatedRes: 28,  onDemandSpend: 34000, dedicatedSpend: 14000 },
-  { month: 'Jan 26', onDemandRes: 440, dedicatedRes: 82,  onDemandSpend: 36000, dedicatedSpend: 20000 },
-  { month: 'Feb 26', onDemandRes: 476, dedicatedRes: 102, onDemandSpend: 39000, dedicatedSpend: 24000 },
-  { month: 'Mar 26', onDemandRes: 456, dedicatedRes: 118, onDemandSpend: 37000, dedicatedSpend: 27000 },
-  { month: 'Apr 26', onDemandRes: 368, dedicatedRes: 108, onDemandSpend: 29000, dedicatedSpend: 26000 },
-  { month: 'May 26', onDemandRes: 418, dedicatedRes: 162, onDemandSpend: 34000, dedicatedSpend: 34000 },
-  { month: 'Jun 26', onDemandRes: 374, dedicatedRes: 168, onDemandSpend: 30000, dedicatedSpend: 36000 },
-  { month: 'Jul 26', onDemandRes: 278, dedicatedRes: 128, onDemandSpend: 21000, dedicatedSpend: 28000 },
-].map(d => ({ ...d, totalSpend: d.onDemandSpend + d.dedicatedSpend }));
+// Same monthly totals as the Workplace Manager dashboard.
+const CHART_DATA = reservationsByMonth().map(d => ({ ...d, totalSpend: d.onDemandSpend + d.dedicatedSpend }));
 
-const ON_DEMAND: OnDemandRes[] = [
-  { id:'1', date:'07/31/2026', member:'Jordan Meeker',    team:'Los Angeles Metro Area',      location:'Los Angeles, CA',  venue:'BLANKSPACES Venice',           space:'Desk',   cost:'$35',    status:'Future' },
-  { id:'2', date:'07/31/2026', member:'Bo Yuan',          team:'Los Angeles Metro Area',      location:'El Segundo, CA',   venue:'CENTRL Office – South Bay',     space:'Office', cost:'$100',   status:'Future' },
-  { id:'3', date:'07/31/2026', member:'Jose Alvarez',     team:'50+ Mile Members (Global)',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
-  { id:'4', date:'07/30/2026', member:'Jose Alvarez',     team:'50+ Mile Members (Global)',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
-  { id:'5', date:'07/29/2026', member:'Jose Alvarez',     team:'50+ Mile Members (Global)',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
-  { id:'6', date:'07/27/2026', member:'Jose Alvarez',     team:'50+ Mile Members (Global)',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$34.50', status:'Future' },
-  { id:'7', date:'07/27/2026', member:'Lorenzo Castillo', team:'50+ Mile Members (Global)',   location:'Boca Raton, FL',   venue:'Venture X | Boca Raton',        space:'Desk',   cost:'$69',    status:'Future' },
-  { id:'8', date:'07/26/2026', member:'Maria Chen',       team:'Chicago Metro Area',          location:'Chicago, IL',      venue:'WeWork | 1 N Dearborn',         space:'Desk',   cost:'$45',    status:'Future' },
-  { id:'9', date:'07/25/2026', member:'Tyler Brooks',     team:'New York Metro Area',         location:'New York, NY',     venue:'Industrious | Bryant Park',     space:'Office', cost:'$185',   status:'Future' },
-  { id:'10',date:'07/24/2026', member:'Priya Singh',      team:'Los Angeles Metro Area',      location:'Culver City, CA',  venue:'BLANKSPACES | Playa Vista',     space:'Desk',   cost:'$35',    status:'Future' },
-];
+const ON_DEMAND: OnDemandRes[] = shiftDeep([
+  { id:'1', date:'07/31/2026', member:'Jordan Meeker',    team:'Marketing',      location:'Los Angeles, CA',  venue:'BLANKSPACES Venice',           space:'Desk',   cost:'$35',    status:'Future' },
+  { id:'2', date:'07/31/2026', member:'Bo Yuan',          team:'Marketing',      location:'El Segundo, CA',   venue:'CENTRL Office – South Bay',     space:'Office', cost:'$100',   status:'Future' },
+  { id:'3', date:'07/31/2026', member:'Jose Alvarez',     team:'Sales',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
+  { id:'4', date:'07/30/2026', member:'Jose Alvarez',     team:'Sales',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
+  { id:'5', date:'07/29/2026', member:'Jose Alvarez',     team:'Sales',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$25.88', status:'Future' },
+  { id:'6', date:'07/27/2026', member:'Jose Alvarez',     team:'Sales',   location:'San Diego, CA',    venue:'Regus | One Pacific Heights',   space:'Desk',   cost:'$34.50', status:'Future' },
+  { id:'7', date:'07/27/2026', member:'Lorenzo Castillo', team:'Sales',   location:'Boca Raton, FL',   venue:'Venture X | Boca Raton',        space:'Desk',   cost:'$69',    status:'Future' },
+  { id:'8', date:'07/26/2026', member:'Maria Chen',       team:'Finance & Risk',          location:'Chicago, IL',      venue:'WeWork | 1 N Dearborn',         space:'Desk',   cost:'$45',    status:'Future' },
+  { id:'9', date:'07/25/2026', member:'Tyler Brooks',     team:'Tel Tech Enterprise',         location:'New York, NY',     venue:'Industrious | Bryant Park',     space:'Office', cost:'$185',   status:'Future' },
+  { id:'10',date:'07/24/2026', member:'Priya Singh',      team:'Marketing',      location:'Culver City, CA',  venue:'BLANKSPACES | Playa Vista',     space:'Desk',   cost:'$35',    status:'Future' },
+]);
 
-const DEDICATED: DedicatedRes[] = [
+const DEDICATED: DedicatedRes[] = shiftDeep([
   { id:'1', startDate:'07/17/2026', endDate:'07/31/2026', venue:'Dayhouse Coworking Schaumburg', workspace:'Dedicated Desk | Schaumburg',  booker:'Andrez Aguayo',    totalCost:'$260',  setupFee:'$35', deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
   { id:'2', startDate:'07/01/2026', endDate:'07/31/2026', venue:"It's Just a Feeling",           workspace:'Coworking Membership',         booker:'Timothy Saputo',   totalCost:'$325',  setupFee:'$0',  deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
   { id:'3', startDate:'07/01/2026', endDate:'07/31/2026', venue:'Kiln – Salt Lake City',         workspace:'Resident Desk',               booker:'Stanley Yeo',      totalCost:'$535',  setupFee:'$0',  deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
@@ -67,19 +55,19 @@ const DEDICATED: DedicatedRes[] = [
   { id:'5', startDate:'07/01/2026', endDate:'07/31/2026', venue:"It's Just a Feeling",           workspace:'Coworking Membership',         booker:"Laura O'Quin",     totalCost:'$325',  setupFee:'$0',  deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
   { id:'6', startDate:'07/01/2026', endDate:'07/31/2026', venue:'CENTRL Office – Pearl District', workspace:'Small Office (2–4 people)',   booker:'Julia Herrington', totalCost:'$800',  setupFee:'$0',  deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
   { id:'7', startDate:'07/01/2026', endDate:'07/31/2026', venue:'Grays Crossing Golf Course',    workspace:'Coworking Desk',               booker:'Marcus Webb',      totalCost:'$475',  setupFee:'$0',  deposit:'$0', incidentals:'$0', paymentMethod:'Marketplace Account', status:'Active' },
-];
+]);
 
-const REPORTS: Report[] = [
+const REPORTS: Report[] = shiftDeep([
   { id:'1', created:'07/09/2026', parameters:'Hourly, StartDate: 6/1/2026, EndDate: 6/30/2026, CSV',      status:'Completed (100%)' },
   { id:'2', created:'07/06/2026', parameters:'Hourly, StartDate: 6/1/2026, EndDate: 6/30/2026, CSV',      status:'Completed (100%)' },
   { id:'3', created:'07/02/2026', parameters:'Monthly, StartDate: 4/1/2023, EndDate: 6/30/2026, XLSX',    status:'Completed (100%)' },
   { id:'4', created:'07/02/2026', parameters:'Hourly, StartDate: 4/1/2023, EndDate: 6/30/2026, XLSX',     status:'Completed (100%)' },
   { id:'5', created:'06/30/2026', parameters:'Monthly, StartDate: 4/1/2026, EndDate: 6/30/2026, CSV',     status:'Completed (100%)' },
   { id:'6', created:'06/15/2026', parameters:'Hourly, StartDate: 5/1/2026, EndDate: 5/31/2026, CSV',      status:'Completed (100%)' },
-];
+]);
 
-const TEAMS = ['All Teams', 'Los Angeles Metro Area', '50+ Mile Members (Global)', 'Chicago Metro Area', 'New York Metro Area', 'Bay Area', 'Seattle Metro Area'];
-const DATE_RANGES = ['July 1, 2026 – July 31, 2026', 'June 1, 2026 – June 30, 2026', 'Q2 2026 (Apr–Jun)', 'Last 12 months'];
+const TEAMS = ACTIVITY_TEAMS;
+const DATE_RANGES = dateRanges();
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
 
@@ -277,7 +265,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
             <div>
               <h2 style={{ fontSize:20, fontWeight:700, color: '#1f2937', fontFamily:'Inter,sans-serif', margin:0 }}>{name}</h2>
               <span style={{ display:'inline-block', marginTop:4, padding:'3px 12px', borderRadius:20, backgroundColor:'#06B6D4', color:'#fff', fontSize:12, fontWeight:600, fontFamily:'Inter,sans-serif' }}>
-                Los Angeles Metro Area
+                Marketing
               </span>
             </div>
           </div>
@@ -306,8 +294,8 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                   <button style={{ background:'none', border:'none', cursor:'pointer', color:'#9CA3AF' }}><MoreHorizontal className="h-4 w-4" /></button>
                 </div>
                 <ul style={{ listStyle:'disc', paddingLeft:18, marginTop:12, fontSize:14, fontFamily:'Inter,sans-serif', color:'#374151', lineHeight:2 }}>
-                  <li>Created July 14, 2025</li>
-                  <li>Joined July 17, 2025</li>
+                  <li>Created {shiftText('July 14, 2025')}</li>
+                  <li>Joined {shiftText('July 17, 2025')}</li>
                   <li>Last Active 2 days ago</li>
                 </ul>
               </div>
@@ -356,7 +344,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
             <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
               {/* Team */}
               <div className="ls-subcard p-4" style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                <span style={{ fontSize:14, fontFamily:'Inter,sans-serif', color:'#374151' }}>Los Angeles Metro Area</span>
+                <span style={{ fontSize:14, fontFamily:'Inter,sans-serif', color:'#374151' }}>Marketing</span>
                 <button style={{ fontSize:13, color:'#005B94', fontFamily:'Inter,sans-serif', background:'none', border:'none', cursor:'pointer', fontWeight:600 }}>Edit</button>
               </div>
 
@@ -502,7 +490,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                       </Pie>
                     </PieChart>
                     <div style={{ position:'absolute', textAlign:'center' }}>
-                      <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif' }}>June</div>
+                      <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif' }}>{monthLabels(1, -1)[0].split(' ')[0]}</div>
                       <div style={{ fontSize:18, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif' }}>$105</div>
                       <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif' }}>13%</div>
                     </div>
@@ -547,7 +535,7 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
               </div>
             </div>
             <div style={{ marginTop:8, display:'flex', alignItems:'center', gap:12 }}>
-              <span style={{ fontSize:13, color: '#6b7280', fontFamily:'Inter,sans-serif' }}>Fr, {res.date === '07/31/2026' ? 'Jul 31, 2026' : res.date} 9:00 am – 5:00 pm</span>
+              <span style={{ fontSize:13, color: '#6b7280', fontFamily:'Inter,sans-serif' }}>Fr, {longDate(res.date)} 9:00 am – 5:00 pm</span>
               {pill(res.status)}
             </div>
           </div>
@@ -581,7 +569,7 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
               <tbody>
                 {[
                   ['Location', `WorkCafé at ${res.venue} – Desk for 1\n606 Venice Boulevard, Los Angeles, CA 90291`],
-                  ['Date',     `Fr, Jul 31, 2026 from 9:00 am to 5:00 pm`],
+                  ['Date',     shiftText('Fr, Jul 31, 2026') + ' from 9:00 am to 5:00 pm'],
                   ['Total Cost', res.cost],
                   ['Title', res.member],
                   ['Amenities', 'TV/Monitor, Whiteboard, WiFi, Accessibility, Bike Rack, Coffee/Tea, Filtered Water, Hosted Reception, Kitchen, On-site Restaurant, Pet Friendly'],
@@ -646,7 +634,7 @@ interface WorkplaceReservationsProps {
 export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: WorkplaceReservationsProps) {
   const [activeTab, setActiveTab] = useState<ResTab>('on-demand');
   const [selectedTeam, setSelectedTeam] = useState('All Teams');
-  const [selectedDate, setSelectedDate] = useState('July 1, 2026 – July 31, 2026');
+  const [selectedDate, setSelectedDate] = useState(DATE_RANGES[0]);
   const [searchValue, setSearchValue] = useState('');
   const [viewDetailsRes, setViewDetailsRes] = useState<OnDemandRes | null>(null);
   const [memberName, setMemberName] = useState<string | null>(null);
@@ -699,7 +687,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
             <ComposedChart data={CHART_DATA} margin={{ top:8, right:60, left:0, bottom:0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
               <XAxis dataKey="month" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} />
-              <YAxis yAxisId="left" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} domain={[0,800]} />
+              <YAxis yAxisId="left" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} domain={[0,400]} />
               <YAxis yAxisId="right" orientation="right" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} domain={[0,80000]} tickFormatter={v => `$${(v/1000).toFixed(0)}k`} />
               <Tooltip content={<ResChartTooltip />} />
               <Bar yAxisId="left" dataKey="onDemandRes"  name="On-Demand Reservations" stackId="a" fill="#005b94" radius={[0,0,0,0]} />
@@ -792,7 +780,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
                 </Table>
                 {/* Summary footer */}
                 <div style={{ borderTop:'2px solid #E5E7EB', marginTop:8, paddingTop:12, display:'flex', gap:24, flexWrap:'wrap', fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:600, color:'#374151' }}>
-                  <span>351 Reservations</span><span>162 Bookers</span><span>7 Teams</span><span>80 Cities</span><span>139 Venues</span><span>$29,589.25 Spend</span>
+                  <span>351 Reservations</span><span>162 Bookers</span><span>8 Teams</span><span>80 Cities</span><span>139 Venues</span><span>$29,589.25 Spend</span>
                 </div>
                 <div style={{ marginTop:12, display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                   <p style={{ fontSize:13, color:'#9CA3AF', fontFamily:'Inter,sans-serif' }}>Showing 1 to 10 of 351 entries</p>

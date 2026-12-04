@@ -21,6 +21,7 @@ import {
 } from './ui/table';
 import { ListTodo, ChevronsUpDown, MoreHorizontal } from 'lucide-react';
 import { toast } from './ui/toast';
+import { LICENSE_TASKS } from './data/licenseOps';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -47,140 +48,8 @@ interface Task {
 
 // ── Mock data ─────────────────────────────────────────────────────────────────
 
-const MOCK_TASKS: Task[] = [
-  {
-    id: '1',
-    licenseId: 'LIC-2024-001',
-    task: 'Critical Lease Renewal - Tel Tech HQ',
-    type: 'Operational',
-    trigger: 'Campus lease expires Mar 31, 2025 — $23.4M annual impact',
-    action: 'Negotiate',
-    dueDate: '2026-03-31',
-    assignedTo: 'sarah@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '2',
-    licenseId: 'LIC-2025-003',
-    task: 'Compliance Audit - Fire Safety',
-    type: 'Operational',
-    trigger: 'Due Sept 30 — 8 locations require certification',
-    action: 'Audit',
-    dueDate: '2026-09-30',
-    assignedTo: 'michael@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '3',
-    licenseId: 'LIC-2025-002',
-    task: 'Cost Optimization Review',
-    type: 'Operational',
-    trigger: 'Market Rate Analysis — 12 locations above benchmark',
-    action: 'Review',
-    dueDate: '',
-    assignedTo: '',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '4',
-    licenseId: 'LIC-2024-002',
-    task: 'Process Overdue Payment - London',
-    type: 'Operational',
-    trigger: 'Finance Center payment £2.1M overdue by 15 days',
-    action: 'Pay',
-    dueDate: '2026-07-01',
-    assignedTo: 'david@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '5',
-    licenseId: 'LIC-2025-004',
-    task: 'Onboard New Regional Manager',
-    type: 'Setup',
-    trigger: 'APAC expansion — Singapore office opening Q2',
-    action: 'Setup',
-    dueDate: '2026-08-15',
-    assignedTo: 'emma@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '6',
-    licenseId: 'LIC-2025-001',
-    task: 'Space Utilization Assessment',
-    type: 'Operational',
-    trigger: 'Hybrid work policy — 15% underutilization detected',
-    action: 'Assess',
-    dueDate: '',
-    assignedTo: '',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '7',
-    licenseId: 'LIC-2024-003',
-    task: 'Contract Renegotiation - Atlanta Hub',
-    type: 'Operational',
-    trigger: 'Tel Tech Regional Hub lease 12% above market rate',
-    action: 'Negotiate',
-    dueDate: '2026-07-20',
-    assignedTo: 'jennifer@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '8',
-    licenseId: 'LIC-2025-005',
-    task: 'Configure ESG Reporting',
-    type: 'Setup',
-    trigger: 'Sustainability metrics required for Q4 board report',
-    action: 'Configure',
-    dueDate: '2026-12-31',
-    assignedTo: '',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '9',
-    licenseId: 'LIC-2025-006',
-    task: 'Insurance Policy Renewal',
-    type: 'Operational',
-    trigger: 'Global property insurance expires Dec 31',
-    action: 'Renew',
-    dueDate: '2026-12-31',
-    assignedTo: 'roberto@liquidspace.com',
-    status: 'Open',
-    notes: [],
-  },
-  {
-    id: '10',
-    licenseId: 'LIC-2025-007',
-    task: 'Integration - HR Systems',
-    type: 'Setup',
-    trigger: 'Occupancy tracking integration with Workday',
-    action: 'Integrate',
-    dueDate: '',
-    assignedTo: 'lisa@liquidspace.com',
-    status: 'Completed',
-    notes: [{ text: 'Integration verified in staging and production.', timestamp: 'Jul 1, 2026, 10:14 AM' }],
-  },
-  {
-    id: '11',
-    licenseId: 'LIC-2025-007',
-    task: 'Configure Automated Alerts',
-    type: 'Setup',
-    trigger: 'Lease expiration notifications 90/60/30 days',
-    action: 'Configure',
-    dueDate: '',
-    assignedTo: 'marcus@liquidspace.com',
-    status: 'Completed',
-    notes: [],
-  },
-];
+// Derived from the License Tracker: notice decisions, rate reviews, overdue invoices and new-space setup.
+const MOCK_TASKS: Task[] = LICENSE_TASKS;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

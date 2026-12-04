@@ -1,0 +1,222 @@
+[
+ {
+  "city": "New York",
+  "state": "NY",
+  "lat": 40.71,
+  "lon": -74.0,
+  "reservations": 520,
+  "total_spend": 101507.14,
+  "venues": 47,
+  "members": 185
+ },
+ {
+  "city": "Austin",
+  "state": "TX",
+  "lat": 30.27,
+  "lon": -97.74,
+  "reservations": 470,
+  "total_spend": 75065.59,
+  "venues": 43,
+  "members": 167
+ },
+ {
+  "city": "San Francisco",
+  "state": "CA",
+  "lat": 37.77,
+  "lon": -122.42,
+  "reservations": 330,
+  "total_spend": 69623.49,
+  "venues": 30,
+  "members": 117
+ },
+ {
+  "city": "Seattle",
+  "state": "WA",
+  "lat": 47.61,
+  "lon": -122.33,
+  "reservations": 300,
+  "total_spend": 55604.14,
+  "venues": 27,
+  "members": 106
+ },
+ {
+  "city": "Boston",
+  "state": "MA",
+  "lat": 42.36,
+  "lon": -71.06,
+  "reservations": 260,
+  "total_spend": 49215.58,
+  "venues": 24,
+  "members": 92
+ },
+ {
+  "city": "Chicago",
+  "state": "IL",
+  "lat": 41.85,
+  "lon": -87.65,
+  "reservations": 250,
+  "total_spend": 43379.12,
+  "venues": 23,
+  "members": 89
+ },
+ {
+  "city": "Dallas",
+  "state": "TX",
+  "lat": 32.78,
+  "lon": -96.8,
+  "reservations": 230,
+  "total_spend": 35827.21,
+  "venues": 21,
+  "members": 82
+ },
+ {
+  "city": "Los Angeles",
+  "state": "CA",
+  "lat": 34.05,
+  "lon": -118.24,
+  "reservations": 220,
+  "total_spend": 39908.79,
+  "venues": 20,
+  "members": 78
+ },
+ {
+  "city": "Washington",
+  "state": "DC",
+  "lat": 38.9,
+  "lon": -77.04,
+  "reservations": 180,
+  "total_spend": 33007.57,
+  "venues": 16,
+  "members": 64
+ },
+ {
+  "city": "Atlanta",
+  "state": "GA",
+  "lat": 33.75,
+  "lon": -84.39,
+  "reservations": 160,
+  "total_spend": 23661.34,
+  "venues": 15,
+  "members": 57
+ },
+ {
+  "city": "Denver",
+  "state": "CO",
+  "lat": 39.74,
+  "lon": -104.98,
+  "reservations": 120,
+  "total_spend": 18929.07,
+  "venues": 11,
+  "members": 43
+ },
+ {
+  "city": "Miami",
+  "state": "FL",
+  "lat": 25.76,
+  "lon": -80.19,
+  "reservations": 100,
+  "total_spend": 16760.11,
+  "venues": 9,
+  "members": 35
+ },
+ {
+  "city": "Minneapolis",
+  "state": "MN",
+  "lat": 44.98,
+  "lon": -93.27,
+  "reservations": 90,
+  "total_spend": 13132.04,
+  "venues": 8,
+  "members": 32
+ },
+ {
+  "city": "Houston",
+  "state": "TX",
+  "lat": 29.76,
+  "lon": -95.37,
+  "reservations": 80,
+  "total_spend": 11515.18,
+  "venues": 7,
+  "members": 28
+ },
+ {
+  "city": "Philadelphia",
+  "state": "PA",
+  "lat": 39.95,
+  "lon": -75.17,
+  "reservations": 70,
+  "total_spend": 11179.98,
+  "venues": 6,
+  "members": 25
+ },
+ {
+  "city": "Portland",
+  "state": "OR",
+  "lat": 45.52,
+  "lon": -122.68,
+  "reservations": 60,
+  "total_spend": 8873.0,
+  "venues": 5,
+  "members": 21
+ },
+ {
+  "city": "San Diego",
+  "state": "CA",
+  "lat": 32.72,
+  "lon": -117.16,
+  "reservations": 50,
+  "total_spend": 8281.47,
+  "venues": 5,
+  "members": 18
+ },
+ {
+  "city": "Phoenix",
+  "state": "AZ",
+  "lat": 33.45,
+  "lon": -112.07,
+  "reservations": 45,
+  "total_spend": 6122.37,
+  "venues": 4,
+  "members": 16
+ },
+ {
+  "city": "Charlotte",
+  "state": "NC",
+  "lat": 35.23,
+  "lon": -80.84,
+  "reservations": 40,
+  "total_spend": 5599.85,
+  "venues": 4,
+  "members": 14
+ },
+ {
+  "city": "Nashville",
+  "state": "TN",
+  "lat": 36.17,
+  "lon": -86.78,
+  "reservations": 35,
+  "total_spend": 5175.92,
+  "venues": 3,
+  "members": 12
+ },
+ {
+  "city": "Raleigh",
+  "state": "NC",
+  "lat": 35.78,
+  "lon": -78.64,
+  "reservations": 30,
+  "total_spend": 4022.43,
+  "venues": 3,
+  "members": 11
+ },
+ {
+  "city": "Salt Lake City",
+  "state": "UT",
+  "lat": 40.76,
+  "lon": -111.89,
+  "reservations": 25,
+  "total_spend": 3450.61,
+  "venues": 2,
+  "members": 9
+ }
+]

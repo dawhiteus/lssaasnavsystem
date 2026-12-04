@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
+import { ACTIVITY_TEAMS, dateRanges, shiftDeep, shiftText, longDate, monthLabels, reservationsByMonth } from './data/teltechActivity';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Activity, ChevronDown, MoreHorizontal, Search } from 'lucide-react';
@@ -10,37 +11,38 @@ import { toast } from './ui/toast';
 
 // ─── Mock data ────────────────────────────────────────────────────────────────
 
+const L = monthLabels(13);
 const CHART_DATA = [
-  { month: 'Jul 25', searches: 2850 },
-  { month: 'Aug 25', searches: 3150 },
-  { month: 'Sep 25', searches: 5050 },
-  { month: 'Oct 25', searches: 3200 },
-  { month: 'Nov 25', searches: 3100 },
-  { month: 'Dec 25', searches: 3500 },
-  { month: 'Jan 26', searches: 3650 },
-  { month: 'Feb 26', searches: 3750 },
-  { month: 'Mar 26', searches: 3450 },
-  { month: 'Apr 26', searches: 3300 },
-  { month: 'May 26', searches: 2950 },
-  { month: 'Jun 26', searches: 4100 },
-  { month: 'Jul 26', searches: 1800 },
+  { month: L[0], searches: 2850 },
+  { month: L[1], searches: 3150 },
+  { month: L[2], searches: 5050 },
+  { month: L[3], searches: 3200 },
+  { month: L[4], searches: 3100 },
+  { month: L[5], searches: 3500 },
+  { month: L[6], searches: 3650 },
+  { month: L[7], searches: 3750 },
+  { month: L[8], searches: 3450 },
+  { month: L[9], searches: 3300 },
+  { month: L[10], searches: 2950 },
+  { month: L[11], searches: 4100 },
+  { month: L[12], searches: 1800 },
 ];
 
-const SEARCHES = [
-  { id:'1',  date:'07/01/2026', member:'Christina Silveira', team:'Los Angeles Metro Area',     search:'Los Angeles, CA',      type:'Hourly', capacity:'', spaceType:'Space', results:1617 },
-  { id:'2',  date:'07/01/2026', member:'Britte McBride',     team:'50+ Mile Members (Global)',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:683  },
-  { id:'3',  date:'07/01/2026', member:'Britte McBride',     team:'50+ Mile Members (Global)',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:674  },
-  { id:'4',  date:'07/01/2026', member:'Britte McBride',     team:'50+ Mile Members (Global)',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:683  },
-  { id:'5',  date:'07/01/2026', member:'Britte McBride',     team:'50+ Mile Members (Global)',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:674  },
-  { id:'6',  date:'07/01/2026', member:'Britte McBride',     team:'50+ Mile Members (Global)',  search:'Boston, MA USA',       type:'Hourly', capacity:'', spaceType:'Space', results:729  },
-  { id:'7',  date:'07/01/2026', member:'Dan Wu',             team:'Los Angeles Metro Area',     search:'Los Angeles, CA',      type:'Hourly', capacity:'', spaceType:'Space', results:1617 },
-  { id:'8',  date:'07/01/2026', member:'Priya Singh',        team:'Los Angeles Metro Area',     search:'Santa Monica, CA',     type:'Hourly', capacity:'', spaceType:'Space', results:342  },
-  { id:'9',  date:'07/01/2026', member:'Tyler Brooks',       team:'New York Metro Area',        search:'New York, NY',         type:'Hourly', capacity:'', spaceType:'Space', results:2104 },
-  { id:'10', date:'07/01/2026', member:'Maria Chen',         team:'Chicago Metro Area',         search:'Chicago, IL',          type:'Hourly', capacity:'', spaceType:'Space', results:887  },
-];
+const SEARCHES = shiftDeep([
+  { id:'1',  date:'07/01/2026', member:'Christina Silveira', team:'Marketing',     search:'Los Angeles, CA',      type:'Hourly', capacity:'', spaceType:'Space', results:1617 },
+  { id:'2',  date:'07/01/2026', member:'Britte McBride',     team:'Sales',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:683  },
+  { id:'3',  date:'07/01/2026', member:'Britte McBride',     team:'Sales',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:674  },
+  { id:'4',  date:'07/01/2026', member:'Britte McBride',     team:'Sales',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:683  },
+  { id:'5',  date:'07/01/2026', member:'Britte McBride',     team:'Sales',  search:'Lynnfield, MA 01940',  type:'Hourly', capacity:'', spaceType:'Space', results:674  },
+  { id:'6',  date:'07/01/2026', member:'Britte McBride',     team:'Sales',  search:'Boston, MA USA',       type:'Hourly', capacity:'', spaceType:'Space', results:729  },
+  { id:'7',  date:'07/01/2026', member:'Dan Wu',             team:'Marketing',     search:'Los Angeles, CA',      type:'Hourly', capacity:'', spaceType:'Space', results:1617 },
+  { id:'8',  date:'07/01/2026', member:'Priya Singh',        team:'Marketing',     search:'Santa Monica, CA',     type:'Hourly', capacity:'', spaceType:'Space', results:342  },
+  { id:'9',  date:'07/01/2026', member:'Tyler Brooks',       team:'Tel Tech Enterprise',        search:'New York, NY',         type:'Hourly', capacity:'', spaceType:'Space', results:2104 },
+  { id:'10', date:'07/01/2026', member:'Maria Chen',         team:'Finance & Risk',         search:'Chicago, IL',          type:'Hourly', capacity:'', spaceType:'Space', results:887  },
+]);
 
-const TEAMS = ['All Teams', 'Los Angeles Metro Area', '50+ Mile Members (Global)', 'Chicago Metro Area', 'New York Metro Area', 'Bay Area', 'Seattle Metro Area'];
-const DATE_RANGES = ['July 1, 2026 – July 31, 2026', 'June 1, 2026 – June 30, 2026', 'Q2 2026 (Apr–Jun)', 'Last 12 months'];
+const TEAMS = ACTIVITY_TEAMS;
+const DATE_RANGES = dateRanges();
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
 
@@ -155,7 +157,7 @@ function SearchDetailsModal({ row, onClose }: { row: typeof SEARCHES[0]; onClose
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <tbody>
                 {[
-                  ['Date',         `Wed, ${row.date === '07/01/2026' ? 'Jul 1, 2026' : row.date} 5:49 PM`],
+                  ['Date',         `${new Date(longDate(row.date)).toLocaleDateString('en-US', { weekday: 'short' })}, ${longDate(row.date)} 5:49 PM`],
                   ['Member Email', `${row.member.toLowerCase().replace(' ','.')}.ext@teltech.com`],
                   ['Member Name',  row.member],
                   ['Team',         row.team],
@@ -241,7 +243,7 @@ interface WorkplaceSearchesProps {
 
 export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: WorkplaceSearchesProps) {
   const [selectedTeam, setSelectedTeam] = useState('All Teams');
-  const [selectedDate, setSelectedDate] = useState('July 1, 2026 – July 31, 2026');
+  const [selectedDate, setSelectedDate] = useState(DATE_RANGES[0]);
   const [searchValue, setSearchValue] = useState('');
   const [showSystemSearches, setShowSystemSearches] = useState(false);
   const [detailRow, setDetailRow] = useState<typeof SEARCHES[0] | null>(null);
