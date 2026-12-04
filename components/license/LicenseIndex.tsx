@@ -202,6 +202,9 @@ function Footprint({ list, onAll }: { list: Agreement[]; onAll: () => void }) {
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dayDiff = (d: Date) => Math.round((d.getTime() - new Date(new Date().toDateString()).getTime()) / 86400000);
 
+/** Rows shown before the list scrolls: the card keeps one height for every toggle. */
+const ROW_H = 52, VISIBLE_ROWS = 8;
+
 function DatesToTrack({ list, anchor }: { list: Agreement[]; anchor: React.RefObject<HTMLElement> }) {
   const [by, setBy] = useState<'notice' | 'end'>('notice');
   const [range, setRange] = useState<'6m' | 'all'>('6m');
@@ -246,14 +249,14 @@ function DatesToTrack({ list, anchor }: { list: Agreement[]; anchor: React.RefOb
       <SectionLabel id="ud-h">Upcoming dates</SectionLabel>
       <div style={{ ...card, overflow: 'hidden' }}>
         <div style={{ padding: '20px 24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-          <div><h3 style={h3}>Dates to track</h3><p style={sub}>{subText}</p></div>
+          <div style={{ flex: '1 1 320px', minWidth: 0 }}><h3 style={h3}>Dates to track</h3><p style={{ ...sub, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={subText}>{subText}</p></div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <Toggle aria="Date to show" value={by} onChange={setBy} options={[{ v: 'notice', l: 'Notice date' }, { v: 'end', l: 'Term end' }]} />
             <Toggle aria="Date range" value={range} onChange={setRange} options={[{ v: '6m', l: 'Next 6 months' }, { v: 'all', l: 'All' }]} />
           </div>
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <div style={{ minWidth: 880, paddingBottom: 30, position: 'relative' }}>
+          <div style={{ minWidth: 880, position: 'relative' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 176px', height: 36, alignItems: 'end', background: C.page, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}` }}>
               <span style={{ ...label, padding: '0 0 10px 24px' }}>Location</span>
               <div style={{ position: 'relative', height: 36 }}>
@@ -261,7 +264,8 @@ function DatesToTrack({ list, anchor }: { list: Agreement[]; anchor: React.RefOb
               </div>
               <span style={{ ...label, color: C.ls500, padding: '0 24px 10px 16px' }}>{by === 'end' ? 'Term end' : 'Notice date'}</span>
             </div>
-            <div style={{ position: 'relative' }}>
+            <div style={{ height: ROW_H * VISIBLE_ROWS, overflowY: 'auto', overscrollBehavior: 'contain' }}>
+            <div style={{ position: 'relative', minHeight: '100%' }}>
               {rows.length === 0 && <div style={{ padding: 32, textAlign: 'center', color: C.muted }}>Nothing due in this window.</div>}
               {rows.map(a => {
                 const b = BUCKET[a.bucket];
@@ -272,7 +276,7 @@ function DatesToTrack({ list, anchor }: { list: Agreement[]; anchor: React.RefOb
                 const ds = focusNotice ? 13 : 10;
                 const keyDate = by === 'end' ? a.termLabel : a.noticeLabel;
                 return (
-                  <div key={a.rec.id} className="hover:bg-gray-50" style={{ display: 'grid', gridTemplateColumns: '240px 1fr 176px', alignItems: 'center', height: 52, borderBottom: `1px solid ${C.hair}` }}>
+                  <div key={a.rec.id} className="hover:bg-gray-50" style={{ display: 'grid', gridTemplateColumns: '240px 1fr 176px', alignItems: 'center', height: ROW_H, borderBottom: `1px solid ${C.hair}` }}>
                     <div style={{ padding: '0 12px 0 24px', minWidth: 0 }}>
                       <div style={{ fontWeight: 600, color: C.heading, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.place}</div>
                       <div style={{ fontSize: 12, color: C.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{typeBadge(a.type).label} · {a.operator}</div>
@@ -297,10 +301,13 @@ function DatesToTrack({ list, anchor }: { list: Agreement[]; anchor: React.RefOb
                 );
               })}
               {rows.length > 0 && (
-                <div style={{ position: 'absolute', top: 0, bottom: -26, left: `calc(240px + (100% - 416px) * ${tp / 100})`, width: 0, pointerEvents: 'none' }}>
-                  <span style={{ position: 'absolute', top: 0, bottom: 26, left: 0, borderLeft: `1.5px dashed ${C.ls500}` }} />
-                  <span style={{ position: 'absolute', bottom: 0, left: 0, transform: 'translateX(-50%)', fontSize: 11, fontWeight: 600, color: C.ls600, background: C.ls50, borderRadius: 9999, padding: '0 8px', whiteSpace: 'nowrap' }}>Today · {fmtShort(today)}</span>
-                </div>
+                <span style={{ position: 'absolute', top: 0, bottom: 0, left: `calc(240px + (100% - 416px) * ${tp / 100})`, borderLeft: `1.5px dashed ${C.ls500}`, pointerEvents: 'none' }} />
+              )}
+            </div>
+            </div>
+            <div style={{ position: 'relative', height: 30 }}>
+              {rows.length > 0 && (
+                <span style={{ position: 'absolute', top: 6, left: `calc(240px + (100% - 416px) * ${tp / 100})`, transform: 'translateX(-50%)', fontSize: 11, fontWeight: 600, color: C.ls600, background: C.ls50, borderRadius: 9999, padding: '0 8px', whiteSpace: 'nowrap' }}>Today · {fmtShort(today)}</span>
               )}
             </div>
           </div>

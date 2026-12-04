@@ -12,7 +12,8 @@ const cache: Record<string, Promise<any>> = {};
 const load = (k: 'us' | 'world') => (cache[k] ??= fetch(SRC[k]).then(r => r.json()));
 
 const W = 960;
-const H = { us: 560, world: 470 };
+// One frame for both views, so switching US / Global never resizes the card.
+const H = { us: 560, world: 560 };
 const RANK: Record<Bucket, number> = { now: 0, d90: 1, m6: 2, m12: 3, none: 4 };
 
 interface Props { agreements: Agreement[]; view: 'us' | 'world'; onView: (v: 'us' | 'world') => void }
@@ -91,7 +92,7 @@ export function FootprintMap({ agreements, view, onView }: Props) {
   const usAnchor = view === 'world' && geo ? geo.projection([-96, 39]) as [number, number] | null : null;
 
   return (
-    <div style={{ position: 'relative', background: '#f6f8fa', borderRadius: 12, padding: view === 'us' ? '16px 24px 14px' : '16px 12px 14px' }}>
+    <div style={{ position: 'relative', background: '#f6f8fa', borderRadius: 12, padding: '16px 24px 14px' }}>
       <div style={{ position: 'relative' }}>
       <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-label={view === 'us' ? 'United States footprint' : 'Global footprint'} style={{ display: 'block', width: '100%', height: 'auto' }}>
         {geo ? (
