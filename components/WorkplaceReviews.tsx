@@ -238,7 +238,7 @@ export function WorkplaceReviews({ onAIAssistantOpen = () => {}, isAIDrawerOpen 
       <PageHeader
         variant="light"
         breadcrumb={["Workplace Manager", "Activity"]}
-        icon={<Activity className="h-7 w-7" />}
+        icon={<Star className="h-7 w-7" />}
         title="Reviews"
         subtitle="Track and report on review activity across your teams."
         onAIAssistantOpen={onAIAssistantOpen}

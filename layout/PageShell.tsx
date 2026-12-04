@@ -9,20 +9,17 @@ interface PageShellProps {
 export function PageShell({ title, breadcrumb, children }: PageShellProps) {
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page)', fontFamily: 'Inter, sans-serif' }}>
-      {/* Page header (LS Design System v4: light, breadcrumb above the title) */}
-      <div style={{ padding: '32px 32px 8px' }}>
-        <div className="flex items-center gap-1.5" style={{ marginBottom: 6 }}>
-          {breadcrumb.slice(0, -1).map((crumb, i) => (
-            <React.Fragment key={crumb}>
-              {i > 0 && <span style={{ fontSize: 13, color: '#d1d5db' }}>/</span>}
-              <span style={{ fontSize: 13, color: '#6b7280' }}>{crumb}</span>
-            </React.Fragment>
-          ))}
+      {/* Page header (LS Design System v4.1, as PageHeader light) */}
+      <header style={{ background: '#ffffff', borderBottom: '1px solid #e5e7eb', marginBottom: 8 }}>
+        <div style={{ padding: '24px 32px' }}>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#005b94', marginBottom: 4 }}>
+            {breadcrumb[0]}
+          </div>
+          <h1 style={{ fontSize: 26, fontWeight: 700, color: '#002238', letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0 }}>
+            {title}
+          </h1>
         </div>
-        <h1 style={{ fontSize: 30, fontWeight: 700, color: '#002238', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0 }}>
-          {title}
-        </h1>
-      </div>
+      </header>
 
       {/* Content area */}
       <div style={{ padding: '16px 32px 32px' }}>

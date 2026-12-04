@@ -549,7 +549,10 @@ export function LicenseTracker({
         subtitle="View and manage all of your workspace licenses and view on on-demand booking in one place."
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
-      />
+      >
+        <button type="button" onClick={() => setShowUploadModal(true)} style={{ height: 36, padding: '0 14px', borderRadius: 12, border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#374151', fontSize: 13, fontWeight: 500, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:bg-gray-50">Upload Licenses</button>
+        <button type="button" onClick={() => setShowAddLicenseModal(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">Add License</button>
+      </PageHeader>
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-8 py-6 space-y-6">
@@ -756,21 +759,6 @@ export function LicenseTracker({
                 </select>
                 <ChevronsUpDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
               </div>
-              <Button
-                onClick={() => setShowUploadModal(true)}
-                variant="outline"
-                className="px-4 py-2 rounded-md h-9 border-gray-300"
-                style={{ fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif', color: '#374151' }}
-              >
-                Upload Licenses
-              </Button>
-              <Button
-                onClick={() => setShowAddLicenseModal(true)}
-                className="text-white px-4 py-2 rounded-md h-9"
-                style={{ backgroundColor: '#005B94', fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-              >
-                Add License
-              </Button>
             </div>
           </div>
 

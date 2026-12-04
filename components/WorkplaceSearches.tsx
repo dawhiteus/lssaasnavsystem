@@ -258,7 +258,7 @@ export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen
       <PageHeader
         variant="light"
         breadcrumb={["Workplace Manager", "Activity"]}
-        icon={<Activity className="h-7 w-7" />}
+        icon={<Search className="h-7 w-7" />}
         title="Searches"
         subtitle="Track and report on search activity across your teams."
         onAIAssistantOpen={onAIAssistantOpen}

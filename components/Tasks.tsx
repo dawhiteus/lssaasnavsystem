@@ -384,7 +384,9 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
         subtitle="Review upcoming expirations, overdue payments, and setup tasks that require your attention."
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
-      />
+      >
+        <button type="button" onClick={() => setShowNew(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">Add Task</button>
+      </PageHeader>
 
       <div className="px-8 py-6 max-w-7xl mx-auto space-y-5">
 
@@ -433,13 +435,6 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
                 <option value="Completed">Completed</option>
               </select>
             </div>
-            <button
-              onClick={() => setShowNew(true)}
-              style={{ padding: '8px 16px', borderRadius: '8px', border: 'none', backgroundColor: '#005B94', color: '#fff', fontSize: '13px', fontWeight: 500, fontFamily: 'Inter, sans-serif', cursor: 'pointer' }}
-              className="hover:opacity-90 transition-opacity"
-            >
-              Add Task
-            </button>
           </div>
 
           {/* Table */}

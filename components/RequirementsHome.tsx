@@ -677,7 +677,9 @@ export function RequirementsHome() {
         icon={<FileText />}
         title="Requirements"
         subtitle="Manage your workspace requirements and track opportunities."
-      />
+      >
+        <button type="button" onClick={() => setCreateOpen(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">New Requirement</button>
+      </PageHeader>
 
       <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
         {/* Metric cards (demo treatment) */}
@@ -701,12 +703,6 @@ export function RequirementsHome() {
                 <FilterButton value={stageFilter} onChange={(v) => { setStageFilter(v); setPage(1); }} allLabel="All Stages" options={uniq((r) => r.stage)} />
                 <FilterButton value={cityFilter} onChange={(v) => { setCityFilter(v); setPage(1); }} allLabel="All Cities" options={uniq((r) => r.city).filter(Boolean)} />
               </div>
-              <button
-                onClick={() => setCreateOpen(true)}
-                style={{ background: NAVY, color: '#fff', border: 'none', borderRadius: 6, padding: '12px 17px', fontSize: 15, fontWeight: 600, fontFamily: FONT, cursor: 'pointer' }}
-              >
-                New Requirement
-              </button>
             </div>
 
             <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 24, tableLayout: 'fixed' }}>
