@@ -33,7 +33,7 @@ import { RequirementDetailsModal } from './RequirementDetailsModal';
 import { useSearchParams } from 'react-router-dom';
 import { readHubOrigin, formatVerdict, formatPurpose, formatUsd } from './hubOrigin';
 import { useRequirements } from './data/requirementsStore';
-import { TrackerSummary, ViewTabs, StageBoard, DatesTimeline, CollectionLine, attentionOf, type Attention, type TrackerView } from './requirements/RequirementViews';
+import { TrackerSummary, ViewTabs, StageBoard, DatesTimeline, attentionOf, type Attention, type TrackerView } from './requirements/RequirementViews';
 import { ACTIVE_REQUIRED, type FieldProvenance, EMPTY_DETAILS, defaultTasks, defaultTeam, CURRENT_USER_EMAIL, type MvpRequirement } from './data/mvpRequirements';
 
 const FONT = 'Inter, sans-serif';
@@ -740,7 +740,7 @@ export function RequirementsHome() {
                       <td style={td}><StatusBadge label={r.stage} /></td>
                       <td style={td}>{r.budget == null ? <NotProvided /> : money(r.budget)}</td>
                       <td style={{ ...td, paddingRight: 48 }} onClick={(e) => e.stopPropagation()}>{r.collection ? (
-                          <><CollectionPill req={r as MvpRequirement & { collection: NonNullable<MvpRequirement['collection']> }} onOpen={() => openCollection(r)} onAssess={() => setAssessForId(r.id)} onAdd={() => setAddForId(r.id)} onUpdate={() => setUpdateForId(r.id)} /><CollectionLine r={r} /></>
+                          <CollectionPill req={r as MvpRequirement & { collection: NonNullable<MvpRequirement['collection']> }} onOpen={() => openCollection(r)} onAssess={() => setAssessForId(r.id)} onAdd={() => setAddForId(r.id)} onUpdate={() => setUpdateForId(r.id)} />
                         ) : (
                           <button
                             onClick={() => setCollectionForId(r.id)}
