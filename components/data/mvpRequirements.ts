@@ -213,6 +213,21 @@ export interface RequirementOrigin {
   summary: string[];
 }
 
+/** A date a fixed number of days from today, so the demo always has dates to act on. */
+const fromToday = (days: number) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
+const shortDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+/** Default tasks with every earlier stage complete, and the first `doneHere` tasks of the current stage complete. */
+function tasksAt(stage: string, doneHere: number): WorkflowTask[] {
+  const at = STAGES.indexOf(stage as typeof STAGES[number]);
+  let n = 0;
+  return defaultTasks(stage).map((t) => {
+    const i = STAGES.indexOf(t.stage as typeof STAGES[number]);
+    if (i < at) return { ...t, status: 'Completed' as const };
+    if (i === at && n < doneHere) { n++; return { ...t, status: 'Completed' as const }; }
+    return t;
+  });
+}
+
 export const MVP_REQUIREMENTS: MvpRequirement[] = [
   {
     id: 'req-lisbon',
@@ -440,6 +455,129 @@ export const MVP_REQUIREMENTS: MvpRequirement[] = [
       tasks: defaultTasks('Intake'),
       team: defaultTeam(),
       events: [{ id: 'e1', type: 'created', title: 'Requirement Created', description: 'Minneapolis requirement created for Tel Tech', date: 'Oct 5, 2026', actor: 'brent@liquidspace.com' }],
+    },
+  },
+  // Later-stage requirements, so the board shows a full pipeline. Each links a real collection in the demo account.
+  {
+    id: 'req-denver',
+    name: 'Denver Hub',
+    company: 'Tel Tech',
+    status: 'Active',
+    stage: 'Proposal',
+    budget: 6000,
+    city: 'Denver',
+    lastUpdated: fromToday(-2),
+    agentTasks: 2,
+    collection: {
+      name: 'Denver Hub Collection',
+      url: 'https://liquidspace.com/collections/44f4f9b4-9e80-4abc-a97a-cec2baa5ea99',
+      totalSpaces: 5,
+      location: 'In Denver, CO',
+      locationSpaces: 5,
+      budgetLabel: 'Within $6,000/mo',
+      budgetSpaces: 3,
+      peopleLabel: 'For 5-8 people',
+      peopleSpaces: 3,
+      saved: 3,
+      shortlisted: 2,
+      updated: shortDate(fromToday(-9)),
+    },
+    details: {
+      ...EMPTY_DETAILS,
+      createdDate: fromToday(-48),
+      location: 'Denver, CO',
+      capacity: '6',
+      size: '900',
+      workspaceType: 'Private Office',
+      configuration: 'Single space',
+      otherFunctional: 'Near Union Station.',
+      startDate: fromToday(52),
+      termLength: '12',
+      closeDate: fromToday(26),
+      tasks: tasksAt('Proposal', 1),
+      team: defaultTeam(),
+      events: [{ id: 'e1', type: 'created', title: 'Requirement Created', description: 'Denver Hub requirement created for Tel Tech', date: shortDate(fromToday(-48)), actor: 'brent@liquidspace.com' }],
+    },
+  },
+  {
+    id: 'req-porto',
+    name: 'Porto',
+    company: 'Tel Tech',
+    status: 'Active',
+    stage: 'Contracting',
+    budget: 6000,
+    city: 'Porto',
+    lastUpdated: fromToday(-1),
+    agentTasks: 2,
+    collection: {
+      name: 'Porto Collection',
+      url: 'https://liquidspace.com/collections/85361f6e-0113-4954-a782-54c933b5155c',
+      totalSpaces: 3,
+      location: 'In Porto, Portugal',
+      locationSpaces: 3,
+      budgetLabel: 'Within $6,000/mo',
+      budgetSpaces: 2,
+      peopleLabel: 'For 12-21 people',
+      peopleSpaces: 2,
+      saved: 3,
+      shortlisted: 1,
+      updated: shortDate(fromToday(-20)),
+    },
+    details: {
+      ...EMPTY_DETAILS,
+      createdDate: fromToday(-75),
+      location: 'Porto, Portugal',
+      capacity: '15',
+      size: '2000',
+      workspaceType: 'Team Office',
+      configuration: 'Single space',
+      startDate: fromToday(38),
+      termLength: '24',
+      closeDate: fromToday(12),
+      tasks: tasksAt('Contracting', 0),
+      team: defaultTeam(),
+      events: [{ id: 'e1', type: 'created', title: 'Requirement Created', description: 'Porto requirement created for Tel Tech', date: shortDate(fromToday(-75)), actor: 'brent@liquidspace.com' }],
+    },
+  },
+  {
+    id: 'req-chicago',
+    name: 'Chicago',
+    company: 'Tel Tech',
+    status: 'Active',
+    stage: 'Execution',
+    budget: 19000,
+    city: 'Chicago',
+    lastUpdated: fromToday(0),
+    agentTasks: 2,
+    collection: {
+      name: 'Chicago Collection',
+      url: 'https://liquidspace.com/collections/a09a0bd0-054b-4da8-89f0-ef9816a8c2fa',
+      totalSpaces: 8,
+      location: 'In Chicago, IL',
+      locationSpaces: 8,
+      budgetLabel: 'Within $19,000/mo',
+      budgetSpaces: 6,
+      peopleLabel: 'For 20-35 people',
+      peopleSpaces: 4,
+      saved: 6,
+      shortlisted: 1,
+      updated: shortDate(fromToday(-40)),
+    },
+    details: {
+      ...EMPTY_DETAILS,
+      createdDate: fromToday(-110),
+      location: 'Chicago, IL',
+      capacity: '25',
+      size: '4800',
+      workspaceType: 'Office Suite',
+      configuration: 'Single space',
+      otherFunctional: 'The Loop or West Loop.',
+      startDate: fromToday(7),
+      termLength: '24',
+      closeDate: fromToday(-9),
+      tasks: tasksAt('Execution', 1),
+      team: defaultTeam(),
+      events: [{ id: 'e1', type: 'created', title: 'Requirement Created', description: 'Chicago requirement created for Tel Tech', date: shortDate(fromToday(-110)), actor: 'brent@liquidspace.com' }],
     },
   },
 ];

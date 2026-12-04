@@ -4,7 +4,7 @@ import { MVP_REQUIREMENTS, type MvpRequirement } from './mvpRequirements';
 // Small store so the Requirements and Requirement Tasks pages share one dataset.
 // The demo keeps its requirements in this browser (localStorage), so a link opened in a new tab or from an email
 // finds requirements created during a demo. Open any page with ?resetDemo=1 to go back to the seed data.
-const KEY = 'tm.requirements.v1';
+const KEY = 'tm.requirements.v2';
 
 function load(): MvpRequirement[] {
   try {

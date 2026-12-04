@@ -33,6 +33,7 @@ import { RequirementDetailsModal } from './RequirementDetailsModal';
 import { useSearchParams } from 'react-router-dom';
 import { readHubOrigin, formatVerdict, formatPurpose, formatUsd } from './hubOrigin';
 import { useRequirements } from './data/requirementsStore';
+import { TrackerSummary, ViewTabs, StageBoard, DatesTimeline, CollectionLine, attentionOf, type Attention, type TrackerView } from './requirements/RequirementViews';
 import { ACTIVE_REQUIRED, type FieldProvenance, EMPTY_DETAILS, defaultTasks, defaultTeam, CURRENT_USER_EMAIL, type MvpRequirement } from './data/mvpRequirements';
 
 const FONT = 'Inter, sans-serif';
@@ -293,6 +294,12 @@ export function RequirementsHome() {
   const [statusFilter, setStatusFilter] = useState('');
   const [stageFilter, setStageFilter] = useState('');
   const [cityFilter, setCityFilter] = useState('');
+  const [flag, setFlag] = useState<Attention | null>(null);
+  const [view, setViewRaw] = useState<TrackerView>(() => {
+    try { const v = window.localStorage.getItem('tm.requirementsView'); return v === 'board' || v === 'timeline' ? v : 'table'; } catch { return 'table'; }
+  });
+  /** Each person's last view is remembered in this browser. */
+  const setView = (v: TrackerView) => { setViewRaw(v); try { window.localStorage.setItem('tm.requirementsView', v); } catch { /* ignore */ } };
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'name', dir: 'asc' });
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
@@ -416,7 +423,8 @@ export function RequirementsHome() {
       (r) =>
         (!statusFilter || r.status === statusFilter) &&
         (!stageFilter || r.stage === stageFilter) &&
-        (!cityFilter || r.city === cityFilter),
+        (!cityFilter || r.city === cityFilter) &&
+        (!flag || attentionOf(r).has(flag)),
     );
     const val = (r: MvpRequirement): string | number =>
       sort.key === 'collection' ? (r.collection ? r.collection.totalSpaces : -1) : sort.key === 'budget' ? (r.budget ?? -1) : (r as any)[sort.key];
@@ -426,7 +434,7 @@ export function RequirementsHome() {
       return sort.dir === 'asc' ? c : -c;
     });
     return out;
-  }, [rows, statusFilter, stageFilter, cityFilter, sort]);
+  }, [rows, statusFilter, stageFilter, cityFilter, flag, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(page, totalPages);
@@ -528,7 +536,7 @@ export function RequirementsHome() {
     const created = items.map((d, i) => buildRequirement(d, i));
     setRows((rs) => [...created, ...rs]);
     // Make sure the new requirement is visible: clear filters and show newest first.
-    setStatusFilter(''); setStageFilter(''); setCityFilter(''); setSort({ key: 'lastUpdated', dir: 'desc' }); setPage(1);
+    setStatusFilter(''); setStageFilter(''); setCityFilter(''); setFlag(null); setView('table'); setSort({ key: 'lastUpdated', dir: 'desc' }); setPage(1);
     const drafts = created.filter((c, i) => c.status === 'Draft' && items[i].status !== 'Draft');
     const base = created.length === 1 ? `Requirement "${created[0].name}" ${created[0].status === 'Draft' ? 'saved as a Draft' : 'created'}.` : `${created.length} requirements created: ${created.map((c) => c.name).join(', ')}.`;
     const nQ = items.reduce((n, it) => n + (it.intake?.questions.length ?? 0), 0);
@@ -665,31 +673,36 @@ export function RequirementsHome() {
         breadcrumb={["Transaction Manager"]}
         maxWidth={1280}
         icon={<FileText />}
-        title="Requirements"
-        subtitle="Manage your workspace requirements and track opportunities."
+        title="Requirements Tracker"
+        subtitle="Track every workspace requirement from intake to handoff: its stage, how well its collection fits and when it closes."
       >
         <button type="button" onClick={() => setCreateOpen(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">New Requirement</button>
       </PageHeader>
 
       <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
-        <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
-          {metrics.map((m) => (
-            <StatCard key={m.label} label={m.label} value={m.value} detail={m.sub} tone={m.tone} icon={<m.Icon size={16} />} />
-          ))}
-        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <TrackerSummary rows={rows} flag={flag} onFlag={(f) => { setFlag(f); setPage(1); }} />
+
+        <ViewTabs
+          view={view}
+          onView={setView}
+          counts={{ table: filtered.length, board: filtered.length, timeline: filtered.length }}
+          right={<>
+            <SelectFilter value={statusFilter} onChange={(v) => { setStatusFilter(v); setPage(1); }} allLabel="All statuses" options={uniq((r) => r.status)} />
+            <SelectFilter value={stageFilter} onChange={(v) => { setStageFilter(v); setPage(1); }} allLabel="All stages" options={uniq((r) => r.stage)} />
+            <SelectFilter value={cityFilter} onChange={(v) => { setCityFilter(v); setPage(1); }} allLabel="All cities" options={uniq((r) => r.city).filter(Boolean)} />
+            {(statusFilter || stageFilter || cityFilter || flag) && (
+              <button type="button" onClick={() => { setStatusFilter(''); setStageFilter(''); setCityFilter(''); setFlag(null); setPage(1); }} style={{ height: 36, padding: '0 8px', border: 0, background: 'transparent', color: T.ls500, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: 'pointer' }}>Clear filters</button>
+            )}
+          </>}
+        />
+
+        {view === 'board' && <StageBoard rows={filtered} onOpen={(r) => setDetailId(r.id)} onCreateCollection={(r) => setCollectionForId(r.id)} />}
+        {view === 'timeline' && <DatesTimeline rows={filtered} onOpen={(r) => setDetailId(r.id)} />}
 
         {/* Table card */}
-        <div className="ls-card" style={{ marginTop: 24, overflow: 'visible' }}>
+        {view === 'table' && <div className="ls-card" style={{ overflow: 'visible' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '16px 20px' }}>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <SelectFilter value={statusFilter} onChange={(v) => { setStatusFilter(v); setPage(1); }} allLabel="All statuses" options={uniq((r) => r.status)} />
-                <SelectFilter value={stageFilter} onChange={(v) => { setStageFilter(v); setPage(1); }} allLabel="All stages" options={uniq((r) => r.stage)} />
-                <SelectFilter value={cityFilter} onChange={(v) => { setCityFilter(v); setPage(1); }} allLabel="All cities" options={uniq((r) => r.city).filter(Boolean)} />
-              </div>
-              <span style={{ fontSize: 13, color: T.muted }}>{filtered.length} requirement{filtered.length === 1 ? '' : 's'}</span>
-            </div>
-
             <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
               <thead>
                 <tr>
@@ -710,7 +723,7 @@ export function RequirementsHome() {
                 {visible.length === 0 ? (
                   <tr>
                     <td colSpan={8} style={{ ...td, textAlign: 'center', color: '#9CA3AF', padding: 40 }}>
-                      No requirements match your filters.
+                      No requirements match these filters.
                     </td>
                   </tr>
                 ) : (
@@ -727,7 +740,7 @@ export function RequirementsHome() {
                       <td style={td}><StatusBadge label={r.stage} /></td>
                       <td style={td}>{r.budget == null ? <NotProvided /> : money(r.budget)}</td>
                       <td style={{ ...td, paddingRight: 48 }} onClick={(e) => e.stopPropagation()}>{r.collection ? (
-                          <CollectionPill req={r as MvpRequirement & { collection: NonNullable<MvpRequirement['collection']> }} onOpen={() => openCollection(r)} onAssess={() => setAssessForId(r.id)} onAdd={() => setAddForId(r.id)} onUpdate={() => setUpdateForId(r.id)} />
+                          <><CollectionPill req={r as MvpRequirement & { collection: NonNullable<MvpRequirement['collection']> }} onOpen={() => openCollection(r)} onAssess={() => setAssessForId(r.id)} onAdd={() => setAddForId(r.id)} onUpdate={() => setUpdateForId(r.id)} /><CollectionLine r={r} /></>
                         ) : (
                           <button
                             onClick={() => setCollectionForId(r.id)}
@@ -748,6 +761,7 @@ export function RequirementsHome() {
 
             <Pager pageSize={pageSize} onPageSize={(n) => { setPageSize(n); setPage(1); }} page={current} totalPages={totalPages} onPage={setPage} start={start} count={visible.length} total={filtered.length} />
           </div>
+        </div>}
         </div>
       </div>
 
