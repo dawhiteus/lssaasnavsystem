@@ -4,6 +4,8 @@ export const DAY_MS = 86400000;
 export const toISO = (d: Date) => d.toISOString().slice(0, 10);
 export const inDays = (n: number) => toISO(new Date(Date.now() + n * DAY_MS));
 export const isISODate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+/** Last day of the month n months from now, as YYYY-MM-DD. Keeps demo term ends a fixed distance from today. */
+export const endOfMonthIn = (n: number) => { const d = new Date(); return toISO(new Date(Date.UTC(d.getFullYear(), d.getMonth() + n + 1, 0))); };
 export const daysFromNow = (iso: string) => Math.round((new Date(iso + 'T00:00:00').getTime() - new Date(new Date().toDateString()).getTime()) / DAY_MS);
 
 // Agreement Type — the kind of agreement a tracked space is held under (shown
@@ -185,7 +187,7 @@ export const mockLicenses = [
     seats: 45,
     marketRateComparison: "—",
     startDate: "2025-12-01",
-    endDate: "2027-11-30",
+    endDate: endOfMonthIn(2),
     operator: "IWG",
     status: 'Active',
     paymentInfo: "Monthly ACH Auto-Pay",
@@ -227,7 +229,7 @@ export const mockLicenses = [
     seats: 40,
     marketRateComparison: "+54%",
     startDate: "2023-11-01",
-    endDate: "2028-10-31",
+    endDate: endOfMonthIn(4),
     operator: "Industrious",
     status: 'Active',
     paymentInfo: "Monthly ACH Auto-Pay",
@@ -269,7 +271,7 @@ export const mockLicenses = [
     seats: 48,
     marketRateComparison: "-2%",
     startDate: "2024-12-01",
-    endDate: "2027-11-30",
+    endDate: endOfMonthIn(0),
     operator: "Industrious",
     status: 'Active',
     paymentInfo: "Monthly ACH Auto-Pay",
@@ -311,7 +313,7 @@ export const mockLicenses = [
     seats: 35,
     marketRateComparison: "+13%",
     startDate: "2024-02-01",
-    endDate: "2028-01-31",
+    endDate: endOfMonthIn(1),
     operator: "WeWork",
     status: 'Active',
     paymentInfo: "Monthly ACH Auto-Pay",
@@ -521,7 +523,7 @@ export const mockLicenses = [
     seats: 20,
     marketRateComparison: "-1%",
     startDate: "2025-10-01",
-    endDate: "2027-09-30",
+    endDate: endOfMonthIn(3),
     operator: "Novel Coworking",
     status: 'Active',
     paymentInfo: "Monthly ACH Auto-Pay",
@@ -649,7 +651,7 @@ export const mockLicenses = [
     seats: 0,
     marketRateComparison: "—",
     startDate: "2025-12-01",
-    endDate: "2027-11-30",
+    endDate: endOfMonthIn(1),
     operator: "Servcorp",
     status: 'Active',
     paymentInfo: "Monthly Card Payment",

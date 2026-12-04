@@ -4,11 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Badge } from './ui/badge';
-import { StatusBadge, selectStyle } from './wm/ds';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { ChevronsUpDown, Upload, Search, Filter, Plus, MoreHorizontal, MapPin, Calendar, FileText, Building2, DollarSign, Users, TrendingUp, Clock } from 'lucide-react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend } from 'recharts';
+import { Upload, Download, Plus, FileText } from 'lucide-react';
+import { StatusBadge } from './wm/ds';
+import { LicenseIndex } from './license/LicenseIndex';
+import { toAgreement, type Agreement } from './license/agreements';
 import { UploadLicenseModal } from './UploadLicenseModal';
 import { LicenseDetailModal } from './LicenseDetailModal';
 import { AddLicenseModal } from './AddLicenseModal';
@@ -471,66 +472,40 @@ export function LicenseTracker({
     return baseSpaces;
   };
 
-  // Summary cards are computed from the licenses in the table.
-  const currentLicenses = licenses.filter((l) => ['Active', 'Expiring Soon'].includes(getStatusLabel(l)));
-  const totalLicenses = licenses.length;
-  const totalMonthlyCost = currentLicenses.reduce((sum, l) => sum + (l.cost || 0), 0);
-  const totalSeats = currentLicenses.reduce((sum, l) => sum + (l.seats || 0), 0);
-  const costPerSeat = totalSeats ? totalMonthlyCost / totalSeats : 0;
-  const TYPE_COLORS: Record<string, string> = {
-    'Dedicated (External License)': '#338fc7',
-    'Dedicated (LiquidSpace)': '#005b94',
-    'Traditional Lease': '#99c7e3',
-    'Virtual Office': '#66abd5',
-    'Managed Space': '#002238',
-    'On-Demand': '#cce3f1',
+  const agreements = licenses.filter((l) => l.status !== 'Archived').map(toAgreement);
+
+  const exportCsv = () => {
+    const cols = ['License ID', 'Location', 'Operator', 'Type', 'Seats', 'Cost per month (USD)', 'Rate vs market', 'Term end', 'Notice period', 'Notice date'];
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = agreements.map((a) => [a.id, a.place, a.operator, a.type, a.seats ?? '', a.cost, a.rec.marketRateComparison ?? '', a.termEnd ?? 'Rolling', a.rec.notificationPeriod ?? '', a.noticeDate ?? ''].map(esc).join(','));
+    const url = URL.createObjectURL(new Blob([[cols.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = 'license-tracker.csv'; link.click();
+    URL.revokeObjectURL(url);
   };
-  const licenseTypeData = LICENSE_TYPES
-    .map((name) => ({ name, value: licenses.filter((l) => l.type === name).length, color: TYPE_COLORS[name] }))
-    .map((d) => ({ ...d, percentage: totalLicenses ? (d.value / totalLicenses) * 100 : 0 }));
 
-  const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) => {
-    const RADIAN = Math.PI / 180;
-    // Position labels closer to center to prevent bleeding
-    const radius = innerRadius + (outerRadius - innerRadius) * 0.6;
-    const x = cx + radius * Math.cos(-midAngle * RADIAN);
-    const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
+  const renderRate = (a: Agreement) => {
+    if (a.rvm == null) return <span style={{ color: '#9ca3af' }}>—</span>;
+    const detail = MARKET_RATE_DETAILS[a.rec.id];
     return (
-      <text 
-        x={x} 
-        y={y} 
-        fill="white" 
-        textAnchor="middle"
-        dominantBaseline="central"
-        style={{ fontSize: '12px', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}
+      <div
+        style={{ display: 'inline-block' }}
+        onMouseEnter={(e) => {
+          if (!detail) return;
+          const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+          setTooltipState({ id: a.rec.id, x: rect.left + rect.width / 2, y: rect.top });
+        }}
+        onMouseLeave={() => setTooltipState(null)}
       >
-        {`${(percent * 100).toFixed(0)}%`}
-      </text>
+        <span style={{ fontWeight: 600, color: a.rvm < 0 ? '#15803d' : a.rvm > 5 ? '#b91c1c' : '#6b7280', cursor: detail ? 'help' : 'default' }}>
+          {a.rvm > 0 ? '+' : ''}{a.rvm}%
+        </span>
+        {tooltipState && tooltipState.id === a.rec.id && detail && <MarketTooltip detail={detail} pos={{ x: tooltipState.x, y: tooltipState.y }} />}
+      </div>
     );
   };
 
-  const ProgressBar = ({ value, max, color, label }: { value: number; max: number; color: string; label: string }) => (
-    <div className="space-y-1">
-      <div className="flex justify-between items-center">
-        <span style={{ fontSize: '14px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-          {label}
-        </span>
-        <span style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
-          {value}
-        </span>
-      </div>
-      <div className="w-full rounded-full h-1.5" style={{ backgroundColor: '#f3f4f6' }}>
-        <div 
-          className="h-1.5 rounded-full transition-all duration-500 ease-out"
-          style={{ 
-            width: `${(value / max) * 100}%`, 
-            backgroundColor: color 
-          }}
-        />
-      </div>
-    </div>
-  );
+  const headerBtn: React.CSSProperties = { height: 36, padding: '0 14px', borderRadius: 12, border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#374151', fontSize: 13, fontWeight: 500, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 };
 
   return (
     <div className="min-h-screen bg-muted/30">
@@ -544,319 +519,29 @@ export function LicenseTracker({
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
       >
-        <button type="button" onClick={() => setShowUploadModal(true)} style={{ height: 36, padding: '0 14px', borderRadius: 12, border: '1px solid #d1d5db', backgroundColor: '#fff', color: '#374151', fontSize: 13, fontWeight: 500, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:bg-gray-50">Upload Licenses</button>
-        <button type="button" onClick={() => setShowAddLicenseModal(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">Add License</button>
+        <button type="button" onClick={() => setShowUploadModal(true)} style={headerBtn} className="hover:bg-gray-50"><Upload className="h-4 w-4" />Import Licenses</button>
+        <button type="button" onClick={exportCsv} style={headerBtn} className="hover:bg-gray-50"><Download className="h-4 w-4" />Export CSV</button>
+        <button type="button" onClick={() => setShowAddLicenseModal(true)} style={{ ...headerBtn, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontWeight: 600 }} className="hover:opacity-90"><Plus className="h-4 w-4" />Add License</button>
       </PageHeader>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-8 pt-4 pb-12 space-y-6">
-        {/* Enhanced Summary Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Enhanced Total Licenses Card */}
-          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
-            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: '#e6f1f8', border: '1px solid #cce3f1' }}
-                  >
-                    <Building2 className="h-5 w-5" style={{ color: '#004d7d' }} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
-                      Total Licenses
-                    </div>
-                    <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-                      Across all locations
-                    </div>
-                  </div>
-                </div>
-                
-                <div 
-                  className="mb-4" 
-                  style={{ fontSize: '32px', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', color: '#002238', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}
-                >
-                  {totalLicenses}
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                {licenseTypeData.map((t) => (
-                  <ProgressBar key={t.name} value={t.value} max={totalLicenses} color={t.color} label={t.name} />
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Enhanced Total Monthly Cost Card */}
-          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
-            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div 
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0' }}
-                  >
-                    <DollarSign className="h-5 w-5" style={{ color: '#047857' }} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
-                      Total Monthly Cost
-                    </div>
-                    <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-                      Active and expiring licenses
-                    </div>
-                  </div>
-                </div>
-                
-                <div 
-                  className="mb-4" 
-                  style={{ fontSize: '32px', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', color: '#002238', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}
-                >
-                  {formatCurrency(totalMonthlyCost)}
-                </div>
-              </div>
-              
-              <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 rounded-xl" style={{ backgroundColor: '#f8f9fa', border: '1px solid #f3f4f6' }}>
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4" style={{ color: '#6b7280' }} />
-                    <span style={{ fontSize: '14px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-                      Total Seats
-                    </span>
-                  </div>
-                  <span style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
-                    {totalSeats.toLocaleString()}
-                  </span>
-                </div>
-                
-                <div className="flex items-center justify-between p-3 rounded-xl" style={{ backgroundColor: '#f8f9fa', border: '1px solid #f3f4f6' }}>
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4" style={{ color: '#6b7280' }} />
-                    <span style={{ fontSize: '14px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-                      Cost per Seat
-                    </span>
-                  </div>
-                  <span style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
-                    {formatCurrency(costPerSeat)}
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Enhanced Pie Chart Card */}
-          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
-            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
-              <div className="flex items-center gap-3 mb-4">
-                <div 
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: '#f5f3ff', border: '1px solid #ddd6fe' }}
-                >
-                  <FileText className="h-5 w-5" style={{ color: '#6d28d9' }} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
-                    License Distribution
-                  </div>
-                  <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
-                    By agreement type
-                  </div>
-                </div>
-              </div>
-              
-              <div style={{ height: 148 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
-                    <Pie
-                      data={licenseTypeData.filter((d) => d.value > 0)}
-                      cx="50%"
-                      cy="50%"
-                      labelLine={false}
-                      label={renderCustomLabel}
-                      outerRadius={60}
-                      innerRadius={25}
-                      fill="#8884d8"
-                      dataKey="value"
-                      strokeWidth={2}
-                      stroke="#ffffff"
-                    >
-                      {licenseTypeData.filter((d) => d.value > 0).map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-
-              {/* Legend */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginTop: 12 }}>
-                {licenseTypeData.map((entry, index) => (
-                  <div key={index} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <div style={{ width: 8, height: 8, borderRadius: 9999, backgroundColor: entry.color, flexShrink: 0 }} />
-                    <span style={{ fontSize: 12, color: '#6b7280', fontFamily: 'Inter, sans-serif', flex: 1 }}>{entry.name}</span>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>{entry.value}</span>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Licenses Table Card */}
-        <Card className="ls-card overflow-hidden" style={{ borderRadius: 16 }}>
-          {/* Filter Section */}
-          <div className="px-5 py-4 border-b" style={{ borderColor: '#f3f4f6' }}>
-            <div className="flex flex-wrap gap-2 items-center">
-              <div style={{ position: 'relative' }}>
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  style={{ ...selectStyle, ...(statusFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
-                >
-                  <option value="all">All Statuses</option>
-                  {STATUS_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </div>
-              <div style={{ position: 'relative' }}>
-                <select
-                  value={typeFilter}
-                  onChange={(e) => setTypeFilter(e.target.value)}
-                  style={{ ...selectStyle, ...(typeFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
-                >
-                  <option value="all">All Types</option>
-                  {LICENSE_TYPES.map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </div>
-              <div style={{ position: 'relative' }}>
-                <select
-                  value={termFilter}
-                  onChange={(e) => setTermFilter(e.target.value)}
-                  style={{ ...selectStyle, ...(termFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
-                >
-                  <option value="all">All Term Ends</option>
-                  {TERM_END_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </select>
-              </div>
-              <div style={{ position: 'relative' }}>
-                <select
-                  value={operatorFilter}
-                  onChange={(e) => setOperatorFilter(e.target.value)}
-                  style={{ ...selectStyle, ...(operatorFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
-                >
-                  <option value="all">All Operators</option>
-                  {operatorOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {/* Table Section */}
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-b" style={{ borderColor: '#f3f4f6', backgroundColor: '#fff' }}>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Status
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Location
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Type
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Cost/Month
-                  </TableHead>
-                  <TableHead className="py-3 px-4 text-center" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Rate vs Mkt
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Term End
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Operator
-                  </TableHead>
-                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                    Actions
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredLicenses.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={8} className="py-12 text-center" style={{ color: '#9CA3AF', fontSize: 14, fontFamily: 'Inter, sans-serif' }}>
-                      No licenses match your filters.
-                    </TableCell>
-                  </TableRow>
-                )}
-                {filteredLicenses.map((license) => (
-                  <TableRow 
-                    key={license.id} 
-                    className="border-b hover:bg-gray-50 transition-colors cursor-pointer" 
-                    style={{ borderColor: '#f3f4f6' }}
-                    onClick={() => handleViewLicense(license)}
-                  >
-                    <TableCell className="py-3 px-4">
-                      {getStatusBadge(license)}
-                    </TableCell>
-                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', fontWeight: 500, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
-                      {license.location || license.city}
-                    </TableCell>
-                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
-                      {license.type}
-                    </TableCell>
-                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}>
-                      {formatCurrency(license.cost)}
-                    </TableCell>
-                    <TableCell className="py-3 px-4 text-center">
-                      <div
-                        style={{ display: 'inline-block' }}
-                        onMouseEnter={(e) => {
-                          const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-                          setTooltipState({ id: license.id, x: rect.left + rect.width / 2, y: rect.top });
-                        }}
-                        onMouseLeave={() => setTooltipState(null)}
-                      >
-                        <span style={{
-                          display: 'inline-flex', alignItems: 'center',
-                          padding: '2px 10px', borderRadius: 9999,
-                          fontSize: 12, fontWeight: 600, fontFamily: 'Inter, sans-serif',
-                          cursor: 'default', whiteSpace: 'nowrap',
-                          ...getMarketBadgeStyle(license.marketRateComparison),
-                        }}>
-                          {license.marketRateComparison}
-                        </span>
-                        {tooltipState?.id === license.id && MARKET_RATE_DETAILS[license.id] && (
-                          <MarketTooltip detail={MARKET_RATE_DETAILS[license.id]} pos={{ x: tooltipState.x, y: tooltipState.y }} />
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
-                      {formatTermEnd(license.endDate)}
-                    </TableCell>
-                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
-                      {license.operator}
-                    </TableCell>
-                    <TableCell className="py-3 px-4">
-                      <LicenseActionsDropdown
-                        license={license}
-                        onViewDetails={() => handleViewLicense(license)}
-                        onViewPayments={() => navigate('/license/payments')}
-                        onViewTasks={() => navigate('/license/tasks')}
-                        onEdit={() => handleEditLicense(license)}
-                        onCreateCollection={() => handleGenerateCollection(license)}
-                        onViewCollection={generatedCollections.has(license.id) ? () => handleViewCollection(license) : undefined}
-                        onCreateRequirement={() => navigate(`/transactions/list?fromLicense=${encodeURIComponent(license.licenseId)}`)}
-                      />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </Card>
+      <div className="max-w-7xl mx-auto px-8 pt-4 pb-12">
+        <LicenseIndex
+          agreements={agreements}
+          onOpen={handleViewLicense}
+          renderRate={renderRate}
+          renderActions={(license) => (
+            <LicenseActionsDropdown
+              license={license}
+              onViewDetails={() => handleViewLicense(license)}
+              onViewPayments={() => navigate('/license/payments')}
+              onViewTasks={() => navigate('/license/tasks')}
+              onEdit={() => handleEditLicense(license)}
+              onCreateCollection={() => handleGenerateCollection(license)}
+              onViewCollection={generatedCollections.has(license.id) ? () => handleViewCollection(license) : undefined}
+              onCreateRequirement={() => navigate(`/transactions/list?fromLicense=${encodeURIComponent(license.licenseId)}`)}
+            />
+          )}
+        />
       </div>
 
       {/* Modals */}
