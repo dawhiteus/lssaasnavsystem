@@ -90,3 +90,78 @@ export const Bar = ({ pct, color = T.ls500 }: { pct: number; color?: string }) =
 
 export const axisTick = { fontSize: 11, fill: T.muted, fontFamily: FONT };
 export const tooltipStyle: React.CSSProperties = { borderRadius: 12, border: `1px solid ${T.border}`, fontSize: 12, fontFamily: FONT, boxShadow: '0 8px 24px rgba(0,0,0,.08)' };
+
+// ─── Shared list-page parts (Requirements, Tasks, License Admin) ──────────────
+
+type Tone = keyof typeof T.tint;
+const TONES: Record<string, Tone> = {
+  active: 'green', completed: 'green', paid: 'green', executed: 'green', approved: 'green', 'on track': 'green',
+  draft: 'slate', archived: 'slate', inactive: 'slate', cancelled: 'slate', unassigned: 'slate', 'month-to-month': 'slate',
+  intake: 'blue', 'in progress': 'blue', future: 'blue', scheduled: 'blue', open: 'blue', upcoming: 'blue',
+  evaluation: 'amber', pending: 'amber', due: 'amber', 'not started': 'amber', 'expiring soon': 'amber', 'renewal due': 'amber',
+  proposal: 'purple', negotiation: 'purple', shortlist: 'purple', review: 'purple',
+  overdue: 'red', expired: 'red', failed: 'red', 'at risk': 'red',
+};
+export const toneFor = (label: string): Tone => TONES[label.trim().toLowerCase()] ?? 'slate';
+
+/** Status / stage badge: tinted, 12 / 600, tone picked from the label. */
+export function StatusBadge({ label, tone }: { label: string; tone?: Tone }) {
+  return <Badge tone={tone ?? toneFor(label)} style={{ fontSize: 12, padding: '2px 10px' }}>{label}</Badge>;
+}
+
+const CHEVRON = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`;
+
+/** v4 native select for filter rows: 36 high, radius 10, 1px #d1d5db. */
+export const selectStyle: React.CSSProperties = {
+  appearance: 'none', WebkitAppearance: 'none', height: 36, padding: '0 32px 0 12px', borderRadius: 10,
+  border: `1px solid ${T.borderStrong}`, background: `#fff ${CHEVRON} no-repeat right 10px center`, color: T.text,
+  fontSize: 13, fontWeight: 500, fontFamily: FONT, cursor: 'pointer', outline: 'none',
+};
+
+export function SelectFilter({ value, onChange, allLabel, options }: { value: string; onChange: (v: string) => void; allLabel: string; options: string[] }) {
+  return (
+    <select value={value} onChange={e => onChange(e.target.value)} style={{ ...selectStyle, color: value ? T.heading : T.text, borderColor: value ? T.ls200 : T.borderStrong, background: `${value ? T.ls50 : '#fff'} ${CHEVRON} no-repeat right 10px center` }}>
+      <option value="">{allLabel}</option>
+      {options.map(o => <option key={o} value={o}>{o}</option>)}
+    </select>
+  );
+}
+
+/** Table footer: rows-per-page and range on the left, compact pager on the right. */
+export function Pager({ pageSize, onPageSize, page, totalPages, onPage, start, count, total }: {
+  pageSize: number; onPageSize: (n: number) => void; page: number; totalPages: number; onPage: (p: number) => void; start: number; count: number; total: number;
+}) {
+  const pb = (on: boolean, disabled = false): React.CSSProperties => ({ minWidth: 32, height: 32, padding: '0 10px', borderRadius: 8, border: on ? `1px solid ${T.ls500}` : `1px solid transparent`, background: on ? T.ls500 : 'transparent', color: on ? '#fff' : disabled ? T.disabled : T.text, fontSize: 13, fontWeight: on ? 600 : 500, fontFamily: FONT, cursor: disabled ? 'default' : 'pointer' });
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', borderTop: `1px solid ${T.border}`, fontSize: 13, color: T.muted, fontFamily: FONT, ...NUM }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span>Rows per page</span>
+        <select value={pageSize} onChange={e => onPageSize(Number(e.target.value))} style={{ ...selectStyle, height: 32 }}>
+          {[10, 25, 50].map(n => <option key={n} value={n}>{n}</option>)}
+        </select>
+        <span>{total === 0 ? '0' : `${start + 1}–${start + count}`} of {total}</span>
+      </div>
+      <div style={{ display: 'flex', gap: 2 }}>
+        <button onClick={() => onPage(Math.max(1, page - 1))} disabled={page === 1} style={pb(false, page === 1)}>Previous</button>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => <button key={p} onClick={() => onPage(p)} style={pb(p === page)}>{p}</button>)}
+        <button onClick={() => onPage(Math.min(totalPages, page + 1))} disabled={page === totalPages} style={pb(false, page === totalPages)}>Next</button>
+      </div>
+    </div>
+  );
+}
+
+/** Label-first stat card with a tinted icon tile (as on the Dashboard). */
+export function StatCard({ label, value, detail, icon, tone = 'blue', valueColor }: { label: string; value: React.ReactNode; detail?: React.ReactNode; icon?: React.ReactNode; tone?: Tone; valueColor?: string }) {
+  return (
+    <Card pad="20px 22px">
+      {icon && <IconTile tone={tone}>{icon}</IconTile>}
+      <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', color: T.muted, marginTop: icon ? 14 : 0 }}>{label}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: valueColor ?? T.heading, lineHeight: 1.15, margin: '4px 0 2px', letterSpacing: '-0.02em', ...NUM }}>{value}</div>
+      {detail && <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.45 }}>{detail}</div>}
+    </Card>
+  );
+}
+
+/** Table header cell for sortable list tables. */
+export const thList: React.CSSProperties = { ...th, padding: '10px 16px', cursor: 'pointer', userSelect: 'none' };
+export const tdList: React.CSSProperties = { padding: '12px 16px', fontSize: 13, color: T.text, fontFamily: FONT, borderTop: `1px solid ${T.hairline}`, ...NUM };

@@ -103,24 +103,24 @@ export function FundingSources({
   const getStatusBadgeStyle = (status: string) => {
     switch (status) {
       case 'Active':
-        return 'bg-green-600 text-white';
+        return 'bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] hover:bg-[#ecfdf5]';
       case 'Pending':
-        return 'bg-orange-500 text-white';
+        return 'bg-[#fffbeb] border border-[#fde68a] text-[#b45309] hover:bg-[#fffbeb]';
       case 'Inactive':
-        return 'bg-gray-500 text-white';
+        return 'bg-[#f9fafb] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f9fafb]';
       default:
-        return 'bg-gray-500 text-white';
+        return 'bg-[#f9fafb] border border-[#e5e7eb] text-[#4b5563] hover:bg-[#f9fafb]';
     }
   };
 
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'Corporate Card':
-        return <CreditCard className="w-4 h-4 text-blue-600" />;
+        return <CreditCard className="w-4 h-4 " style={{ color: '#005b94' }} />;
       case 'Budget Allocation':
-        return <DollarSign className="w-4 h-4 text-green-600" />;
+        return <DollarSign className="w-4 h-4 " style={{ color: '#047857' }} />;
       case 'Purchase Order':
-        return <Building className="w-4 h-4 text-purple-600" />;
+        return <Building className="w-4 h-4 " style={{ color: '#6d28d9' }} />;
       default:
         return <CreditCard className="w-4 h-4 text-gray-600" />;
     }
@@ -196,10 +196,10 @@ export function FundingSources({
       </PageHeader>
 
       {/* Main Content */}
-      <div className="px-8 py-6 max-w-7xl mx-auto">
+      <div className="px-8 pt-4 pb-12 max-w-7xl mx-auto">
         <Card 
-          className="bg-white border-0 shadow-card"
-          style={{ borderRadius: '12px' }}
+          className="ls-card overflow-hidden"
+          style={{ borderRadius: 16 }}
         >
           <CardContent className="p-0">
             {/* Funding Sources Table */}
@@ -207,36 +207,36 @@ export function FundingSources({
               <Table>
                 <TableHeader>
                   <TableRow 
-                    className="border-b bg-gray-50"
-                    style={{ borderColor: '#E5E7EB' }}
+                    className="border-b"
+                    style={{ borderColor: '#f3f4f6' }}
                   >
                     <TableHead 
-                      className="text-left py-4 px-6"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      className="text-left py-3 px-5"
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}
                     >
                       Funding Source Name
                     </TableHead>
                     <TableHead 
-                      className="text-left py-4 px-6"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      className="text-left py-3 px-5"
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}
                     >
                       Type
                     </TableHead>
                     <TableHead 
-                      className="text-left py-4 px-6"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      className="text-left py-3 px-5"
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}
                     >
                       Status
                     </TableHead>
                     <TableHead 
-                      className="text-left py-4 px-6"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      className="text-left py-3 px-5"
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}
                     >
                       Associated Licenses
                     </TableHead>
                     <TableHead 
-                      className="text-left py-4 px-6"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      className="text-left py-3 px-5"
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}
                     >
                       Actions
                     </TableHead>
@@ -246,42 +246,40 @@ export function FundingSources({
                   {fundingSources.map((source, index) => (
                     <TableRow 
                       key={source.id}
-                      className={`border-b hover:bg-gray-50 transition-colors ${
-                        index % 2 === 1 ? 'bg-gray-25' : ''
-                      }`}
-                      style={{ borderColor: '#E5E7EB' }}
+                      className="border-b hover:bg-gray-50 transition-colors"
+                      style={{ borderColor: '#f3f4f6' }}
                     >
                       <TableCell 
-                        className="py-4 px-6"
-                        style={{ fontSize: '16px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-5"
+                        style={{ fontSize: '13px', fontWeight: 500, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}
                       >
                         {source.name}
                       </TableCell>
-                      <TableCell className="py-4 px-6">
+                      <TableCell className="py-3 px-5">
                         <div className="flex items-center gap-2">
                           {getTypeIcon(source.type)}
                           <span 
-                            style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                            style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                           >
                             {source.type}
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="py-4 px-6">
+                      <TableCell className="py-3 px-5">
                         <Badge 
-                          className={`text-xs font-medium px-3 py-1 rounded-full ${getStatusBadgeStyle(source.status)}`}
-                          style={{ fontFamily: 'Inter, sans-serif' }}
+                          className={`font-semibold px-2.5 py-0.5 rounded-full ${getStatusBadgeStyle(source.status)}`}
+                          style={{ fontFamily: 'Inter, sans-serif', fontSize: 12 }}
                         >
                           {source.status}
                         </Badge>
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-6"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-5"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {source.associatedLicenses} Licenses
                       </TableCell>
-                      <TableCell className="py-4 px-6">
+                      <TableCell className="py-3 px-5">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="p-1 h-8 w-8">
@@ -320,20 +318,20 @@ export function FundingSources({
                 </div>
                 <h3 
                   className="mb-2"
-                  style={{ fontSize: '22px', fontWeight: 600, fontFamily: 'Inter, sans-serif', color: '#374151' }}
+                  style={{ fontSize: '16px', fontWeight: 600, fontFamily: 'Inter, sans-serif', color: '#1f2937' }}
                 >
                   No Funding Sources
                 </h3>
                 <p 
                   className="mb-4"
-                  style={{ fontSize: '16px', fontWeight: 400, fontFamily: 'Inter, sans-serif', color: '#6B7280' }}
+                  style={{ fontSize: '14px', fontWeight: 400, fontFamily: 'Inter, sans-serif', color: '#6B7280' }}
                 >
                   Set up your first funding source to manage workspace license payments.
                 </p>
                 <Button 
                   onClick={handleAddFundingSource}
                   className="bg-primary hover:bg-primary-dark text-primary-foreground"
-                  style={{ fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif', backgroundColor: '#005B94' }}
+                  style={{ fontSize: '13px', fontWeight: 600, fontFamily: 'Inter, sans-serif', backgroundColor: '#005b94', borderRadius: 12, height: 36 }}
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Add Funding Source

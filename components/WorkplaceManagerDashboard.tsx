@@ -347,7 +347,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
         breadcrumb={['Workplace Manager']}
         icon={<LayoutDashboard />}
         title="Dashboard"
-        subtitle="Adoption, engagement and spend across your workplace portfolio."
+        subtitle="Adoption, engagement and spend across your flex workplace portfolio."
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
         hideAIButton

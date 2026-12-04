@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { StatCard, StatusBadge, selectStyle as dsSelect } from './wm/ds';
 import { PageHeader } from './PageHeader';
 import {
   Dialog,
@@ -358,18 +359,14 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
   };
 
   // ── Styles ────────────────────────────────────────────────────────────────
-  const selectStyle: React.CSSProperties = {
-    padding: '6px 28px 6px 10px', fontSize: '13px', fontFamily: 'Inter, sans-serif',
-    color: '#374151', border: '1px solid #D1D5DB', borderRadius: '6px',
-    backgroundColor: '#fff', cursor: 'pointer', appearance: 'auto', outline: 'none',
-  };
+  const selectStyle = dsSelect;
 
   const SortHeader = ({ label, sortId }: { label: string; sortId: SortKey }) => (
     <TableHead
       onClick={() => handleSort(sortId)}
-      style={{ fontSize: '11px', fontWeight: 700, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', cursor: 'pointer', whiteSpace: 'nowrap', userSelect: 'none' }}
+      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', cursor: 'pointer', whiteSpace: 'nowrap', userSelect: 'none', paddingTop: 12, paddingBottom: 12 }}
     >
-      <span className="flex items-center gap-1">{label}<ChevronsUpDown className="h-3 w-3 text-gray-400" /></span>
+      <span className="flex items-center gap-1">{label}<ChevronsUpDown className="h-3 w-3" style={{ color: '#d1d5db' }} /></span>
     </TableHead>
   );
 
@@ -388,33 +385,19 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
         <button type="button" onClick={() => setShowNew(true)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #005b94', backgroundColor: '#005b94', color: '#fff', fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }} className="hover:opacity-90">Add Task</button>
       </PageHeader>
 
-      <div className="px-8 py-6 max-w-7xl mx-auto space-y-5">
+      <div className="px-8 pt-4 pb-12 max-w-7xl mx-auto space-y-5">
 
         {/* Metric cards */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-5">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl border border-gray-200 p-6 flex flex-col items-center justify-center gap-2">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#FEF3C7' }}>
-                <Clock className="w-6 h-6" style={{ color: '#F59E0B' }} />
-              </div>
-              <p style={{ fontSize: '14px', color: '#6B7280', fontFamily: 'Inter, sans-serif', marginTop: 4 }}>Open Tasks</p>
-              <p style={{ fontSize: '36px', fontWeight: 700, color: '#111827', fontFamily: 'Inter, sans-serif', lineHeight: 1 }}>{openTasks.length}</p>
-            </div>
-            <div className="rounded-xl border border-gray-200 p-6 flex flex-col items-center justify-center gap-2">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: '#FEE2E2' }}>
-                <AlertCircle className="w-6 h-6" style={{ color: '#EF4444' }} />
-              </div>
-              <p style={{ fontSize: '14px', color: '#6B7280', fontFamily: 'Inter, sans-serif', marginTop: 4 }}>Overdue Tasks</p>
-              <p style={{ fontSize: '36px', fontWeight: 700, color: '#EF4444', fontFamily: 'Inter, sans-serif', lineHeight: 1 }}>{overdueTasks.length}</p>
-            </div>
-          </div>
+        <div className="grid grid-cols-2 gap-4">
+          <StatCard label="Open tasks" value={String(openTasks.length)} detail="Awaiting action across all licenses" tone="amber" icon={<Clock size={16} />} />
+          <StatCard label="Overdue tasks" value={String(overdueTasks.length)} detail="Past their due date" tone="red" icon={<AlertCircle size={16} />} valueColor={overdueTasks.length ? '#b91c1c' : undefined} />
         </div>
 
         {/* Table card */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-5">
+        <div className="ls-card overflow-hidden [&_th:first-child]:pl-5 [&_td:first-child]:pl-5 [&_th:last-child]:pr-4 [&_td:last-child]:pr-4">
 
           {/* Filters + Add Task */}
-          <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: '#f3f4f6' }}>
             <div className="flex items-center gap-2 flex-wrap">
               <select value={filterLicense} onChange={e => setFilterLicense(e.target.value)} style={selectStyle}>
                 <option value="">All Licenses</option>
@@ -440,7 +423,7 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
           {/* Table */}
           <Table>
             <TableHeader>
-              <TableRow style={{ borderColor: '#E5E7EB' }}>
+              <TableRow style={{ borderColor: '#f3f4f6' }}>
                 <SortHeader label="License ID"  sortId="licenseId" />
                 <SortHeader label="Task"        sortId="task" />
                 <SortHeader label="Type"        sortId="type" />
@@ -457,19 +440,19 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
                 return (
                   <TableRow key={task.id} className="border-b hover:bg-gray-50 transition-colors" style={{ borderColor: '#F3F4F6' }}>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, fontSize: '14px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap' }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap' }}>
                       {task.licenseId}
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       {task.task}
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       {task.type}
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, maxWidth: 190, width: 190 }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, maxWidth: 190, width: 190 }}>
                       {task.trigger ? (
                         <span style={{ display: 'block', fontSize: '13px', color: '#6B7280', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', cursor: 'default' }} title={task.trigger}>
                           {task.trigger}
@@ -477,18 +460,18 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
                       ) : null}
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, fontSize: '14px', color: overdue ? '#EF4444' : '#374151', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap', fontWeight: overdue ? 500 : 400 }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, fontSize: '13px', color: overdue ? '#b91c1c' : '#374151', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap', fontWeight: overdue ? 500 : 400 }}>
                       {task.dueDate ? formatDate(task.dueDate) : <span style={{ color: '#D1D5DB' }}>—</span>}
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14 }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12 }}>
                       {task.assignedTo
-                        ? <span style={{ fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>{task.assignedTo}</span>
+                        ? <span style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>{task.assignedTo}</span>
                         : (
                           <button
                             onClick={() => openDetail(task)}
-                            className="flex items-center gap-1 hover:bg-gray-100 rounded px-2 py-1 transition-colors"
-                            style={{ fontSize: '13px', color: '#6B7280', fontFamily: 'Inter, sans-serif', border: '1px solid #D1D5DB', borderRadius: '6px', background: '#fff', cursor: 'pointer' }}
+                            className="flex items-center gap-1 hover:bg-gray-50 transition-colors"
+                            style={{ height: 28, padding: '0 12px', fontSize: '12px', fontWeight: 600, color: '#005b94', fontFamily: 'Inter, sans-serif', border: '1px solid #99c7e3', borderRadius: 10, background: '#fff', cursor: 'pointer' }}
                           >
                             <UserPlus className="h-3.5 w-3.5" />
                             Assign
@@ -497,18 +480,11 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
                       }
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14 }}>
-                      <span style={{
-                        display: 'inline-block', padding: '3px 12px', borderRadius: '20px',
-                        fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif',
-                        backgroundColor: task.status === 'Completed' ? '#DCFCE7' : '#FEF3C7',
-                        color: task.status === 'Completed' ? '#166534' : '#92400E',
-                      }}>
-                        {task.status}
-                      </span>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12 }}>
+                      <StatusBadge label={task.status} tone={task.status === 'Completed' ? 'green' : overdue ? 'red' : 'amber'} />
                     </TableCell>
 
-                    <TableCell style={{ paddingTop: 14, paddingBottom: 14, textAlign: 'right' }}>
+                    <TableCell style={{ paddingTop: 12, paddingBottom: 12, textAlign: 'right' }}>
                       <RowMenu
                         onViewDetails={() => openDetail(task)}
                         onRemove={() => handleRemove(task.id)}

@@ -459,7 +459,7 @@ export function TransactionTasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen 
         hideAIButton
       />
 
-      <div className="px-8 py-6 max-w-7xl mx-auto space-y-5">
+      <div className="px-8 pt-4 pb-12 max-w-7xl mx-auto space-y-5">
 
         {/* ── Metric cards ──────────────────────────────────────────────── */}
         <div className="rounded-2xl border border-gray-200 bg-white p-5">

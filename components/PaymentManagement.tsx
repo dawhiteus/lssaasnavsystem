@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { StatusBadge } from './wm/ds';
 import { CreditCard, Download, MoreHorizontal, DollarSign, AlertTriangle, CheckCircle } from 'lucide-react';
 import svgPaths from '../imports/svg-crj3s6oq46';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
@@ -186,49 +187,15 @@ export function PaymentManagement({
   const overdueCount = payments.filter(p => p.status === 'overdue').length;
 
   const pieChartData = [
-    { name: 'Paid', value: paidCount, color: '#28A745' },
-    { name: 'Due Soon', value: dueSoonCount + overdueCount, color: '#FFA500' },
+    { name: 'Paid', value: paidCount, color: '#005b94' },
+    { name: 'Due Soon', value: dueSoonCount + overdueCount, color: '#99c7e3' },
   ];
 
   const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'paid':
-        return (
-          <Badge 
-            className="text-white rounded-full px-3 py-1 border-0" 
-            style={{ backgroundColor: '#28A745', fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-          >
-            Paid
-          </Badge>
-        );
-      case 'due_soon':
-        return (
-          <Badge 
-            className="text-white rounded-full px-3 py-1 border-0" 
-            style={{ backgroundColor: '#FFA500', fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-          >
-            Due Soon
-          </Badge>
-        );
-      case 'overdue':
-        return (
-          <Badge 
-            className="text-white rounded-full px-3 py-1 border-0" 
-            style={{ backgroundColor: '#DC3545', fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-          >
-            Overdue
-          </Badge>
-        );
-      default:
-        return (
-          <Badge 
-            className="text-white rounded-full px-3 py-1 border-0" 
-            style={{ backgroundColor: '#6B7280', fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-          >
-            Unknown
-          </Badge>
-        );
-    }
+    if (status === 'paid') return <StatusBadge label="Paid" tone="green" />;
+    if (status === 'due_soon') return <StatusBadge label="Due Soon" tone="amber" />;
+    if (status === 'overdue') return <StatusBadge label="Overdue" tone="red" />;
+    return <StatusBadge label="Unknown" tone="slate" />;
   };
 
   const formatCurrency = (amount: number) => {
@@ -305,30 +272,26 @@ export function PaymentManagement({
       </PageHeader>
 
       {/* Main Content */}
-      <div className="px-8 py-6 max-w-7xl mx-auto">
-        <Card 
-          className="bg-white border-0 shadow-card"
-          style={{ borderRadius: '12px' }}
-        >
-          <CardContent className="p-6">
+      <div className="px-8 pt-4 pb-12 max-w-7xl mx-auto">
+        <div>
             {/* Summary Cards Section */}
-            <div className="mb-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Total Amount Due */}
                 <div className="lg:col-span-1">
-                  <div className="bg-white rounded-xl border-0 shadow-card p-6 h-full">
+                  <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                        <DollarSign className="w-6 h-6 text-primary-foreground" />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#e6f1f8', border: '1px solid #cce3f1' }}>
+                        <DollarSign className="w-5 h-5" style={{ color: '#004d7d' }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-muted text-xs font-medium uppercase tracking-wide mb-2">
+                        <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Total Amount Due
                         </p>
-                        <div className="text-2xl font-bold text-foreground leading-none mb-1">
+                        <div className="leading-none mb-1" style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', color: '#002238', fontVariantNumeric: 'tabular-nums' }}>
                           {formatCurrency(totalAmountDue)}
                         </div>
-                        <p className="text-xs text-muted-foreground">
+                        <p style={{ fontSize: 12, color: '#6b7280' }}>
                           Across all venues
                         </p>
                       </div>
@@ -338,19 +301,19 @@ export function PaymentManagement({
 
                 {/* Total Paid (This Cycle) */}
                 <div className="lg:col-span-1">
-                  <div className="bg-white rounded-xl border-0 shadow-card p-6 h-full">
+                  <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-accent-green rounded-lg flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-6 h-6 text-white" />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#ecfdf5', border: '1px solid #a7f3d0' }}>
+                        <CheckCircle className="w-5 h-5" style={{ color: '#047857' }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-muted text-xs font-medium uppercase tracking-wide mb-2">
+                        <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Total Paid
                         </p>
-                        <div className="text-2xl font-bold text-foreground leading-none mb-1">
+                        <div className="leading-none mb-1" style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', color: '#002238', fontVariantNumeric: 'tabular-nums' }}>
                           {formatCurrency(totalPaidThisCycle)}
                         </div>
-                        <p className="text-xs text-muted-foreground">
+                        <p style={{ fontSize: 12, color: '#6b7280' }}>
                           This billing cycle
                         </p>
                       </div>
@@ -360,19 +323,19 @@ export function PaymentManagement({
 
                 {/* Overdue Payments */}
                 <div className="lg:col-span-1">
-                  <div className="bg-white rounded-xl border-0 shadow-card p-6 h-full">
+                  <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-destructive rounded-lg flex items-center justify-center flex-shrink-0">
-                        <AlertTriangle className="w-6 h-6 text-destructive-foreground" />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
+                        <AlertTriangle className="w-5 h-5" style={{ color: '#b91c1c' }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-muted text-xs font-medium uppercase tracking-wide mb-2">
+                        <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Overdue Payments
                         </p>
-                        <div className="text-2xl font-bold text-foreground leading-none mb-1">
+                        <div className="leading-none mb-1" style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', color: '#002238', fontVariantNumeric: 'tabular-nums' }}>
                           {formatCurrency(overduePayments)}
                         </div>
-                        <p className="text-xs text-muted-foreground">
+                        <p style={{ fontSize: 12, color: '#6b7280' }}>
                           Requires immediate attention
                         </p>
                       </div>
@@ -382,13 +345,13 @@ export function PaymentManagement({
 
                 {/* Payment Status */}
                 <div className="lg:col-span-1">
-                  <div className="bg-white rounded-xl border-0 shadow-card p-6 h-full">
+                  <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
-                        <CreditCard className="w-6 h-6 text-muted-foreground" />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#f5f3ff', border: '1px solid #ddd6fe' }}>
+                        <CreditCard className="w-5 h-5" style={{ color: '#6d28d9' }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-muted text-xs font-medium uppercase tracking-wide mb-3">
+                        <p className="mb-2" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Payment Status
                         </p>
                         
@@ -418,13 +381,13 @@ export function PaymentManagement({
                           
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-accent-green rounded-full"></div>
+                              <div className="w-2 h-2 rounded-full" style={{ background: "#005b94" }}></div>
                               <span className="text-xs text-foreground font-medium">
                                 {paidCount} Paid
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-accent-orange rounded-full"></div>
+                              <div className="w-2 h-2 rounded-full" style={{ background: "#99c7e3" }}></div>
                               <span className="text-xs text-foreground font-medium">
                                 {dueSoonCount + overdueCount} Due
                               </span>
@@ -438,12 +401,13 @@ export function PaymentManagement({
               </div>
             </div>
 
+            <div className="ls-card overflow-hidden">
             {/* Filter Section */}
-            <div className="mb-6">
+            <div className="px-5 py-4 border-b" style={{ borderColor: '#f3f4f6' }}>
               <div className="flex flex-wrap gap-3 items-center justify-between">
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2">
                   <Select value={cityFilter} onValueChange={setCityFilter}>
-                    <SelectTrigger className="w-32 h-9 bg-white border rounded" style={{ borderColor: '#e5e7eb', fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>
+                    <SelectTrigger className="w-36 bg-white border" style={{ height: 36, borderRadius: 10, borderColor: '#d1d5db', fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       <SelectValue placeholder="City" />
                     </SelectTrigger>
                     <SelectContent>
@@ -453,7 +417,7 @@ export function PaymentManagement({
                   </Select>
 
                   <Select value={typeFilter} onValueChange={setTypeFilter}>
-                    <SelectTrigger className="w-32 h-9 bg-white border rounded" style={{ borderColor: '#e5e7eb', fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>
+                    <SelectTrigger className="w-36 bg-white border" style={{ height: 36, borderRadius: 10, borderColor: '#d1d5db', fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       <SelectValue placeholder="Type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -463,7 +427,7 @@ export function PaymentManagement({
                   </Select>
 
                   <Select value={operatorFilter} onValueChange={setOperatorFilter}>
-                    <SelectTrigger className="w-32 h-9 bg-white border rounded" style={{ borderColor: '#e5e7eb', fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>
+                    <SelectTrigger className="w-36 bg-white border" style={{ height: 36, borderRadius: 10, borderColor: '#d1d5db', fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       <SelectValue placeholder="Operator" />
                     </SelectTrigger>
                     <SelectContent>
@@ -473,7 +437,7 @@ export function PaymentManagement({
                   </Select>
 
                   <Select value={termEndFilter} onValueChange={setTermEndFilter}>
-                    <SelectTrigger className="w-32 h-9 bg-white border rounded" style={{ borderColor: '#e5e7eb', fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>
+                    <SelectTrigger className="w-36 bg-white border" style={{ height: 36, borderRadius: 10, borderColor: '#d1d5db', fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       <SelectValue placeholder="Term End" />
                     </SelectTrigger>
                     <SelectContent>
@@ -485,7 +449,7 @@ export function PaymentManagement({
                   </Select>
 
                   <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="w-32 h-9 bg-white border rounded" style={{ borderColor: '#e5e7eb', fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>
+                    <SelectTrigger className="w-36 bg-white border" style={{ height: 36, borderRadius: 10, borderColor: '#d1d5db', fontSize: '13px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -498,8 +462,9 @@ export function PaymentManagement({
                 </div>
 
                 <Button 
-                  className="text-white px-4 py-2 rounded-md h-9 flex items-center gap-2"
-                  style={{ backgroundColor: '#005B94', fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
+                  variant="outline"
+                  className="bg-white hover:bg-gray-50 flex items-center gap-2"
+                  style={{ height: 36, borderRadius: 12, borderColor: '#d1d5db', color: '#374151', fontSize: '13px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
                 >
                   <Download className="h-4 w-4" />
                   Export Invoices
@@ -513,71 +478,71 @@ export function PaymentManagement({
                 <TableHeader>
                   <TableRow 
                     className="border-b"
-                    style={{ borderColor: '#E5E7EB' }}
+                    style={{ borderColor: '#f3f4f6' }}
                   >
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       City
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Type
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Address
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Operator
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Amount Due
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Due Date
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Payment Method
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       License ID
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Status
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Payment Info
                     </TableHead>
                     <TableHead 
                       className="text-left py-3 px-4"
-                      style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}
+                      style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}
                     >
                       Actions
                     </TableHead>
@@ -595,66 +560,66 @@ export function PaymentManagement({
                     <TableRow 
                       key={payment.id}
                       className="border-b hover:bg-gray-50 transition-colors"
-                      style={{ borderColor: '#E5E7EB' }}
+                      style={{ borderColor: '#f3f4f6' }}
                     >
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.city}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.type}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.address}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.operator}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}
                       >
                         {formatCurrency(payment.amountDue)}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {formatDate(payment.dueDate)}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.paymentMethod}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '16px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.licenseId}
                       </TableCell>
-                      <TableCell className="py-4 px-4">
+                      <TableCell className="py-3 px-4">
                         {getStatusBadge(payment.status)}
                       </TableCell>
                       <TableCell 
-                        className="py-4 px-4"
-                        style={{ fontSize: '14px', fontWeight: 400, color: '#6B7280', fontFamily: 'Inter, sans-serif' }}
+                        className="py-3 px-4"
+                        style={{ fontSize: '12px', fontWeight: 400, color: '#6B7280', fontFamily: 'Inter, sans-serif' }}
                       >
                         {payment.paymentInfo}
                       </TableCell>
-                      <TableCell className="py-4 px-4">
+                      <TableCell className="py-3 px-4">
                         <PaymentActionsDropdown
                           payment={payment}
                           onViewDetails={handleViewDetails}
@@ -667,8 +632,8 @@ export function PaymentManagement({
                 </TableBody>
               </Table>
             </div>
-          </CardContent>
-        </Card>
+            </div>
+        </div>
       </div>
 
       {/* Payment Details Modal */}

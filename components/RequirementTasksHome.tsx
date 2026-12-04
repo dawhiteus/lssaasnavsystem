@@ -1,4 +1,5 @@
 import { PageHeader } from './PageHeader';
+import { T, SelectFilter, Pager, StatusBadge, thList, tdList } from './wm/ds';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckSquare, ChevronsUpDown, ArrowUp, ArrowUpDown, UserPlus, MoreHorizontal, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
@@ -71,8 +72,8 @@ function RowMenu({ onView, onRemove }: { onView: () => void; onRemove: () => voi
   );
 }
 
-const fieldInput: React.CSSProperties = { width: '100%', border: '1.5px solid #0F2A3D', borderRadius: 8, padding: '12px 14px', fontSize: 15, fontFamily: FONT, color: INK, background: '#fff', outline: 'none' };
-const fieldLabel: React.CSSProperties = { display: 'block', fontSize: 15, fontWeight: 600, color: INK, marginBottom: 8, fontFamily: FONT };
+const fieldInput: React.CSSProperties = { width: '100%', border: '1px solid #d1d5db', borderRadius: 10, padding: '10px 12px', fontSize: 14, fontFamily: FONT, color: '#1f2937', background: '#fff', outline: 'none' };
+const fieldLabel: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6, fontFamily: FONT };
 
 export function RequirementTasksHome() {
   const [reqs, setReqs] = useRequirements();
@@ -143,8 +144,8 @@ export function RequirementTasksHome() {
     toast.success(`Task "${t.name}" removed.`);
   };
 
-  const th: React.CSSProperties = { padding: '14px 16px', textAlign: 'left', fontSize: 12, fontWeight: 700, color: INK, letterSpacing: '0.04em', fontFamily: FONT, cursor: 'pointer', userSelect: 'none', whiteSpace: 'nowrap' };
-  const td: React.CSSProperties = { padding: '10px 16px', fontSize: 14, color: INK, fontFamily: FONT };
+  const th = thList;
+  const td = tdList;
   const reqNames = Array.from(new Set(reqs.map((r) => r.name)));
   const stages = Object.keys(STAGE_BG);
   const assignees = Array.from(new Set(all.map(assigneeOf)));
@@ -161,24 +162,27 @@ export function RequirementTasksHome() {
       />
 
       <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
-        <div style={{ background: '#fff', borderRadius: 20, padding: 20, boxShadow: '0 4px 14px rgba(0,0,0,0.08)' }}>
-          <div style={{ border: '1px solid #E5E7EB', borderRadius: 20, padding: '40px 20px 24px' }}>
-            <div style={{ display: 'flex', gap: 8, paddingBottom: 20, borderBottom: '1px solid #E5E7EB' }}>
-              <FilterButton value={reqF} onChange={(v) => { setReqF(v); setPage(1); }} all="All Requirements" options={reqNames} />
-              <FilterButton value={stageF} onChange={(v) => { setStageF(v); setPage(1); }} all="All Stages" options={stages} />
-              <FilterButton value={assF} onChange={(v) => { setAssF(v); setPage(1); }} all="All Assignees" options={assignees} />
-              <FilterButton value={statF} onChange={(v) => { setStatF(v); setPage(1); }} all="All Statuses" options={STATUSES} />
+        <div className="ls-card" style={{ overflow: 'visible' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '16px 20px' }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <SelectFilter value={reqF} onChange={(v) => { setReqF(v); setPage(1); }} allLabel="All requirements" options={reqNames} />
+                <SelectFilter value={stageF} onChange={(v) => { setStageF(v); setPage(1); }} allLabel="All stages" options={stages} />
+                <SelectFilter value={assF} onChange={(v) => { setAssF(v); setPage(1); }} allLabel="All assignees" options={assignees} />
+                <SelectFilter value={statF} onChange={(v) => { setStatF(v); setPage(1); }} allLabel="All statuses" options={STATUSES} />
+              </div>
+              <span style={{ fontSize: 13, color: T.muted }}>{filtered.length} task{filtered.length === 1 ? '' : 's'}</span>
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 24, tableLayout: 'fixed' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
               <thead>
-                <tr style={{ background: '#F3F4F6' }}>
-                  {COLUMNS.map((c) => (
-                    <th key={c.key} style={{ ...th, width: c.w }} onClick={() => toggleSort(c.key)}>
+                <tr>
+                  {COLUMNS.map((c, ci) => (
+                    <th key={c.key} style={{ ...th, paddingLeft: ci === 0 ? 20 : 16, width: c.w }} onClick={() => toggleSort(c.key)}>
                       {c.label}{' '}
                       {sort.key === c.key
                         ? <ArrowUp size={12} style={{ display: 'inline', transform: sort.dir === 'desc' ? 'rotate(180deg)' : undefined }} />
-                        : <ArrowUpDown size={12} style={{ display: 'inline', color: '#6B7280' }} />}
+                        : <ArrowUpDown size={12} style={{ display: 'inline', color: '#d1d5db' }} />}
                     </th>
                   ))}
                   <th style={{ ...th, width: 56, cursor: 'default' }} />
@@ -188,21 +192,21 @@ export function RequirementTasksHome() {
                 {visible.length === 0 ? (
                   <tr><td colSpan={7} style={{ ...td, textAlign: 'center', color: '#9CA3AF', padding: 40 }}>No tasks match your filters.</td></tr>
                 ) : visible.map((t, i) => (
-                  <tr key={`${t.reqId}-${t.id}`} style={{ borderTop: '1px solid #E5E7EB', background: i % 2 ? '#F9FAFB' : '#fff' }}>
-                    <td style={td}>{t.reqName}</td>
-                    <td style={td}><Pill label={t.stage} bg={STAGE_BG[t.stage] ?? '#6B7280'} /></td>
+                  <tr key={`${t.reqId}-${t.id}`} className="hover:bg-gray-50">
+                    <td style={{ ...td, paddingLeft: 20, fontWeight: 500, color: T.heading }}>{t.reqName}</td>
+                    <td style={td}><StatusBadge label={t.stage} /></td>
                     <td style={td}>{t.name}</td>
                     <td style={td}>{fmtDate(t.dueDate)}</td>
                     <td style={td}>
                       {t.assignee ? t.assignee : (
                         <button onClick={() => openEdit(t)}
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: '1px solid #E5E7EB', background: '#fff', borderRadius: 999, padding: '5px 12px', fontSize: 13, color: INK, fontFamily: FONT, cursor: 'pointer' }}>
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, border: `1px solid ${T.ls200}`, background: '#fff', borderRadius: 10, padding: '0 12px', fontSize: 12, fontWeight: 600, color: T.ls500, fontFamily: FONT, cursor: 'pointer' }}>
                           <UserPlus size={13} /> Assign
                         </button>
                       )}
                     </td>
-                    <td style={td}><Pill label={t.status} bg={STATUS_BG[t.status]} /></td>
-                    <td style={{ ...td, textAlign: 'right', padding: '10px 12px 10px 0' }}>
+                    <td style={td}><StatusBadge label={t.status} /></td>
+                    <td style={{ ...td, textAlign: 'right', padding: '12px 12px 12px 0' }}>
                       <RowMenu onView={() => openEdit(t)} onRemove={() => remove(t)} />
                     </td>
                   </tr>
@@ -210,27 +214,7 @@ export function RequirementTasksHome() {
               </tbody>
             </table>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 20, fontSize: 15, color: '#9CA3AF' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span>Show</span>
-                <div style={{ position: 'relative' }}>
-                  <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
-                    style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: FONT, fontSize: 14, color: INK, border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 30px 8px 9px', background: '#fff' }}>
-                    {[10, 25, 50].map((n) => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                  <ChevronsUpDown size={13} style={{ position: 'absolute', right: 9, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: INK }} />
-                </div>
-                <span>entries</span>
-                <span>{filtered.length === 0 ? '0' : `${start + 1} - ${start + visible.length}`} of {filtered.length}</span>
-              </div>
-              <div style={{ display: 'flex', border: '1px solid #E5E7EB', borderRadius: 6, overflow: 'hidden' }}>
-                <button onClick={() => setPage(Math.max(1, current - 1))} disabled={current === 1} style={{ padding: '10px 12px', background: '#fff', border: 'none', color: '#6B7280', fontFamily: FONT, fontSize: 15, cursor: current === 1 ? 'default' : 'pointer' }}>Previous</button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                  <button key={p} onClick={() => setPage(p)} style={{ minWidth: 32, padding: '10px 8px', border: 'none', fontFamily: FONT, fontSize: 15, cursor: 'pointer', background: p === current ? BLUE : '#fff', color: p === current ? '#fff' : BLUE }}>{p}</button>
-                ))}
-                <button onClick={() => setPage(Math.min(totalPages, current + 1))} disabled={current === totalPages} style={{ padding: '10px 12px', background: '#fff', border: 'none', color: current === totalPages ? '#6B7280' : BLUE, fontFamily: FONT, fontSize: 15, cursor: current === totalPages ? 'default' : 'pointer' }}>Next</button>
-              </div>
-            </div>
+            <Pager pageSize={pageSize} onPageSize={(n) => { setPageSize(n); setPage(1); }} page={current} totalPages={totalPages} onPage={setPage} start={start} count={visible.length} total={filtered.length} />
           </div>
         </div>
       </div>
@@ -286,8 +270,8 @@ export function RequirementTasksHome() {
                 </div>
               </div>
               <div style={{ padding: '14px 24px', borderTop: '1px solid #E5E7EB', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                <button type="button" onClick={() => setEditing(null)} style={{ padding: '10px 16px', borderRadius: 8, border: `1px solid ${BLUE}`, background: '#fff', color: BLUE, fontSize: 15, fontWeight: 500, fontFamily: FONT, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" style={{ padding: '10px 16px', borderRadius: 8, border: 'none', background: BLUE, color: '#fff', fontSize: 15, fontWeight: 600, fontFamily: FONT, cursor: 'pointer' }}>Save Changes</button>
+                <button type="button" onClick={() => setEditing(null)} style={{ height: 36, padding: '0 16px', borderRadius: 12, border: '1px solid #d1d5db', background: '#fff', color: '#374151', fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: 'pointer' }}>Cancel</button>
+                <button type="submit" style={{ height: 36, padding: '0 16px', borderRadius: 12, border: 'none', background: '#005b94', color: '#fff', fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: 'pointer' }}>Save changes</button>
               </div>
             </form>
           )}

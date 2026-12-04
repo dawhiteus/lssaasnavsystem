@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Badge } from './ui/badge';
+import { StatusBadge, selectStyle } from './wm/ds';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { ChevronsUpDown, Upload, Search, Filter, Plus, MoreHorizontal, MapPin, Calendar, FileText, Building2, DollarSign, Users, TrendingUp, Clock } from 'lucide-react';
@@ -38,9 +39,9 @@ const MARKET_RATE_DETAILS: Record<number, { costPerSeat: number; marketMedian: n
 
 function getMarketBadgeStyle(rate: string): React.CSSProperties {
   const v = parseFloat(rate);
-  if (v > 5)  return { backgroundColor: '#FEE2E2', color: '#DC2626' };
-  if (v < -5) return { backgroundColor: '#DCFCE7', color: '#16A34A' };
-  return { backgroundColor: '#F3F4F6', color: '#6B7280' };
+  if (v > 5)  return { backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c' };
+  if (v < -5) return { backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0', color: '#047857' };
+  return { backgroundColor: '#f9fafb', border: '1px solid #e5e7eb', color: '#4b5563' };
 }
 
 function MarketTooltip({ detail, pos }: { detail: { costPerSeat: number; marketMedian: number; confidence: number; suggestion: string }; pos: { x: number; y: number } }) {
@@ -179,15 +180,8 @@ export function LicenseTracker({
 
   const getStatusBadge = (license: any) => {
     const label = getStatusLabel(license);
-    const color: Record<string, string> = { 'Active': '#28A745', 'Expiring Soon': '#FFA500', 'Expired': '#DC3545', 'Archived': '#6B7280' };
-    return (
-      <Badge
-        className="text-white rounded-full px-3 py-1 border-0"
-        style={{ backgroundColor: color[label] ?? '#6B7280', fontSize: '12px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-      >
-        {label}
-      </Badge>
-    );
+    const tone = ({ 'Active': 'green', 'Expiring Soon': 'amber', 'Expired': 'red', 'Archived': 'slate' } as const)[label as 'Active'] ?? 'slate';
+    return <StatusBadge label={label} tone={tone} />;
   };
 
   const formatCurrency = (amount: number) => {
@@ -484,12 +478,12 @@ export function LicenseTracker({
   const totalSeats = currentLicenses.reduce((sum, l) => sum + (l.seats || 0), 0);
   const costPerSeat = totalSeats ? totalMonthlyCost / totalSeats : 0;
   const TYPE_COLORS: Record<string, string> = {
-    'Dedicated (External License)': '#80C7FF',
-    'Dedicated (LiquidSpace)': '#005B94',
-    'Traditional Lease': '#B3D9FF',
-    'Virtual Office': '#4FA3D9',
-    'Managed Space': '#0F2A3D',
-    'On-Demand': '#CBD5E1',
+    'Dedicated (External License)': '#338fc7',
+    'Dedicated (LiquidSpace)': '#005b94',
+    'Traditional Lease': '#99c7e3',
+    'Virtual Office': '#66abd5',
+    'Managed Space': '#002238',
+    'On-Demand': '#cce3f1',
   };
   const licenseTypeData = LICENSE_TYPES
     .map((name) => ({ name, value: licenses.filter((l) => l.type === name).length, color: TYPE_COLORS[name] }))
@@ -526,9 +520,9 @@ export function LicenseTracker({
           {value}
         </span>
       </div>
-      <div className="w-full bg-gray-200 rounded-full h-2">
+      <div className="w-full rounded-full h-1.5" style={{ backgroundColor: '#f3f4f6' }}>
         <div 
-          className="h-2 rounded-full transition-all duration-500 ease-out"
+          className="h-1.5 rounded-full transition-all duration-500 ease-out"
           style={{ 
             width: `${(value / max) * 100}%`, 
             backgroundColor: color 
@@ -546,7 +540,7 @@ export function LicenseTracker({
         maxWidth={1280}
         icon={<FileText className="h-6 w-6" />}
         title="License Tracker"
-        subtitle="View and manage all of your workspace licenses and view on on-demand booking in one place."
+        subtitle="It's all workspace leases and licenses in one place."
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
       >
@@ -555,22 +549,22 @@ export function LicenseTracker({
       </PageHeader>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-8 py-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-8 pt-4 pb-12 space-y-6">
         {/* Enhanced Summary Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Enhanced Total Licenses Card */}
-          <Card className="bg-white rounded-xl shadow-sm border-0 p-6">
-            <CardContent className="p-0 flex flex-col justify-between min-h-[280px]">
+          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
+            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div 
-                    className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: '#E3F2FD' }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: '#e6f1f8', border: '1px solid #cce3f1' }}
                   >
-                    <Building2 className="h-5 w-5" style={{ color: '#005B94' }} />
+                    <Building2 className="h-5 w-5" style={{ color: '#004d7d' }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '16px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                       Total Licenses
                     </div>
                     <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
@@ -581,7 +575,7 @@ export function LicenseTracker({
                 
                 <div 
                   className="mb-4" 
-                  style={{ fontSize: '36px', fontWeight: 700, lineHeight: 1.2, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                  style={{ fontSize: '32px', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', color: '#002238', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}
                 >
                   {totalLicenses}
                 </div>
@@ -596,18 +590,18 @@ export function LicenseTracker({
           </Card>
 
           {/* Enhanced Total Monthly Cost Card */}
-          <Card className="bg-white rounded-xl shadow-sm border-0 p-6">
-            <CardContent className="p-0 flex flex-col justify-between min-h-[280px]">
+          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
+            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div 
-                    className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: '#E8F5E8' }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0' }}
                   >
-                    <DollarSign className="h-5 w-5" style={{ color: '#28A745' }} />
+                    <DollarSign className="h-5 w-5" style={{ color: '#047857' }} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '16px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                       Total Monthly Cost
                     </div>
                     <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
@@ -618,14 +612,14 @@ export function LicenseTracker({
                 
                 <div 
                   className="mb-4" 
-                  style={{ fontSize: '36px', fontWeight: 700, lineHeight: 1.2, color: '#374151', fontFamily: 'Inter, sans-serif' }}
+                  style={{ fontSize: '32px', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', color: '#002238', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}
                 >
                   {formatCurrency(totalMonthlyCost)}
                 </div>
               </div>
               
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 rounded-lg" style={{ backgroundColor: '#F8F9FA' }}>
+                <div className="flex items-center justify-between p-3 rounded-xl" style={{ backgroundColor: '#f8f9fa', border: '1px solid #f3f4f6' }}>
                   <div className="flex items-center gap-2">
                     <Users className="h-4 w-4" style={{ color: '#6b7280' }} />
                     <span style={{ fontSize: '14px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
@@ -637,14 +631,14 @@ export function LicenseTracker({
                   </span>
                 </div>
                 
-                <div className="flex items-center justify-between p-3 rounded-lg" style={{ backgroundColor: '#F8F9FA' }}>
+                <div className="flex items-center justify-between p-3 rounded-xl" style={{ backgroundColor: '#f8f9fa', border: '1px solid #f3f4f6' }}>
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4" style={{ color: '#28A745' }} />
+                    <TrendingUp className="h-4 w-4" style={{ color: '#6b7280' }} />
                     <span style={{ fontSize: '14px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                       Cost per Seat
                     </span>
                   </div>
-                  <span style={{ fontSize: '14px', fontWeight: 600, color: '#28A745', fontFamily: 'Inter, sans-serif' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                     {formatCurrency(costPerSeat)}
                   </span>
                 </div>
@@ -653,17 +647,17 @@ export function LicenseTracker({
           </Card>
 
           {/* Enhanced Pie Chart Card */}
-          <Card className="bg-white rounded-xl shadow-sm border-0 p-6">
-            <CardContent className="p-0 flex flex-col justify-between min-h-[280px]">
+          <Card className="ls-card p-6" style={{ borderRadius: 16 }}>
+            <CardContent className="p-0 flex flex-col justify-between min-h-[264px]">
               <div className="flex items-center gap-3 mb-4">
                 <div 
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: '#FFF3E0' }}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  style={{ backgroundColor: '#f5f3ff', border: '1px solid #ddd6fe' }}
                 >
-                  <FileText className="h-5 w-5" style={{ color: '#FFA500' }} />
+                  <FileText className="h-5 w-5" style={{ color: '#6d28d9' }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '16px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                     License Distribution
                   </div>
                   <div style={{ fontSize: '12px', fontWeight: 400, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
@@ -711,53 +705,49 @@ export function LicenseTracker({
         </div>
 
         {/* Licenses Table Card */}
-        <Card className="bg-white rounded-xl shadow-sm border-0">
+        <Card className="ls-card overflow-hidden" style={{ borderRadius: 16 }}>
           {/* Filter Section */}
-          <div className="p-6 border-b" style={{ borderColor: '#e5e7eb' }}>
-            <div className="flex flex-wrap gap-3 items-center">
+          <div className="px-5 py-4 border-b" style={{ borderColor: '#f3f4f6' }}>
+            <div className="flex flex-wrap gap-2 items-center">
               <div style={{ position: 'relative' }}>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#0F2A3D', background: '#fff', border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 34px 8px 9px', cursor: 'pointer', outline: 'none' }}
+                  style={{ ...selectStyle, ...(statusFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
                 >
                   <option value="all">All Statuses</option>
                   {STATUS_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
-                <ChevronsUpDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
               </div>
               <div style={{ position: 'relative' }}>
                 <select
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
-                  style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#0F2A3D', background: '#fff', border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 34px 8px 9px', cursor: 'pointer', outline: 'none' }}
+                  style={{ ...selectStyle, ...(typeFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
                 >
                   <option value="all">All Types</option>
                   {LICENSE_TYPES.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
-                <ChevronsUpDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
               </div>
               <div style={{ position: 'relative' }}>
                 <select
                   value={termFilter}
                   onChange={(e) => setTermFilter(e.target.value)}
-                  style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#0F2A3D', background: '#fff', border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 34px 8px 9px', cursor: 'pointer', outline: 'none' }}
+                  style={{ ...selectStyle, ...(termFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
                 >
                   <option value="all">All Term Ends</option>
                   {TERM_END_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
-                <ChevronsUpDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
               </div>
               <div style={{ position: 'relative' }}>
                 <select
                   value={operatorFilter}
                   onChange={(e) => setOperatorFilter(e.target.value)}
-                  style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#0F2A3D', background: '#fff', border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 34px 8px 9px', cursor: 'pointer', outline: 'none' }}
+                  style={{ ...selectStyle, ...(operatorFilter !== 'all' ? { backgroundColor: '#e6f1f8', borderColor: '#99c7e3', color: '#1f2937' } : {}) }}
                 >
                   <option value="all">All Operators</option>
                   {operatorOptions.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
-                <ChevronsUpDown size={13} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
               </div>
             </div>
           </div>
@@ -766,29 +756,29 @@ export function LicenseTracker({
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-b" style={{ borderColor: '#e5e7eb', backgroundColor: '#f8f9fa' }}>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <TableRow className="border-b" style={{ borderColor: '#f3f4f6', backgroundColor: '#fff' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Status
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Location
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Type
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Cost/Month
                   </TableHead>
-                  <TableHead className="py-4 px-6 text-center" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4 text-center" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Rate vs Mkt
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Term End
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Operator
                   </TableHead>
-                  <TableHead className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <TableHead className="py-3 px-4" style={{ fontSize: '11px', fontWeight: 600, color: '#6b7280', fontFamily: 'Inter, sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Actions
                   </TableHead>
                 </TableRow>
@@ -805,22 +795,22 @@ export function LicenseTracker({
                   <TableRow 
                     key={license.id} 
                     className="border-b hover:bg-gray-50 transition-colors cursor-pointer" 
-                    style={{ borderColor: '#e5e7eb' }}
+                    style={{ borderColor: '#f3f4f6' }}
                     onClick={() => handleViewLicense(license)}
                   >
-                    <TableCell className="py-4 px-6">
+                    <TableCell className="py-3 px-4">
                       {getStatusBadge(license)}
                     </TableCell>
-                    <TableCell className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 500, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', fontWeight: 500, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                       {license.location || license.city}
                     </TableCell>
-                    <TableCell className="py-4 px-6" style={{ fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       {license.type}
                     </TableCell>
-                    <TableCell className="py-4 px-6" style={{ fontSize: '14px', fontWeight: 600, color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif', fontVariantNumeric: 'tabular-nums' }}>
                       {formatCurrency(license.cost)}
                     </TableCell>
-                    <TableCell className="py-4 px-6 text-center">
+                    <TableCell className="py-3 px-4 text-center">
                       <div
                         style={{ display: 'inline-block' }}
                         onMouseEnter={(e) => {
@@ -831,8 +821,8 @@ export function LicenseTracker({
                       >
                         <span style={{
                           display: 'inline-flex', alignItems: 'center',
-                          padding: '3px 10px', borderRadius: 9999,
-                          fontSize: 13, fontWeight: 600, fontFamily: 'Inter, sans-serif',
+                          padding: '2px 10px', borderRadius: 9999,
+                          fontSize: 12, fontWeight: 600, fontFamily: 'Inter, sans-serif',
                           cursor: 'default', whiteSpace: 'nowrap',
                           ...getMarketBadgeStyle(license.marketRateComparison),
                         }}>
@@ -843,13 +833,13 @@ export function LicenseTracker({
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="py-4 px-6" style={{ fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       {formatTermEnd(license.endDate)}
                     </TableCell>
-                    <TableCell className="py-4 px-6" style={{ fontSize: '14px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
+                    <TableCell className="py-3 px-4" style={{ fontSize: '13px', color: '#374151', fontFamily: 'Inter, sans-serif' }}>
                       {license.operator}
                     </TableCell>
-                    <TableCell className="py-4 px-6">
+                    <TableCell className="py-3 px-4">
                       <LicenseActionsDropdown
                         license={license}
                         onViewDetails={() => handleViewLicense(license)}

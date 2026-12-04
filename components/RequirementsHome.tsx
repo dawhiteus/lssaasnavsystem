@@ -1,4 +1,5 @@
 import { PageHeader } from './PageHeader';
+import { T, StatCard, SelectFilter, Pager, StatusBadge, thList, tdList } from './wm/ds';
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import {
   TrendingUp,
@@ -434,10 +435,10 @@ export function RequirementsHome() {
 
   const active = rows.filter((r) => r.status === 'Active');
   const metrics = [
-    { label: 'REQUIREMENT COSTS', value: money(active.reduce((s, r) => s + (r.budget ?? 0), 0)), sub: 'Total estimated value of active requirements', Icon: TrendingUp, color: '#10B981' },
-    { label: 'ACTIVE REQUIREMENTS', value: String(active.length), sub: 'Number of requirements currently moving through workflow', Icon: FileText, color: '#0694A2' },
-    { label: 'COLLECTIONS CREATED', value: String(rows.filter((r) => r.collection).length), sub: 'Total collections generated for requirements', Icon: CircleDot, color: '#0369A1' },
-    { label: 'AGENT TASKS COMPLETED', value: String(rows.reduce((s, r) => s + r.agentTasks, 0)), sub: 'Total tasks executed by agents', Icon: Zap, color: '#1E3A5F' },
+    { label: 'Requirement costs', value: money(active.reduce((s, r) => s + (r.budget ?? 0), 0)), sub: 'Estimated value of active requirements', Icon: TrendingUp, tone: 'green' as const },
+    { label: 'Active requirements', value: String(active.length), sub: 'Moving through the workflow', Icon: FileText, tone: 'blue' as const },
+    { label: 'Collections created', value: String(rows.filter((r) => r.collection).length), sub: 'Generated for requirements', Icon: CircleDot, tone: 'purple' as const },
+    { label: 'Agent tasks completed', value: String(rows.reduce((s, r) => s + r.agentTasks, 0)), sub: 'Executed by agents', Icon: Zap, tone: 'amber' as const },
   ];
 
   const toggleSort = (key: SortKey) =>
@@ -654,19 +655,8 @@ export function RequirementsHome() {
     }
   };
 
-  const th: React.CSSProperties = {
-    padding: '14px 16px',
-    textAlign: 'left',
-    fontSize: 12,
-    fontWeight: 700,
-    color: '#0F2A3D',
-    letterSpacing: '0.04em',
-    fontFamily: FONT,
-    cursor: 'pointer',
-    userSelect: 'none',
-    whiteSpace: 'nowrap',
-  };
-  const td: React.CSSProperties = { padding: '14px 16px', fontSize: 14, color: '#0F2A3D', fontFamily: FONT };
+  const th = thList;
+  const td = tdList;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', fontFamily: FONT }}>
@@ -682,39 +672,34 @@ export function RequirementsHome() {
       </PageHeader>
 
       <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
-        {/* Metric cards (demo treatment) */}
         <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
           {metrics.map((m) => (
-            <div key={m.label} className="rounded-xl bg-white flex flex-col" style={{ padding: '18px 20px 14px', border: '1px solid #E5E7EB', minHeight: '116px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 600, color: '#9CA3AF', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>{m.label}</div>
-              <div style={{ fontSize: '24px', fontWeight: 700, color: m.color, letterSpacing: '-0.5px', marginBottom: '4px', lineHeight: 1.1 }}>{m.value}</div>
-              <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.4, flex: 1 }}>{m.sub}</div>
-              <div style={{ marginTop: '10px' }}><m.Icon className="h-4 w-4" style={{ color: m.color }} /></div>
-            </div>
+            <StatCard key={m.label} label={m.label} value={m.value} detail={m.sub} tone={m.tone} icon={<m.Icon size={16} />} />
           ))}
         </div>
 
         {/* Table card */}
-        <div style={{ background: '#fff', borderRadius: 20, padding: 20, marginTop: 20, boxShadow: '0 4px 14px rgba(0,0,0,0.08)' }}>
-          <div style={{ border: '1px solid #E5E7EB', borderRadius: 20, padding: '40px 20px 24px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 20, borderBottom: '1px solid #E5E7EB' }}>
+        <div className="ls-card" style={{ marginTop: 24, overflow: 'visible' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '16px 20px' }}>
               <div style={{ display: 'flex', gap: 8 }}>
-                <FilterButton value={statusFilter} onChange={(v) => { setStatusFilter(v); setPage(1); }} allLabel="All Statuses" options={uniq((r) => r.status)} />
-                <FilterButton value={stageFilter} onChange={(v) => { setStageFilter(v); setPage(1); }} allLabel="All Stages" options={uniq((r) => r.stage)} />
-                <FilterButton value={cityFilter} onChange={(v) => { setCityFilter(v); setPage(1); }} allLabel="All Cities" options={uniq((r) => r.city).filter(Boolean)} />
+                <SelectFilter value={statusFilter} onChange={(v) => { setStatusFilter(v); setPage(1); }} allLabel="All statuses" options={uniq((r) => r.status)} />
+                <SelectFilter value={stageFilter} onChange={(v) => { setStageFilter(v); setPage(1); }} allLabel="All stages" options={uniq((r) => r.stage)} />
+                <SelectFilter value={cityFilter} onChange={(v) => { setCityFilter(v); setPage(1); }} allLabel="All cities" options={uniq((r) => r.city).filter(Boolean)} />
               </div>
+              <span style={{ fontSize: 13, color: T.muted }}>{filtered.length} requirement{filtered.length === 1 ? '' : 's'}</span>
             </div>
 
-            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 24, tableLayout: 'fixed' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
               <thead>
-                <tr style={{ background: '#F3F4F6' }}>
-                  {COLUMNS.map((c) => (
-                    <th key={c.key} style={{ ...th, width: c.width || undefined }} onClick={() => toggleSort(c.key)}>
+                <tr>
+                  {COLUMNS.map((c, ci) => (
+                    <th key={c.key} style={{ ...th, paddingLeft: ci === 0 ? 20 : 16, width: c.width || undefined }} onClick={() => toggleSort(c.key)}>
                       {c.label}{' '}
                       {sort.key === c.key ? (
                         <ArrowUp size={12} style={{ display: 'inline', transform: sort.dir === 'desc' ? 'rotate(180deg)' : undefined }} />
                       ) : (
-                        <ArrowUpDown size={12} style={{ display: 'inline', color: '#6B7280' }} />
+                        <ArrowUpDown size={12} style={{ display: 'inline', color: '#d1d5db' }} />
                       )}
                     </th>
                   ))}
@@ -730,29 +715,29 @@ export function RequirementsHome() {
                   </tr>
                 ) : (
                   visible.map((r, i) => (
-                    <tr key={r.id} onClick={() => setDetailId(r.id)} style={{ borderTop: '1px solid #E5E7EB', background: r.origin && !r.origin.seen ? '#E8F4FD' : i % 2 ? '#F9FAFB' : '#fff', boxShadow: r.origin && !r.origin.seen ? 'inset 4px 0 0 #0D619B' : undefined, cursor: 'pointer' }}>
-                      <td style={{ ...td, minWidth: 170 }}>
+                    <tr key={r.id} onClick={() => setDetailId(r.id)} className="hover:bg-gray-50" style={{ background: r.origin && !r.origin.seen ? '#f5faff' : undefined, boxShadow: r.origin && !r.origin.seen ? `inset 3px 0 0 ${T.ls500}` : undefined, cursor: 'pointer' }}>
+                      <td style={{ ...td, paddingLeft: 20, minWidth: 170, fontWeight: 500, color: T.heading }}>
                         {r.name}
                         {r.origin && !r.origin.seen && (
-                          <span style={{ display: 'inline-block', marginLeft: 8, padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 700, background: '#0D619B', color: '#fff', verticalAlign: 'middle' }}>NEW</span>
+                          <span style={{ display: 'inline-block', marginLeft: 8, padding: '1px 8px', borderRadius: 999, fontSize: 11, fontWeight: 600, background: T.ls50, border: `1px solid ${T.ls100}`, color: T.ls600, verticalAlign: 'middle' }}>New</span>
                         )}
                       </td>
                       <td style={td}>{r.company || <NotProvided />}</td>
-                      <td style={td}><Pill label={r.status} {...(({ bg, color }) => ({ bg, color }))(STATUS_STYLE[r.status])} /></td>
-                      <td style={td}><Pill label={r.stage} bg="#E8A91C" color="#fff" /></td>
+                      <td style={td}><StatusBadge label={r.status} /></td>
+                      <td style={td}><StatusBadge label={r.stage} /></td>
                       <td style={td}>{r.budget == null ? <NotProvided /> : money(r.budget)}</td>
                       <td style={{ ...td, paddingRight: 48 }} onClick={(e) => e.stopPropagation()}>{r.collection ? (
                           <CollectionPill req={r as MvpRequirement & { collection: NonNullable<MvpRequirement['collection']> }} onOpen={() => openCollection(r)} onAssess={() => setAssessForId(r.id)} onAdd={() => setAddForId(r.id)} onUpdate={() => setUpdateForId(r.id)} />
                         ) : (
                           <button
                             onClick={() => setCollectionForId(r.id)}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 12px', borderRadius: 999, fontSize: 13, fontWeight: 600, background: '#fff', color: INK, border: '1px solid #E5E7EB', cursor: 'pointer', fontFamily: FONT, whiteSpace: 'nowrap' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 28, padding: '0 12px', borderRadius: 10, fontSize: 12, fontWeight: 600, background: '#fff', color: T.ls500, border: `1px solid ${T.ls200}`, cursor: 'pointer', fontFamily: FONT, whiteSpace: 'nowrap' }}
                           >
                             Create Collection
                           </button>
                         )}</td>
                       <td style={td}>{fmtDate(r.lastUpdated)}</td>
-                      <td style={{ ...td, textAlign: 'right', padding: '14px 12px 14px 0' }} onClick={(e) => e.stopPropagation()}>
+                      <td style={{ ...td, textAlign: 'right', padding: '12px 12px 12px 0' }} onClick={(e) => e.stopPropagation()}>
                         <RowMenu hasCollection={!!r.collection} assessable onAction={(a) => handleAction(r, a)} />
                       </td>
                     </tr>
@@ -761,30 +746,7 @@ export function RequirementsHome() {
               </tbody>
             </table>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 20, fontSize: 15, color: '#9CA3AF' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span>Show</span>
-                <div style={{ position: 'relative' }}>
-                  <select
-                    value={pageSize}
-                    onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}
-                    style={{ appearance: 'none', WebkitAppearance: 'none', fontFamily: FONT, fontSize: 14, color: '#0F2A3D', border: '1.5px solid #0F2A3D', borderRadius: 4, padding: '8px 30px 8px 9px', background: '#fff' }}
-                  >
-                    {[10, 25, 50].map((n) => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                  <ChevronsUpDown size={13} style={{ position: 'absolute', right: 9, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#0F2A3D' }} />
-                </div>
-                <span>entries</span>
-                <span>{filtered.length === 0 ? '0' : `${start + 1} - ${start + visible.length}`} of {filtered.length}</span>
-              </div>
-              <div style={{ display: 'flex', border: '1px solid #E5E7EB', borderRadius: 6, overflow: 'hidden' }}>
-                <button onClick={() => setPage(Math.max(1, current - 1))} disabled={current === 1} style={{ padding: '10px 12px', background: '#fff', border: 'none', color: '#6B7280', fontFamily: FONT, fontSize: 15, cursor: current === 1 ? 'default' : 'pointer' }}>Previous</button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                  <button key={p} onClick={() => setPage(p)} style={{ minWidth: 32, padding: '10px 8px', border: 'none', fontFamily: FONT, fontSize: 15, cursor: 'pointer', background: p === current ? '#0D619B' : '#fff', color: p === current ? '#fff' : '#0F2A3D' }}>{p}</button>
-                ))}
-                <button onClick={() => setPage(Math.min(totalPages, current + 1))} disabled={current === totalPages} style={{ padding: '10px 12px', background: '#fff', border: 'none', color: '#0F2A3D', fontFamily: FONT, fontSize: 15, cursor: current === totalPages ? 'default' : 'pointer' }}>Next</button>
-              </div>
-            </div>
+            <Pager pageSize={pageSize} onPageSize={(n) => { setPageSize(n); setPage(1); }} page={current} totalPages={totalPages} onPage={setPage} start={start} count={visible.length} total={filtered.length} />
           </div>
         </div>
       </div>
