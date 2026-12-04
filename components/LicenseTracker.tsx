@@ -14,7 +14,9 @@ import { UploadLicenseModal } from './UploadLicenseModal';
 import { LicenseDetailModal } from './LicenseDetailModal';
 import { AddLicenseModal } from './AddLicenseModal';
 import { LicenseActionsDropdown } from './LicenseActionsDropdown';
-import { AlternativeSpacesModal } from './AlternativeSpacesModal';
+import { useRequirements } from './data/requirementsStore';
+import { useCollectionFlow, CollectionPill } from './collections/CollectionFlow';
+import { requirementForLicense, renewalRequirementFrom } from './collections/licenseRenewal';
 import { PageHeader } from './PageHeader';
 import { toast } from './ui/toast';
 
@@ -134,9 +136,8 @@ export function LicenseTracker({
   const [showAddLicenseModal, setShowAddLicenseModal] = useState(false);
   const [selectedLicense, setSelectedLicense] = useState<any>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [generatedCollections, setGeneratedCollections] = useState<Set<number>>(new Set());
-  const [isAlternativeSpacesModalOpen, setIsAlternativeSpacesModalOpen] = useState(false);
-  const [currentLicenseForCollection, setCurrentLicenseForCollection] = useState<any>(null);
+  const [requirements, setRequirements] = useRequirements();
+  const flow = useCollectionFlow(requirements, setRequirements);
   const [tooltipState, setTooltipState] = useState<{ id: number; x: number; y: number } | null>(null);
 
   // The status shown in the table (production values). Filters use exactly this value.
@@ -338,138 +339,37 @@ export function LicenseTracker({
     // For demo purposes, just log the action
   };
 
-  const handleGenerateCollection = (license: any) => {
-    console.log('Generating collection for license:', license.id);
-    // Mark this license as having a generated collection
-    setGeneratedCollections(prev => new Set(prev).add(license.id));
-    setCurrentLicenseForCollection(license);
-    setIsAlternativeSpacesModalOpen(true);
-  };
+  /** The renewal requirement that holds this license's collection, or a new draft (saved when its collection is created). */
+  const renewalFor = (license: any) => requirementForLicense(requirements, license.licenseId) ?? renewalRequirementFrom(license);
 
-  const handleViewCollection = (license: any) => {
-    console.log('Viewing collection for license:', license.id);
-    setCurrentLicenseForCollection(license);
-    setIsAlternativeSpacesModalOpen(true);
-  };
-
-  const handleViewFullCollection = () => {
-    // In a real app, this would open the full collection in a new tab
-    console.log('Opening full collection in new tab');
-    window.open('#/collections', '_blank');
-    setIsAlternativeSpacesModalOpen(false);
-  };
-
-  // Mock alternative spaces data based on license location
-  const getAlternativeSpaces = (license: any) => {
-    const getStateAbbreviation = (city: string) => {
-      const cityStateMap: { [key: string]: string } = {
-        'New York': 'NY',
-        'San Francisco': 'CA',
-        'Seattle': 'WA',
-        'Austin': 'TX',
-        'Chicago': 'IL',
-        'Atlanta': 'GA',
-        'Bellevue': 'WA',
-        'Dallas': 'TX',
-        'London': 'UK'
-      };
-      return cityStateMap[city] || 'CA';
-    };
-
-    const baseSpaces = [
-      {
-        id: '1',
-        name: 'WeWork - Colony Square',
-        image: 'https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjB3b3Jrc3BhY2V8ZW58MXx8fHwxNzU2NzUxMTY2fDA&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 29048,
-        priceUnit: 'month',
-        rating: 5.0,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `1175 Peachtree St NE, ${license.city}, ${getStateAbbreviation(license.city)} 30361`,
-        type: 'Office Suite',
-        capacity: '5 Offices – 66 Desks',
-        bookingMode: 'Available Now – Online',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'Kitchen', 'More'],
-        isAvailable: true
-      },
-      {
-        id: '2',
-        name: 'WeWork - Coda',
-        image: 'https://images.unsplash.com/photo-1653463173471-a8230f38b3f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHhjb3dvcmtpbmclMjBzcGFjZSUyMGludGVyaW9yfGVufDF8fHx8MTc1Njc0NTk4MHww&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 68575,
-        priceUnit: 'month',
-        rating: 4.7,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `756 West Peachtree Street Northwest, ${license.city}, ${getStateAbbreviation(license.city)} 30308`,
-        type: 'Team Office',
-        capacity: '87 Desks – 57 Desks, Diff Floors',
-        bookingMode: 'Available Now – Online',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'Kitchen', 'More'],
-        isAvailable: true
-      },
-      {
-        id: '3',
-        name: 'Industrious - Peachtree',
-        image: 'https://images.unsplash.com/photo-1596749853719-e6aa1dc2eabe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcml2YXRlJTIwb2ZmaWNlJTIwc3BhY2V8ZW58MXx8fHwxNzU2ODEyMDEzfDA&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 19108,
-        priceUnit: 'month',
-        rating: 4.6,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `7000 Central Pkwy, Suite 1600, ${license.city}, ${getStateAbbreviation(license.city)} 30328`,
-        type: 'Team Office',
-        capacity: '1 Suite | A',
-        bookingMode: 'Available Now – Online',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'Kitchen', 'More'],
-        isAvailable: true
-      },
-      {
-        id: '4',
-        name: 'Industrious - Downtown',
-        image: 'https://images.unsplash.com/photo-1557804500-7a58fbcd4d1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25mZXJlbmNlJTIwcm9vbSUyMG1lZXRpbmd8ZW58MXx8fHwxNzU2NzgzNTgzfDA&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 8632,
-        priceUnit: 'month',
-        rating: 4.8,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `191 Marietta Street, Northwest, ${license.city}, ${getStateAbbreviation(license.city)} 30303`,
-        type: 'Team Office',
-        capacity: '1 Suite | C',
-        bookingMode: 'Available Now – Online',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'More'],
-        isAvailable: true
-      },
-      {
-        id: '5',
-        name: 'WeWork - Colony Point',
-        image: 'https://images.unsplash.com/photo-1742440711276-679934f5b988?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMHdvcmtzcGFjZSUyMGRlc2lnbnxlbnwxfHx8fDE3NTY3MDk0MDN8MA&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 55647,
-        priceUnit: 'month',
-        rating: 4.5,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `87 Desk Suite, 197 Desk Suite, ${license.city}, ${getStateAbbreviation(license.city)}`,
-        type: 'Team Office',
-        capacity: '117 Desks',
-        bookingMode: 'Offline with DASH',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'More'],
-        isAvailable: false
-      },
-      {
-        id: '6',
-        name: 'Executive Meeting Hub',
-        image: 'https://images.unsplash.com/photo-1431540015161-0bf868a2d407?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMG1lZXRpbmclMjByb29tfGVufDF8fHx8MTc1NjgzMjUyMnww&ixlib=rb-4.1.0&q=80&w=1080',
-        price: 4375,
-        priceUnit: 'month',
-        rating: 4.2,
-        location: `${license.city}, ${getStateAbbreviation(license.city)}`,
-        address: `Premium Business District, ${license.city}, ${getStateAbbreviation(license.city)}`,
-        type: 'Coworking',
-        capacity: '30 Desks',
-        bookingMode: 'Available Now – Online',
-        amenities: ['WiFi', 'Furnished', 'Hosted Reception', 'Kitchen'],
-        isAvailable: true
-      }
+  const collectionItems = (license: any) => {
+    const req = requirementForLicense(requirements, license.licenseId);
+    if (!req?.collection) return [{ label: 'Create Collection', run: () => flow.create(renewalFor(license)) }];
+    return [
+      { label: 'View Collection', run: () => flow.view(req) },
+      { label: 'Assess Collection', run: () => flow.assess(req) },
+      { label: 'Add Space', run: () => flow.add(req) },
+      { label: 'Update Collection', run: () => flow.update(req) },
+      { label: 'Remove collection', run: () => flow.remove(req) },
     ];
+  };
 
-    return baseSpaces;
+  const renderCollection = (license: any) => {
+    const req = requirementForLicense(requirements, license.licenseId);
+    if (req?.collection) {
+      return (
+        <CollectionPill
+          req={req as typeof req & { collection: NonNullable<typeof req.collection> }}
+          onOpen={() => flow.view(req)} onAssess={() => flow.assess(req)} onAdd={() => flow.add(req)} onUpdate={() => flow.update(req)}
+        />
+      );
+    }
+    return (
+      <button type="button" onClick={() => flow.create(renewalFor(license))}
+        style={{ display: 'inline-flex', alignItems: 'center', gap: 5, height: 28, padding: '0 12px', borderRadius: 10, fontSize: 12, fontWeight: 600, background: '#fff', color: '#005b94', border: '1px solid #99c7e3', cursor: 'pointer', fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap' }}>
+        Create Collection
+      </button>
+    );
   };
 
   const agreements = licenses.filter((l) => l.status !== 'Archived').map(toAgreement);
@@ -529,6 +429,7 @@ export function LicenseTracker({
           agreements={agreements}
           onOpen={handleViewLicense}
           renderRate={renderRate}
+          renderCollection={renderCollection}
           renderActions={(license) => (
             <LicenseActionsDropdown
               license={license}
@@ -536,8 +437,7 @@ export function LicenseTracker({
               onViewPayments={() => navigate('/license/payments')}
               onViewTasks={() => navigate('/license/tasks')}
               onEdit={() => handleEditLicense(license)}
-              onCreateCollection={() => handleGenerateCollection(license)}
-              onViewCollection={generatedCollections.has(license.id) ? () => handleViewCollection(license) : undefined}
+              collectionItems={collectionItems(license)}
               onCreateRequirement={() => navigate(`/transactions/list?fromLicense=${encodeURIComponent(license.licenseId)}`)}
             />
           )}
@@ -584,14 +484,7 @@ export function LicenseTracker({
         onSave={handleSaveLicense}
       />
 
-      {/* Alternative Spaces Modal */}
-      <AlternativeSpacesModal
-        isOpen={isAlternativeSpacesModalOpen}
-        onClose={() => setIsAlternativeSpacesModalOpen(false)}
-        licenseName={currentLicenseForCollection?.name || ''}
-        spaces={currentLicenseForCollection ? getAlternativeSpaces(currentLicenseForCollection) : []}
-        onViewFullCollection={handleViewFullCollection}
-      />
+      {flow.modals}
     </div>
   );
 }

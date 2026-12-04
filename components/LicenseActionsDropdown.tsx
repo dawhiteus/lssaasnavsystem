@@ -17,6 +17,8 @@ interface LicenseActionsDropdownProps {
   onCreateCollection?: (license: License) => void;
   onViewCollection?: (license: License) => void;
   onCreateRequirement?: (license: License) => void;
+  /** Collection actions, in Transaction Manager's order. Replaces Create/View Collection when given. */
+  collectionItems?: { label: string; run: () => void }[];
 }
 
 const itemStyle: React.CSSProperties = { fontSize: 14, fontWeight: 500, fontFamily: 'Inter, sans-serif', color: '#1A1A1A' };
@@ -24,14 +26,16 @@ const itemClass = 'px-3 py-2 cursor-pointer rounded-lg transition-colors hover:b
 
 /** Row actions, matching the production License Administrator menu, plus Create New Requirement. */
 export function LicenseActionsDropdown({
-  license, onViewDetails, onViewPayments, onViewTasks, onEdit, onCreateCollection, onViewCollection, onCreateRequirement,
+  license, onViewDetails, onViewPayments, onViewTasks, onEdit, onCreateCollection, onViewCollection, onCreateRequirement, collectionItems,
 }: LicenseActionsDropdownProps) {
   const items: { label: string; run?: (l: License) => void }[] = [
     { label: 'View Details', run: onViewDetails },
     { label: 'View Payments', run: onViewPayments },
     { label: 'View Tasks', run: onViewTasks },
     { label: 'Edit', run: onEdit },
-    onViewCollection ? { label: 'View Collection', run: onViewCollection } : { label: 'Create Collection', run: onCreateCollection },
+    ...(collectionItems
+      ? collectionItems.map((c) => ({ label: c.label, run: () => c.run() }))
+      : [onViewCollection ? { label: 'View Collection', run: onViewCollection } : { label: 'Create Collection', run: onCreateCollection }]),
     { label: 'Create New Requirement', run: onCreateRequirement },
   ];
 

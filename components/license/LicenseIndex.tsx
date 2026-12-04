@@ -323,9 +323,9 @@ const selectCss = (on: boolean): React.CSSProperties => ({
   fontFamily: 'inherit', fontSize: 13, fontWeight: on ? 600 : 500, padding: '0 10px', cursor: 'pointer', outline: 'none',
 });
 
-function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
+function Agreements({ list, anchor, onOpen, renderActions, renderRate, renderCollection }: {
   list: Agreement[]; anchor: React.RefObject<HTMLElement>; onOpen: (rec: any) => void;
-  renderActions: (rec: any) => React.ReactNode; renderRate: (a: Agreement) => React.ReactNode;
+  renderActions: (rec: any) => React.ReactNode; renderRate: (a: Agreement) => React.ReactNode; renderCollection: (rec: any) => React.ReactNode;
 }) {
   const [fType, setFType] = useState('all');
   const [fEnd, setFEnd] = useState('all');
@@ -353,12 +353,12 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
 
   const H: { k: SortKey; l: string; align: 'left' | 'right' | 'center'; w?: number }[] = [
     { k: 'place', l: 'Agreement', align: 'left' },
-    { k: 'type', l: 'Type', align: 'left', w: 190 },
+    { k: 'type', l: 'Type', align: 'left', w: 176 },
     { k: 'seats', l: 'Seats', align: 'right', w: 70 },
     { k: 'cost', l: 'Cost / month', align: 'right', w: 120 },
-    { k: 'rvm', l: 'Rate vs market', align: 'center', w: 120 },
+    { k: 'rvm', l: 'Rate vs market', align: 'center', w: 116 },
     { k: 'teD', l: 'Term end', align: 'left', w: 140 },
-    { k: 'ndD', l: 'Notice date', align: 'left', w: 150 },
+    { k: 'ndD', l: 'Notice date', align: 'left', w: 140 },
   ];
   const cell: React.CSSProperties = { padding: '10px 12px', verticalAlign: 'middle' };
 
@@ -391,7 +391,7 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
           </div>
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, tableLayout: 'fixed', minWidth: 980 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, tableLayout: 'fixed', minWidth: 1100 }}>
             <thead>
               <tr style={{ background: C.page, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}` }}>
                 {H.map((h, i) => {
@@ -406,6 +406,7 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
                     </th>
                   );
                 })}
+                <th scope="col" style={{ ...label, width: 150, textAlign: 'left', padding: '11px 12px', whiteSpace: 'nowrap' }}>Collection</th>
                 <th scope="col" style={{ width: 56 }}><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
@@ -434,6 +435,7 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
                       <div style={{ fontWeight: a.ndD != null && a.ndD <= 90 ? 600 : 500, color: ndColor }}>{a.noticeLabel}</div>
                       <div style={{ fontSize: 12, color: a.ndD != null && a.ndD <= 30 ? '#b91c1c' : C.muted }}>{a.noticeSub}</div>
                     </td>
+                    <td style={cell} onClick={e => e.stopPropagation()}>{renderCollection(a.rec)}</td>
                     <td style={{ ...cell, paddingRight: 16, textAlign: 'right' }} onClick={e => e.stopPropagation()}>{renderActions(a.rec)}</td>
                   </tr>
                 );
@@ -456,8 +458,8 @@ function Agreements({ list, anchor, onOpen, renderActions, renderRate }: {
   );
 }
 
-export function LicenseIndex({ agreements, onOpen, renderActions, renderRate }: {
-  agreements: Agreement[]; onOpen: (rec: any) => void; renderActions: (rec: any) => React.ReactNode; renderRate: (a: Agreement) => React.ReactNode;
+export function LicenseIndex({ agreements, onOpen, renderActions, renderRate, renderCollection }: {
+  agreements: Agreement[]; onOpen: (rec: any) => void; renderActions: (rec: any) => React.ReactNode; renderRate: (a: Agreement) => React.ReactNode; renderCollection: (rec: any) => React.ReactNode;
 }) {
   const datesRef = React.useRef<HTMLElement>(null);
   const tableRef = React.useRef<HTMLElement>(null);
@@ -467,7 +469,7 @@ export function LicenseIndex({ agreements, onOpen, renderActions, renderRate }: 
       <Overview list={agreements} onDates={() => go(datesRef)} />
       <Footprint list={agreements} onAll={() => go(tableRef)} />
       <DatesToTrack list={agreements} anchor={datesRef} />
-      <Agreements list={agreements} anchor={tableRef} onOpen={onOpen} renderActions={renderActions} renderRate={renderRate} />
+      <Agreements list={agreements} anchor={tableRef} onOpen={onOpen} renderActions={renderActions} renderRate={renderRate} renderCollection={renderCollection} />
     </div>
   );
 }
