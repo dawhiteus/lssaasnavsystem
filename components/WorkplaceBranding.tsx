@@ -328,7 +328,7 @@ function GeneralTab() {
                 <Upload className="h-3.5 w-3.5" /> Upload
               </button>
               <button style={{ ...S.btnOutline, color: '#DC2626' }} onClick={() => toast.info('Logo deleted.')}>
-                <Trash2 className="h-3.5 w-3.5" /> Delete
+                Delete
               </button>
             </div>
           </FieldRow>

@@ -2,10 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import {
-  Calendar, ChevronDown, ChevronRight, MoreHorizontal, Search,
-  Globe, LayoutGrid, Ban, Check, Trash2, Download,
-} from 'lucide-react';
+import { Calendar, ChevronDown, ChevronRight, MoreHorizontal, Search, Download } from 'lucide-react';
 import {
   ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, Legend,
@@ -369,7 +366,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                 <div style={{ display:'inline-flex', borderRadius:8, overflow:'hidden', border:'1px solid #D1D5DB', marginBottom:16 }}>
                   {(['Open','Limited','None'] as AccessMode[]).map((m,i) => (
                     <button key={m} onClick={() => setAccess(m)} style={{ padding:'8px 20px', fontSize:14, fontFamily:'Inter,sans-serif', fontWeight:500, border:'none', cursor:'pointer', display:'flex', alignItems:'center', gap:6, backgroundColor:access===m?'#005B94':'#fff', color:access===m?'#fff':'#374151', borderRight:i<2?'1px solid #D1D5DB':'none' }}>
-                      {m==='Open'&&<Globe className="h-4 w-4"/>}{m==='Limited'&&<LayoutGrid className="h-4 w-4"/>}{m==='None'&&<Ban className="h-4 w-4"/>}{m}
+                      {m}
                     </button>
                   ))}
                 </div>
@@ -688,7 +685,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
         hideAIButton
       >
         <HeaderDropdown value={selectedTeam} options={TEAMS} onChange={setSelectedTeam} />
-        <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} icon={<Calendar className="h-3.5 w-3.5" style={{ marginRight:2 }} />} />
+        <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} />
       </PageHeader>
 
       <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto' }}>

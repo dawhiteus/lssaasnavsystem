@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
-import { Settings, MoreHorizontal, Plus, Download, Upload, ChevronLeft, ChevronRight, Copy, RefreshCw } from 'lucide-react';
+import { Settings, MoreHorizontal, Plus, Download, Upload, ChevronLeft, ChevronRight, Copy } from 'lucide-react';
 import { toast } from './ui/toast';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -534,7 +534,7 @@ function EnrollmentSection() {
             <div style={{ display: 'flex', gap: 8 }}>
               <input style={S.inputReadonly} readOnly value="••••••••••••••••••••••••" />
               <button style={{ ...S.btnOutline, flexShrink: 0 }} onClick={() => toast.success('New client secret generated.')}>
-                <RefreshCw className="h-3.5 w-3.5" /> New Client Secret
+                New Client Secret
               </button>
             </div>
           </FieldRow>
@@ -542,7 +542,7 @@ function EnrollmentSection() {
             <div style={{ display: 'flex', gap: 8 }}>
               <input style={S.inputReadonly} readOnly value="••••••••••••••••••••••••••••••••" />
               <button style={{ ...S.btnOutline, flexShrink: 0 }} onClick={() => toast.success('New token generated.')}>
-                <RefreshCw className="h-3.5 w-3.5" /> New Token
+                New Token
               </button>
             </div>
           </FieldRow>

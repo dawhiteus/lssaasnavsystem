@@ -4,7 +4,7 @@ import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import { MoreHorizontal, Plus, CreditCard, Building, DollarSign, Edit, Trash2, Wallet } from 'lucide-react';
+import { MoreHorizontal, Plus, CreditCard, Edit, Trash2, Wallet } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { FundingSourceModal } from './FundingSourceModal';
 
@@ -113,18 +113,7 @@ export function FundingSources({
     }
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'Corporate Card':
-        return <CreditCard className="w-4 h-4 " style={{ color: '#005b94' }} />;
-      case 'Budget Allocation':
-        return <DollarSign className="w-4 h-4 " style={{ color: '#047857' }} />;
-      case 'Purchase Order':
-        return <Building className="w-4 h-4 " style={{ color: '#6d28d9' }} />;
-      default:
-        return <CreditCard className="w-4 h-4 text-gray-600" />;
-    }
-  };
+
 
   const handleAddFundingSource = () => {
     setEditingSource(null);
@@ -257,7 +246,6 @@ export function FundingSources({
                       </TableCell>
                       <TableCell className="py-3 px-5">
                         <div className="flex items-center gap-2">
-                          {getTypeIcon(source.type)}
                           <span 
                             style={{ fontSize: '13px', fontWeight: 400, color: '#374151', fontFamily: 'Inter, sans-serif' }}
                           >

@@ -2,7 +2,7 @@
 // A collection always belongs to a requirement; both pages use these same pieces, so creating, viewing,
 // assessing, adding a space and updating behave identically wherever they start.
 import React, { useEffect, useRef, useState } from 'react';
-import { MapPin, DollarSign, Users, ArrowRight, Bot, Plus, RefreshCw } from 'lucide-react';
+import { MapPin, DollarSign, Users, ArrowRight, Plus } from 'lucide-react';
 import { toast } from '../ui/toast';
 import { capacityBand, realCollectionFor } from '../data/collectionAgent';
 import { CreateCollectionModal, type CollectionOutcome } from '../CreateCollectionModal';
@@ -84,8 +84,8 @@ export function CollectionPill({ req, onOpen, onAssess, onAdd, onUpdate }: { req
             View Collection <ArrowRight size={14} />
           </button>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {needsUpdate && <button type="button" onClick={act(onUpdate)} className="cp-secondary" style={{ ...secondary, gridColumn: '1 / -1' }}><RefreshCw size={14} />Update Collection</button>}
-            <button type="button" onClick={act(onAssess)} className="cp-secondary" style={secondary}><Bot size={14} />Assess</button>
+            {needsUpdate && <button type="button" onClick={act(onUpdate)} className="cp-secondary" style={{ ...secondary, gridColumn: '1 / -1' }}>Update Collection</button>}
+            <button type="button" onClick={act(onAssess)} className="cp-secondary" style={secondary}>Assess</button>
             <button type="button" onClick={act(onAdd)} className="cp-secondary" style={secondary}><Plus size={14} />Add Space</button>
           </div>
           <style>{`.cp-primary:hover{background:#004D7D!important}.cp-secondary:hover{background:#F8F9FA!important;border-color:#9CA3AF!important}.cp-primary:focus-visible,.cp-secondary:focus-visible{outline:3px solid rgba(0,91,148,.35);outline-offset:2px}`}</style>

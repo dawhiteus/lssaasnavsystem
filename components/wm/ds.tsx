@@ -3,7 +3,11 @@ import { ChevronDown } from 'lucide-react';
 
 /* LiquidSpace Design System v4.0, as used in Workplace Strategist and the License Tracker redesign.
    Light page header, uppercase section eyebrows, radius-16 cards with a soft shadow, tinted badges,
-   LS blue scale for data (no Tailwind default colours). Shared by the Workplace Manager pages. */
+   LS blue scale for data (no Tailwind default colours). Shared by the Workplace Manager pages.
+
+   Icons: use one only when it is the control itself (search, row menu, close, chevrons, sort, pager, copy),
+   when it is the data (star ratings, trend arrows), or on Add / Upload / Download buttons and → links.
+   No icons beside text that already says the same thing: no tiles on summary cards, page headers, tabs or labels. */
 
 export const T = {
   ls50: '#e6f1f8', ls100: '#cce3f1', ls200: '#99c7e3', ls300: '#66abd5', ls400: '#338fc7',

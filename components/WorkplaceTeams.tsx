@@ -2,11 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import {
-  Users, Search, MoreHorizontal, CreditCard, Building2,
-  Globe, LayoutGrid, Ban, X, ChevronDown, ChevronRight,
-  Plus, Upload, Mail, Download,
-} from 'lucide-react';
+import { Users, Search, MoreHorizontal, CreditCard, Building2, X, ChevronDown, ChevronRight, Plus, Upload, Download } from 'lucide-react';
 import { toast } from './ui/toast';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -492,7 +488,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                         <Plus className="h-3.5 w-3.5" /> Add Member
                       </button>
                       <button style={S.btnOutline} onClick={() => toast.info('Invites resent.')}>
-                        <Mail className="h-3.5 w-3.5" /> Resend Invites
+                        Resend Invites
                       </button>
                       <button style={S.btnOutline} onClick={() => toast.info('CSV download starting.')}>
                         <Download className="h-3.5 w-3.5" /> CSV
@@ -624,9 +620,6 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                             borderRight: i < 2 ? '1px solid #D1D5DB' : 'none',
                           }}
                         >
-                          {perm === 'Open' && <Globe className="h-4 w-4" />}
-                          {perm === 'Limited' && <LayoutGrid className="h-4 w-4" />}
-                          {perm === 'None' && <Ban className="h-4 w-4" />}
                           {perm}
                         </button>
                       ))}

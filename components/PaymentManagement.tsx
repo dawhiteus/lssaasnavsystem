@@ -6,7 +6,7 @@ import { Badge } from './ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { StatusBadge } from './wm/ds';
-import { CreditCard, Download, MoreHorizontal, DollarSign, AlertTriangle, CheckCircle } from 'lucide-react';
+import { CreditCard, Download } from 'lucide-react';
 import svgPaths from '../imports/svg-crj3s6oq46';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 import { PaymentActionsDropdown } from './PaymentActionsDropdown';
@@ -281,9 +281,6 @@ export function PaymentManagement({
                 <div className="lg:col-span-1">
                   <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#e6f1f8', border: '1px solid #cce3f1' }}>
-                        <DollarSign className="w-5 h-5" style={{ color: '#004d7d' }} />
-                      </div>
                       <div className="flex-1 min-w-0">
                         <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Total Amount Due
@@ -303,9 +300,6 @@ export function PaymentManagement({
                 <div className="lg:col-span-1">
                   <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#ecfdf5', border: '1px solid #a7f3d0' }}>
-                        <CheckCircle className="w-5 h-5" style={{ color: '#047857' }} />
-                      </div>
                       <div className="flex-1 min-w-0">
                         <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Total Paid
@@ -325,14 +319,11 @@ export function PaymentManagement({
                 <div className="lg:col-span-1">
                   <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#fef2f2', border: '1px solid #fecaca' }}>
-                        <AlertTriangle className="w-5 h-5" style={{ color: '#b91c1c' }} />
-                      </div>
                       <div className="flex-1 min-w-0">
                         <p className="mb-1" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Overdue Payments
                         </p>
-                        <div className="leading-none mb-1" style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', color: '#002238', fontVariantNumeric: 'tabular-nums' }}>
+                        <div className="leading-none mb-1" style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', color: overduePayments > 0 ? '#b91c1c' : '#002238', fontVariantNumeric: 'tabular-nums' }}>
                           {formatCurrency(overduePayments)}
                         </div>
                         <p style={{ fontSize: 12, color: '#6b7280' }}>
@@ -347,9 +338,6 @@ export function PaymentManagement({
                 <div className="lg:col-span-1">
                   <div className="ls-card p-5 h-full">
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: '#f5f3ff', border: '1px solid #ddd6fe' }}>
-                        <CreditCard className="w-5 h-5" style={{ color: '#6d28d9' }} />
-                      </div>
                       <div className="flex-1 min-w-0">
                         <p className="mb-2" style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: '#6b7280' }}>
                           Payment Status

@@ -103,7 +103,7 @@ export function ViewTabs({ view, onView, counts, right }: { view: TrackerView; o
           return (
             <button key={v} type="button" role="tab" aria-selected={on} onClick={() => onView(v)}
               style={{ height: 44, padding: '0 14px', border: 0, background: 'transparent', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 14, fontFamily: FONT, fontWeight: on ? 600 : 500, color: on ? T.ls500 : T.muted, boxShadow: on ? `inset 0 -2px 0 ${T.ls500}` : 'none', marginBottom: -1 }}>
-              <Icon size={15} />{l}
+              {l}
               <span style={{ fontSize: 11, fontWeight: 600, lineHeight: '18px', padding: '0 7px', borderRadius: 9999, background: on ? T.ls50 : T.hairline, color: on ? T.ls600 : T.muted, ...NUM }}>{counts[v]}</span>
             </button>
           );

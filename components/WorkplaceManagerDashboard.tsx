@@ -3,11 +3,8 @@ import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer,
   Cell, CartesianGrid, PieChart, Pie, ReferenceLine,
 } from 'recharts';
-import {
-  Users, Activity, DollarSign, Star, ArrowUpRight, ArrowDownRight, Minus,
-  TrendingUp, Search, Building2, Database, LayoutDashboard, CalendarDays, MapPin, ArrowRight,
-} from 'lucide-react';
-import { T, Card, Section, CardHead, IconTile, Badge, FilterButton, btn, th, td, Bar as Progress, axisTick, tooltipStyle, NUM, FONT } from './wm/ds';
+import { Star, ArrowUpRight, ArrowDownRight, Minus, Search, LayoutDashboard, ArrowRight } from 'lucide-react';
+import { T, Card, Section, CardHead, Badge, FilterButton, btn, th, td, Bar as Progress, axisTick, tooltipStyle, NUM, FONT } from './wm/ds';
 import { PageHeader } from './PageHeader';
 import USActivityHeatmap from './USActivityHeatmap';
 import rawMetros from './data/allstate-metros.json';
@@ -223,28 +220,28 @@ const GATHERING_TYPES = [
 
 const METRIC_CARDS = [
   {
-    key: 'adoption', icon: <Users size={15} />, tone:'blue' as const,
+    key: 'adoption', tone:'blue' as const,
     label:'Adoption', trend:12.5,
     mainVal:'6,840', mainLabel:'Joined',
     subLabel:'Adoption rate', subVal:84, subSuffix:'%',
     progressVal:84, footnote:'6,840 of 8,148 invited',
   },
   {
-    key:'engagement', icon:<Activity size={15} />, tone:'purple' as const,
+    key:'engagement', tone:'purple' as const,
     label:'Engagement', trend:8.3,
     mainVal:'5,198', mainLabel:'Active',
     subLabel:'Monthly active users', subVal:76, subSuffix:'%',
     progressVal:76, footnote:'5,198 of 6,840 employees',
   },
   {
-    key:'spend', icon:<DollarSign size={15} />, tone:'green' as const,
+    key:'spend', tone:'green' as const,
     label:'Spend', trend:23.1,
     mainVal:'$' + (TOTAL_SPEND / 1000).toFixed(0) + 'K', mainLabel:'Total',
     subLabel:'Atlanta share of spend', subVal: Math.round((83007 / TOTAL_SPEND) * 100), subSuffix:'%',
     progressVal: Math.round((83007 / TOTAL_SPEND) * 100), footnote:`$${AVG_COST_PER_RES} per reservation`,
   },
   {
-    key:'reviews', icon:<Star size={15} />, tone:'amber' as const,
+    key:'reviews', tone:'amber' as const,
     label:'Reviews', trend:0.2,
     mainVal:'4.5', mainLabel:'Rating',
     subLabel:'Sentiment breakdown', subVal:null, subSuffix:'',
@@ -363,14 +360,13 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
         <Section label="Portfolio overview">
           <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:16 }}>
             {[
-              { val: TOTAL_MEMBERS.toLocaleString(),          label:'Active team members',  detail:'Joined and booking',          icon:<Users size={16} />,        tone:'blue' as const },
-              { val: TOTAL_RESERVATIONS.toLocaleString(),     label:'Total reservations',   detail:'All space types',             icon:<CalendarDays size={16} />, tone:'purple' as const },
-              { val: '$' + AVG_COST_PER_RES.toLocaleString(), label:'Cost per reservation', detail:`${fmtFull(Math.round(TOTAL_SPEND))} total spend`, icon:<DollarSign size={16} />, tone:'green' as const },
-              { val: TOTAL_VENUES.toLocaleString(),           label:'Active venues',        detail:`${ALLSTATE_METROS.length} metros`, icon:<MapPin size={16} />,   tone:'amber' as const },
-            ].map(({ val, label, detail, icon, tone }) => (
+              { val: TOTAL_MEMBERS.toLocaleString(),          label:'Active team members',  detail:'Joined and booking',                 tone:'blue' as const },
+              { val: TOTAL_RESERVATIONS.toLocaleString(),     label:'Total reservations',   detail:'All space types',             tone:'purple' as const },
+              { val: '$' + AVG_COST_PER_RES.toLocaleString(), label:'Cost per reservation', detail:`${fmtFull(Math.round(TOTAL_SPEND))} total spend`, tone:'green' as const },
+              { val: TOTAL_VENUES.toLocaleString(),           label:'Active venues',        detail:`${ALLSTATE_METROS.length} metros`,   tone:'amber' as const },
+            ].map(({ val, label, detail, tone }) => (
               <Card key={label} pad="20px 22px">
-                <IconTile tone={tone}>{icon}</IconTile>
-                <div style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color:T.muted, marginTop:14 }}>{label}</div>
+                <div style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color:T.muted }}>{label}</div>
                 <div style={{ fontSize:30, fontWeight:700, color:T.heading, lineHeight:1.15, margin:'4px 0 2px', letterSpacing:'-0.02em', ...NUM }}>{val}</div>
                 <div style={{ fontSize:12, color:T.muted }}>{detail}</div>
               </Card>
@@ -386,8 +382,7 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
               return (
                 <button key={m.key} onClick={() => setActiveMetric(m.key)} style={{ textAlign:'left', fontFamily:FONT, backgroundColor:'#fff', borderRadius:16, border: isActive ? `1.5px solid ${T.ls500}` : `1px solid ${T.border}`, boxShadow: isActive ? `0 0 0 4px ${T.ls50}` : T.shadowCard, padding: isActive ? '17.5px 19.5px' : '18px 20px', cursor:'pointer', display:'flex', flexDirection:'column', gap:10, transition:'border-color 150ms, box-shadow 150ms' }}>
                   <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', width:'100%' }}>
-                    <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-                      <IconTile tone={m.tone} size={28}>{m.icon}</IconTile>
+                    <div style={{ display:'flex', alignItems:'center', gap:10, minHeight:28 }}>
                       <span style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color: isActive ? T.ls500 : T.muted }}>{m.label}</span>
                     </div>
                     <TrendBadge value={m.trend} />
@@ -801,15 +796,14 @@ export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistan
         <Section label="Related tools">
           <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:16 }}>
             {[
-              { icon:<TrendingUp size={16} />, tone:'blue' as const,   title:'Scenario Modeler', desc:'Model future portfolio configurations by business unit.' },
-              { icon:<Building2 size={16} />,  tone:'green' as const,  title:'License Tracker',  desc:'Every lease and license, and every decision date, in one place.' },
-              { icon:<Database size={16} />,   tone:'purple' as const, title:'Data API',         desc:'Export workplace usage and spend data into your own systems.' },
-            ].map(({ icon, tone, title, desc }) => (
+              { tone:'blue' as const,   title:'Scenario Modeler', desc:'Model future portfolio configurations by business unit.' },
+              {  tone:'green' as const,  title:'License Tracker',  desc:'Every lease and license, and every decision date, in one place.' },
+              {   tone:'purple' as const, title:'Data API',         desc:'Export workplace usage and spend data into your own systems.' },
+            ].map(({ tone, title, desc }) => (
               <div key={title} style={{ display:'flex', alignItems:'flex-start', gap:14, padding:'18px 20px', borderRadius:16, background:'#fff', border:`1px solid ${T.border}`, boxShadow:T.shadowCard, cursor:'pointer', transition:'border-color 150ms' }}
                 onMouseEnter={e => (e.currentTarget.style.borderColor=T.ls200)}
                 onMouseLeave={e => (e.currentTarget.style.borderColor=T.border)}
               >
-                <IconTile tone={tone}>{icon}</IconTile>
                 <div style={{ flex:1 }}>
                   <div style={{ fontSize:14, fontWeight:600, color:T.heading, marginBottom:3 }}>{title}</div>
                   <div style={{ fontSize:13, color:T.muted, lineHeight:1.5 }}>{desc}</div>

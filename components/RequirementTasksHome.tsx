@@ -1,7 +1,7 @@
 import { PageHeader } from './PageHeader';
 import { T, SelectFilter, Pager, StatusBadge, thList, tdList } from './wm/ds';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckSquare, ChevronsUpDown, ArrowUp, ArrowUpDown, UserPlus, MoreHorizontal, X } from 'lucide-react';
+import { CheckSquare, ChevronsUpDown, ArrowUp, ArrowUpDown, MoreHorizontal, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
 import { toast } from './ui/toast';
 import { useRequirements } from './data/requirementsStore';
@@ -201,7 +201,7 @@ export function RequirementTasksHome() {
                       {t.assignee ? t.assignee : (
                         <button onClick={() => openEdit(t)}
                           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, border: `1px solid ${T.ls200}`, background: '#fff', borderRadius: 10, padding: '0 12px', fontSize: 12, fontWeight: 600, color: T.ls500, fontFamily: FONT, cursor: 'pointer' }}>
-                          <UserPlus size={13} /> Assign
+                          Assign
                         </button>
                       )}
                     </td>

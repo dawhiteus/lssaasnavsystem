@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { DollarSign, CalendarClock, Users, ArrowUp, ArrowUpDown, Download } from 'lucide-react';
+import { ArrowUp, ArrowUpDown, Download } from 'lucide-react';
 import { FootprintMap } from './FootprintMap';
 import {
   Agreement, BUCKET, GROUP_COLOR, Group, money, typeBadge, urgencyColor, fmtShort, downloadAgreementsCsv,
@@ -19,9 +19,6 @@ const sub: React.CSSProperties = { margin: '2px 0 0', fontSize: 13, color: C.mut
 
 function SectionLabel({ id, children }: { id: string; children: React.ReactNode }) {
   return <h2 id={id} style={{ margin: 0, fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', color: C.muted }}>{children}</h2>;
-}
-function Tile({ tint, children }: { tint: [string, string, string]; children: React.ReactNode }) {
-  return <span style={{ width: 36, height: 36, borderRadius: 10, background: tint[0], border: `1px solid ${tint[1]}`, color: tint[2], display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>{children}</span>;
 }
 function Toggle<V extends string>({ value, options, onChange, aria }: { value: V; options: { v: V; l: string }[]; onChange: (v: V) => void; aria: string }) {
   return (
@@ -75,7 +72,6 @@ function Overview({ list, onDates }: { list: Agreement[]; onDates: () => void })
         <div style={{ ...card, flex: '2 1 460px', minWidth: 0, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-              <Tile tint={['#f0fdf4', '#bbf7d0', '#15803d']}><DollarSign size={18} /></Tile>
               <div>
                 <div style={label}>Total monthly cost</div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 4 }}>
@@ -110,11 +106,8 @@ function Overview({ list, onDates }: { list: Agreement[]; onDates: () => void })
 
         {/* Decisions due */}
         <div style={smallCard}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Tile tint={due ? ['#fef2f2', '#fecaca', '#b91c1c'] : ['#e6f1f8', '#cce3f1', '#004d7d']}><CalendarClock size={18} /></Tile>
-            <div style={label}>Decisions due</div>
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.01em', color: due ? '#b91c1c' : C.heading, marginTop: 12 }}>{due}</div>
+          <div style={label}>Decisions due</div>
+          <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.01em', color: due ? '#b91c1c' : C.heading, marginTop: 4 }}>{due}</div>
           <div style={{ fontSize: 12, color: C.muted }}>Notice dates passed or within 90 days</div>
           <div style={rows}>
             <Row k="Notice passed" v={passed.length} dot={BUCKET.now.dot} vColor={passed.length ? '#b91c1c' : undefined} />
@@ -129,11 +122,8 @@ function Overview({ list, onDates }: { list: Agreement[]; onDates: () => void })
 
         {/* Cost per seat */}
         <div style={smallCard}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Tile tint={['#fffbeb', '#fde68a', '#b45309']}><Users size={18} /></Tile>
-            <div style={label}>Cost per seat</div>
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.01em', color: C.heading, marginTop: 12 }}>
+          <div style={label}>Cost per seat</div>
+          <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.01em', color: C.heading, marginTop: 4 }}>
             {money(seatCost / Math.max(1, seats))} <span style={{ fontSize: 14, fontWeight: 500, color: C.muted }}>/ month</span>
           </div>
           <div style={{ fontSize: 12, color: C.muted }}>Across {seated.length} agreements with seat counts</div>

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import { Activity, Calendar, ChevronDown, MoreHorizontal, Search, Star } from 'lucide-react';
+import { Activity, ChevronDown, MoreHorizontal, Search, Star } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
@@ -246,7 +246,7 @@ export function WorkplaceReviews({ onAIAssistantOpen = () => {}, isAIDrawerOpen 
         hideAIButton
       >
         <HeaderDropdown value={selectedTeam} options={TEAMS} onChange={setSelectedTeam} />
-        <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} icon={<Calendar className="h-3.5 w-3.5" style={{ marginRight:2 }} />} />
+        <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} />
       </PageHeader>
 
       <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto' }}>

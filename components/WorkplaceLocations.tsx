@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { PageHeader } from './PageHeader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
-import { MapPin, Search, MoreHorizontal, Globe, LayoutGrid, Ban, Plus, Check } from 'lucide-react';
+import { MapPin, Search, MoreHorizontal, Plus, Check } from 'lucide-react';
 import { toast } from './ui/toast';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -422,9 +422,6 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
                           borderRight: i < 2 ? '1px solid #D1D5DB' : 'none',
                         }}
                       >
-                        {mode === 'Open' && <Globe className="h-4 w-4" />}
-                        {mode === 'Limited' && <LayoutGrid className="h-4 w-4" />}
-                        {mode === 'None' && <Ban className="h-4 w-4" />}
                         {mode}
                       </button>
                     ))}

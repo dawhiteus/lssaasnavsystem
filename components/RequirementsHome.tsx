@@ -1,24 +1,7 @@
 import { PageHeader } from './PageHeader';
 import { T, StatCard, SelectFilter, Pager, StatusBadge, thList, tdList } from './wm/ds';
 import React, { useMemo, useRef, useState, useEffect } from 'react';
-import {
-  TrendingUp,
-  FileText,
-  CircleDot,
-  Zap,
-  ChevronsUpDown,
-  MoreHorizontal,
-  ArrowUp,
-  ArrowUpDown,
-  Folder,
-  MapPin,
-  DollarSign,
-  Users,
-  ArrowRight,
-  Bot,
-  Plus,
-  RefreshCw,
-} from 'lucide-react';
+import { FileText, ChevronsUpDown, MoreHorizontal, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { NewRequirementModal, type NewRequirementData } from './NewRequirementModal';
 import { toast } from './ui/toast';
 import { AGENT_NAME, AGENT_EMAIL, DEMO_LICENSES, missingDetailsMessage } from './data/intakeAgent';
@@ -342,13 +325,6 @@ export function RequirementsHome() {
   const start = (current - 1) * pageSize;
   const visible = filtered.slice(start, start + pageSize);
 
-  const active = rows.filter((r) => r.status === 'Active');
-  const metrics = [
-    { label: 'Requirement costs', value: money(active.reduce((s, r) => s + (r.budget ?? 0), 0)), sub: 'Estimated value of active requirements', Icon: TrendingUp, tone: 'green' as const },
-    { label: 'Active requirements', value: String(active.length), sub: 'Moving through the workflow', Icon: FileText, tone: 'blue' as const },
-    { label: 'Collections created', value: String(rows.filter((r) => r.collection).length), sub: 'Generated for requirements', Icon: CircleDot, tone: 'purple' as const },
-    { label: 'Agent tasks completed', value: String(rows.reduce((s, r) => s + r.agentTasks, 0)), sub: 'Executed by agents', Icon: Zap, tone: 'amber' as const },
-  ];
 
   const toggleSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }));

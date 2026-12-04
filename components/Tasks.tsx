@@ -19,14 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from './ui/table';
-import {
-  ListTodo,
-  AlertCircle,
-  Clock,
-  ChevronsUpDown,
-  UserPlus,
-  MoreHorizontal,
-} from 'lucide-react';
+import { ListTodo, ChevronsUpDown, MoreHorizontal } from 'lucide-react';
 import { toast } from './ui/toast';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -389,8 +382,8 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
 
         {/* Metric cards */}
         <div className="grid grid-cols-2 gap-4">
-          <StatCard label="Open tasks" value={String(openTasks.length)} detail="Awaiting action across all licenses" tone="amber" icon={<Clock size={16} />} />
-          <StatCard label="Overdue tasks" value={String(overdueTasks.length)} detail="Past their due date" tone="red" icon={<AlertCircle size={16} />} valueColor={overdueTasks.length ? '#b91c1c' : undefined} />
+          <StatCard label="Open tasks" value={String(openTasks.length)} detail="Awaiting action across all licenses" tone="amber" />
+          <StatCard label="Overdue tasks" value={String(overdueTasks.length)} detail="Past their due date" tone="red" valueColor={overdueTasks.length ? '#b91c1c' : undefined} />
         </div>
 
         {/* Table card */}
@@ -473,7 +466,6 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
                             className="flex items-center gap-1 hover:bg-gray-50 transition-colors"
                             style={{ height: 28, padding: '0 12px', fontSize: '12px', fontWeight: 600, color: '#005b94', fontFamily: 'Inter, sans-serif', border: '1px solid #99c7e3', borderRadius: 10, background: '#fff', cursor: 'pointer' }}
                           >
-                            <UserPlus className="h-3.5 w-3.5" />
                             Assign
                           </button>
                         )
