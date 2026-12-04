@@ -1,3 +1,4 @@
+import { PageHeader } from './PageHeader';
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import {
   TrendingUp,
@@ -669,20 +670,16 @@ export function RequirementsHome() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', fontFamily: FONT }}>
-      {/* Header (demo treatment) */}
-      <div style={{ background: 'linear-gradient(135deg, #004A7C 0%, #005B94 60%, #0071B8 100%)', padding: '28px 32px 32px' }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-3" style={{ marginBottom: '4px' }}>
-            <FileText className="h-7 w-7" style={{ color: 'rgba(255,255,255,0.85)' }} />
-            <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.3px' }}>Requirements</h1>
-          </div>
-          <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', paddingLeft: '40px' }}>
-            Manage your workspace requirements and track opportunities.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        variant="light"
+        breadcrumb={["Transaction Manager"]}
+        maxWidth={1280}
+        icon={<FileText />}
+        title="Requirements"
+        subtitle="Manage your workspace requirements and track opportunities."
+      />
 
-      <div className="max-w-7xl mx-auto" style={{ padding: '24px 32px 48px' }}>
+      <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
         {/* Metric cards (demo treatment) */}
         <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
           {metrics.map((m) => (

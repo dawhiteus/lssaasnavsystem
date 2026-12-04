@@ -1,3 +1,4 @@
+import { PageHeader } from './PageHeader';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckSquare, ChevronsUpDown, ArrowUp, ArrowUpDown, UserPlus, MoreHorizontal, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './ui/dialog';
@@ -150,20 +151,16 @@ export function RequirementTasksHome() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA', fontFamily: FONT }}>
-      {/* Header (demo treatment) */}
-      <div style={{ background: 'linear-gradient(135deg, #004A7C 0%, #005B94 60%, #0071B8 100%)', padding: '28px 32px 32px' }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-3" style={{ marginBottom: '4px' }}>
-            <CheckSquare className="h-7 w-7" style={{ color: 'rgba(255,255,255,0.85)' }} />
-            <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.3px' }}>Requirement Tasks</h1>
-          </div>
-          <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', paddingLeft: '40px' }}>
-            Review and manage tasks across all your requirements.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        variant="light"
+        breadcrumb={["Transaction Manager"]}
+        maxWidth={1280}
+        icon={<CheckSquare />}
+        title="Requirement Tasks"
+        subtitle="Review and manage tasks across all your requirements."
+      />
 
-      <div className="max-w-7xl mx-auto" style={{ padding: '24px 32px 48px' }}>
+      <div className="max-w-7xl mx-auto" style={{ padding: '16px 32px 48px' }}>
         <div style={{ background: '#fff', borderRadius: 20, padding: 20, boxShadow: '0 4px 14px rgba(0,0,0,0.08)' }}>
           <div style={{ border: '1px solid #E5E7EB', borderRadius: 20, padding: '40px 20px 24px' }}>
             <div style={{ display: 'flex', gap: 8, paddingBottom: 20, borderBottom: '1px solid #E5E7EB' }}>

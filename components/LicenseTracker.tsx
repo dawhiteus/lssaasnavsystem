@@ -541,6 +541,9 @@ export function LicenseTracker({
   return (
     <div className="min-h-screen bg-muted/30">
       <PageHeader
+        variant="light"
+        breadcrumb={["License Administrator"]}
+        maxWidth={1280}
         icon={<FileText className="h-6 w-6" />}
         title="License Tracker"
         subtitle="View and manage all of your workspace licenses and view on on-demand booking in one place."

@@ -193,12 +193,12 @@ export function CreateEditDealModal({ isOpen, onClose, deal }: CreateEditDealMod
         </DialogDescription>
 
         {/* Header */}
-        <DialogHeader className="px-6 py-5 border-b" style={{ borderColor: '#E5E7EB', backgroundColor: '#005B94' }}>
+        <DialogHeader className="px-6 py-5 border-b" style={{ borderColor: '#E5E7EB', backgroundColor: '#fff' }}>
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-white" style={{ fontSize: '20px', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}>
+            <DialogTitle className="text-gray-900" style={{ fontSize: '20px', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}>
               {deal ? 'Edit Requirement' : 'Create New Requirement'}
             </DialogTitle>
-            <Button variant="ghost" size="sm" onClick={onClose} className="text-white hover:bg-white/20">
+            <Button variant="ghost" size="sm" onClick={onClose} className="text-gray-500 hover:bg-gray-100">
               <X className="h-5 w-5" />
             </Button>
           </div>

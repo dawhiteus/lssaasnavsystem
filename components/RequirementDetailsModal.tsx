@@ -318,11 +318,11 @@ export function RequirementDetailsModal({ requirement, isOpen, onClose, onSave, 
         style={{ borderRadius: 24, border: 'none', maxHeight: '94vh' }}
       >
         <DialogDescription className="sr-only">Requirement details</DialogDescription>
-        <div style={{ background: BLUE, padding: '16px 16px 16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
-          <DialogTitle style={{ color: '#fff', fontSize: 24, fontWeight: 700, fontFamily: FONT }}>Requirement Details</DialogTitle>
+        <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 16px 16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+          <DialogTitle style={{ color: '#1f2937', fontSize: 24, fontWeight: 700, fontFamily: FONT }}>Requirement Details</DialogTitle>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <span style={{ background: STATUS_BG[requirement.status], color: '#fff', fontSize: 13, fontWeight: 600, padding: '3px 12px', borderRadius: 999 }}>{requirement.status}</span>
-            <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>
+            <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer' }}>
               <X size={20} />
             </button>
           </div>

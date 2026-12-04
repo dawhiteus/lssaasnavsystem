@@ -176,6 +176,9 @@ export function FundingSources({
   return (
     <div className="min-h-screen bg-muted/30">
       <PageHeader
+        variant="light"
+        breadcrumb={["License Administrator"]}
+        maxWidth={1280}
         icon={<Wallet className="h-6 w-6" />}
         title="Funding Sources"
         subtitle="Manage the funding sources used to pay for workspace licenses."
@@ -184,8 +187,8 @@ export function FundingSources({
       >
         <Button 
           onClick={handleAddFundingSource}
-          className="bg-white/10 border-white/20 text-white hover:bg-white/20"
-          style={{ fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
+          className="text-white hover:opacity-90"
+          style={{ fontSize: '13px', fontWeight: 600, fontFamily: 'Inter, sans-serif', backgroundColor: '#005b94', borderRadius: 12, height: 36 }}
         >
           <Plus className="w-4 h-4 mr-2" />
           Add Funding Source
@@ -193,7 +196,7 @@ export function FundingSources({
       </PageHeader>
 
       {/* Main Content */}
-      <div className="p-6 max-w-7xl mx-auto">
+      <div className="px-8 py-6 max-w-7xl mx-auto">
         <Card 
           className="bg-white border-0 shadow-card"
           style={{ borderRadius: '12px' }}

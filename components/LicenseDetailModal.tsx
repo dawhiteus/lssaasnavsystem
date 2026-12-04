@@ -81,11 +81,11 @@ export function LicenseDetailModal({ isOpen, onClose, onSave, licenseData }: Lic
         </DialogDescription>
         
         {/* Header with blue background */}
-        <div className="bg-primary text-primary-foreground px-8 py-6 rounded-t-2xl flex-shrink-0">
+        <div className="bg-white border-b border-gray-200 px-8 py-6 rounded-t-2xl flex-shrink-0">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle className="text-heading-1 font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: 'Inter, sans-serif' }}>License Details</DialogTitle>
-              <p className="text-primary-foreground/80 text-sm font-normal" style={{ fontFamily: 'Inter, sans-serif' }}>Last updated Aug 15 by jli@techco.com</p>
+              <DialogTitle className="text-heading-1 font-bold mb-2" style={{ color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>License Details</DialogTitle>
+              <p className="text-gray-500 text-sm font-normal" style={{ fontFamily: 'Inter, sans-serif' }}>Last updated Aug 15 by jli@techco.com</p>
             </div>
             <div className="flex items-center gap-4">
               <Badge className="bg-accent-green text-white text-xs font-medium px-3 py-1 rounded-full">
@@ -95,7 +95,7 @@ export function LicenseDetailModal({ isOpen, onClose, onSave, licenseData }: Lic
                 variant="ghost"
                 size="sm"
                 onClick={() => onClose()}
-                className="text-white hover:bg-white/10 h-8 w-8 p-0 rounded-full"
+                className="text-gray-500 hover:bg-gray-100 h-8 w-8 p-0 rounded-full"
               >
                 <X className="h-5 w-5" />
               </Button>

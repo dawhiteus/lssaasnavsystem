@@ -59,10 +59,10 @@ export function FundingSourceModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl h-[75vh] flex flex-col p-0 bg-white rounded-2xl shadow-xl">
         {/* Blue Header - Fixed */}
-        <div className="bg-primary text-primary-foreground px-8 py-6 rounded-t-2xl flex-shrink-0">
+        <div className="bg-white border-b border-gray-200 px-8 py-6 rounded-t-2xl flex-shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle 
-              className="text-white m-0"
+              className="text-gray-900 m-0"
               style={{ fontSize: '24px', fontWeight: 600, fontFamily: 'Inter, sans-serif' }}
             >
               Funding Source Details
@@ -74,7 +74,7 @@ export function FundingSourceModal({
               variant="ghost"
               size="sm"
               onClick={() => onClose()}
-              className="text-white hover:bg-white/10 h-8 w-8 p-0 rounded-full"
+              className="text-gray-500 hover:bg-gray-100 h-8 w-8 p-0 rounded-full"
             >
               <X className="h-5 w-5" />
             </Button>

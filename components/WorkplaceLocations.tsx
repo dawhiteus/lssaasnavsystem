@@ -514,9 +514,9 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
       {/* ── Edit Location modal ──────────────────────────────────────────── */}
       <Dialog open={modal === 'edit-location'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                 Edit {editingLocation?.type === 'HQ' ? 'HQ' : 'Preferred Location'}
               </DialogTitle>
               <DialogDescription className="sr-only">Edit location details</DialogDescription>
@@ -566,9 +566,9 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
       {/* ── Add Preferred Location modal ─────────────────────────────────── */}
       <Dialog open={modal === 'add-preferred'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-md p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add Preferred Location</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add Preferred Location</DialogTitle>
               <DialogDescription className="sr-only">Add a preferred location</DialogDescription>
             </DialogHeader>
           </div>
@@ -590,9 +590,9 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
       {/* ── Add HQ modal ──────────────────────────────────────────────────── */}
       <Dialog open={modal === 'add-hq'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-md p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add HQ</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add HQ</DialogTitle>
               <DialogDescription className="sr-only">Add an HQ location</DialogDescription>
             </DialogHeader>
           </div>

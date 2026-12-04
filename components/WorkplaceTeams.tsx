@@ -784,12 +784,12 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
       {/* ── New Team modal ───────────────────────────────────────────────── */}
       <Dialog open={modal === 'new-team'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-md p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                 New Team
               </DialogTitle>
-              <DialogDescription style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', fontFamily: 'Inter, sans-serif' }}>
+              <DialogDescription style={{ fontSize: 12, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                 Create a team to group members, permissions, and budgets
               </DialogDescription>
             </DialogHeader>
@@ -833,9 +833,9 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
       {/* ── Invite Members modal ─────────────────────────────────────────── */}
       <Dialog open={modal === 'invite'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add Member</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add Member</DialogTitle>
               <DialogDescription className="sr-only">Invite a new member to this team</DialogDescription>
             </DialogHeader>
           </div>
@@ -896,9 +896,9 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
       {/* ── Add Payment Method — choose ──────────────────────────────────── */}
       <Dialog open={modal === 'payment-choose'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-sm p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add Payment Method</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add Payment Method</DialogTitle>
               <DialogDescription className="sr-only">Choose a payment type</DialogDescription>
             </DialogHeader>
           </div>
@@ -924,9 +924,9 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
       {/* ── Add Credit Card ──────────────────────────────────────────────── */}
       <Dialog open={modal === 'credit-card'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add Credit Card</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add Credit Card</DialogTitle>
               <DialogDescription className="sr-only">Enter credit card billing details</DialogDescription>
             </DialogHeader>
           </div>
@@ -1002,9 +1002,9 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
       {/* ── Add Bank Account (Plaid-style) ───────────────────────────────── */}
       <Dialog open={modal === 'bank-account'} onOpenChange={open => { if (!open) setModal('none'); }}>
         <DialogContent className="max-w-sm p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>Add Bank Account</DialogTitle>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>Add Bank Account</DialogTitle>
               <DialogDescription className="sr-only">Connect a bank account via your institution</DialogDescription>
             </DialogHeader>
           </div>

@@ -448,6 +448,9 @@ export function TransactionTasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page, #F9FAFB)' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Transaction Manager"]}
+        maxWidth={1280}
         icon={<ListTodo className="h-6 w-6" />}
         title="Tasks"
         subtitle="Review upcoming expirations, overdue payments, and setup tasks that require your attention."
@@ -456,7 +459,7 @@ export function TransactionTasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen 
         hideAIButton
       />
 
-      <div className="p-6 max-w-7xl mx-auto space-y-5">
+      <div className="px-8 py-6 max-w-7xl mx-auto space-y-5">
 
         {/* ── Metric cards ──────────────────────────────────────────────── */}
         <div className="rounded-2xl border border-gray-200 bg-white p-5">

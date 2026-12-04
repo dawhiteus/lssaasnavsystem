@@ -385,12 +385,12 @@ function AdminsSection() {
       {/* Add Admin modal */}
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="max-w-md p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                 Add Admin
               </DialogTitle>
-              <DialogDescription style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', fontFamily: 'Inter, sans-serif' }}>
+              <DialogDescription style={{ fontSize: 12, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                 Invite a new administrator by email
               </DialogDescription>
             </DialogHeader>
@@ -701,12 +701,12 @@ function IntegrationsSection() {
       {/* Assign API Client modal */}
       <Dialog open={assignOpen} onOpenChange={setAssignOpen}>
         <DialogContent className="max-w-md p-0 overflow-hidden" style={{ borderRadius: 12 }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle style={{ fontSize: 18, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                 Assign API Client
               </DialogTitle>
-              <DialogDescription style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', fontFamily: 'Inter, sans-serif' }}>
+              <DialogDescription style={{ fontSize: 12, color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                 Attach an existing API client to this account
               </DialogDescription>
             </DialogHeader>

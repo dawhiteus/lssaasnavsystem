@@ -274,17 +274,17 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
     <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', backgroundColor:'rgba(0,0,0,0.45)' }} onClick={onClose}>
       <div style={{ width:840, maxHeight:'90vh', borderRadius:12, overflow:'hidden', display:'flex', flexDirection:'column', backgroundColor:'#fff' }} onClick={e => e.stopPropagation()}>
         {/* Header */}
-        <div style={{ background:'linear-gradient(135deg,#004A7C,#005B94,#0071B8)', padding:'20px 24px', display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexShrink:0 }}>
+        <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding:'20px 24px', display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexShrink:0 }}>
           <div style={{ display:'flex', gap:16, alignItems:'center' }}>
-            <div style={{ width:52, height:52, borderRadius:8, backgroundColor:'rgba(255,255,255,0.15)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, color:'rgba(255,255,255,0.7)', fontFamily:'Inter,sans-serif' }}>No Image</div>
+            <div style={{ width:52, height:52, borderRadius:8, backgroundColor:'#e6f1f8', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, color:'#004d7d', fontFamily:'Inter,sans-serif' }}>No Image</div>
             <div>
-              <h2 style={{ fontSize:20, fontWeight:700, color:'#fff', fontFamily:'Inter,sans-serif', margin:0 }}>{name}</h2>
+              <h2 style={{ fontSize:20, fontWeight:700, color: '#1f2937', fontFamily:'Inter,sans-serif', margin:0 }}>{name}</h2>
               <span style={{ display:'inline-block', marginTop:4, padding:'3px 12px', borderRadius:20, backgroundColor:'#06B6D4', color:'#fff', fontSize:12, fontWeight:600, fontFamily:'Inter,sans-serif' }}>
                 Los Angeles Metro Area
               </span>
             </div>
           </div>
-          <button onClick={onClose} style={{ background:'none', border:'none', color:'rgba(255,255,255,0.8)', cursor:'pointer', fontSize:20, lineHeight:1 }}>✕</button>
+          <button onClick={onClose} style={{ background:'none', border:'none', color: '#6b7280', cursor:'pointer', fontSize:20, lineHeight:1 }}>✕</button>
         </div>
 
         {/* Tab bar */}
@@ -540,21 +540,21 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
     <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', backgroundColor:'rgba(0,0,0,0.45)' }} onClick={onClose}>
       <div style={{ width:860, maxHeight:'92vh', borderRadius:12, overflow:'hidden', display:'flex', flexDirection:'column', backgroundColor:'#fff' }} onClick={e => e.stopPropagation()}>
         {/* Header */}
-        <div style={{ background:'linear-gradient(135deg,#004A7C,#005B94,#0071B8)', padding:'16px 24px', display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
+        <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding:'16px 24px', display:'flex', alignItems:'flex-start', justifyContent:'space-between' }}>
           <div>
             <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-              <div style={{ width:44, height:44, borderRadius:6, backgroundColor:'rgba(255,255,255,0.15)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'rgba(255,255,255,0.7)', fontFamily:'Inter,sans-serif' }}>No Image</div>
+              <div style={{ width:44, height:44, borderRadius:6, backgroundColor:'#e6f1f8', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'#004d7d', fontFamily:'Inter,sans-serif' }}>No Image</div>
               <div>
-                <h2 style={{ fontSize:18, fontWeight:700, color:'#fff', fontFamily:'Inter,sans-serif', margin:0 }}>{res.member}</h2>
-                <p style={{ fontSize:13, color:'rgba(255,255,255,0.85)', fontFamily:'Inter,sans-serif', margin:'2px 0 0' }}>{res.venue}</p>
+                <h2 style={{ fontSize:18, fontWeight:700, color: '#1f2937', fontFamily:'Inter,sans-serif', margin:0 }}>{res.member}</h2>
+                <p style={{ fontSize:13, color: '#6b7280', fontFamily:'Inter,sans-serif', margin:'2px 0 0' }}>{res.venue}</p>
               </div>
             </div>
             <div style={{ marginTop:8, display:'flex', alignItems:'center', gap:12 }}>
-              <span style={{ fontSize:13, color:'rgba(255,255,255,0.85)', fontFamily:'Inter,sans-serif' }}>Fr, {res.date === '07/31/2026' ? 'Jul 31, 2026' : res.date} 9:00 am – 5:00 pm</span>
+              <span style={{ fontSize:13, color: '#6b7280', fontFamily:'Inter,sans-serif' }}>Fr, {res.date === '07/31/2026' ? 'Jul 31, 2026' : res.date} 9:00 am – 5:00 pm</span>
               {pill(res.status)}
             </div>
           </div>
-          <button onClick={onClose} style={{ background:'none', border:'none', color:'rgba(255,255,255,0.8)', cursor:'pointer', fontSize:20, lineHeight:1 }}>✕</button>
+          <button onClick={onClose} style={{ background:'none', border:'none', color: '#6b7280', cursor:'pointer', fontSize:20, lineHeight:1 }}>✕</button>
         </div>
 
         {/* Body */}

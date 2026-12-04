@@ -297,9 +297,9 @@ export function NewRequirementModal({ isOpen, onClose, onCreate, initialLicenseI
     <Dialog open={isOpen} onOpenChange={(o) => { if (!o) close(); }}>
       <DialogContent className="sm:max-w-[760px] p-0 overflow-hidden [&>button]:hidden" style={{ borderRadius: 24, border: 'none', maxHeight: '92vh' }}>
         <DialogDescription className="sr-only">Create a new workspace requirement</DialogDescription>
-        <div style={{ background: 'linear-gradient(135deg, #004a7c 0%, #005b94 50%, #0071b8 100%)', padding: '20px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <DialogTitle style={{ color: '#fff', fontSize: 20, fontWeight: 600, letterSpacing: '-0.01em', fontFamily: FONT }}>Create Requirement</DialogTitle>
-          <button type="button" onClick={close} aria-label="Close" style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}><X size={20} /></button>
+        <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding: '20px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <DialogTitle style={{ color: '#1f2937', fontSize: 20, fontWeight: 600, letterSpacing: '-0.01em', fontFamily: FONT }}>Create Requirement</DialogTitle>
+          <button type="button" onClick={close} aria-label="Close" style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer' }}><X size={20} /></button>
         </div>
 
         <form onSubmit={submit} style={{ padding: '16px 20px 28px', overflowY: 'auto', maxHeight: 'calc(92vh - 72px)' }}>

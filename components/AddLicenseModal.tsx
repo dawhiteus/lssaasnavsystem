@@ -75,11 +75,11 @@ export function AddLicenseModal({ isOpen, onClose, onSave }: AddLicenseModalProp
         <DialogDescription className="sr-only">Add a new external license</DialogDescription>
 
         {/* Blue header */}
-        <div className="px-8 py-5 flex items-center justify-between" style={{ backgroundColor: '#005B94', borderRadius: '12px 12px 0 0' }}>
-          <DialogTitle style={{ fontSize: '20px', fontWeight: 600, color: '#FFFFFF', fontFamily: 'Inter, sans-serif' }}>
+        <div className="px-8 py-5 flex items-center justify-between" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', borderRadius: '12px 12px 0 0' }}>
+          <DialogTitle style={{ fontSize: '20px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
             Add External License
           </DialogTitle>
-          <button onClick={onClose} className="text-white/90 hover:text-white">
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="h-5 w-5" />
           </button>
         </div>

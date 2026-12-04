@@ -1330,16 +1330,16 @@ export function DealDetailsModal({ deal, isOpen, onClose, defaultTab }: DealDeta
         </DialogDescription>
         
         {/* Header */}
-        <DialogHeader className="px-8 py-6 border-b flex-shrink-0" style={{ borderColor: '#E5E7EB', backgroundColor: '#005B94' }}>
+        <DialogHeader className="px-8 py-6 border-b flex-shrink-0" style={{ borderColor: '#E5E7EB', backgroundColor: '#fff' }}>
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <DialogTitle className="mb-2 text-white" style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle className="mb-2 text-gray-900" style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'Inter, sans-serif' }}>
                 {deal.dealName}
               </DialogTitle>
               <div className="flex items-center gap-3">
                 {getStatusBadge(deal.status)}
-                <span className="text-white/60">•</span>
-                <span style={{ fontSize: '14px', color: 'rgba(255, 255, 255, 0.9)', fontFamily: 'Inter, sans-serif' }}>
+                <span className="text-gray-300">•</span>
+                <span style={{ fontSize: '14px', color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                   {deal.clientName}
                 </span>
               </div>
@@ -1348,7 +1348,7 @@ export function DealDetailsModal({ deal, isOpen, onClose, defaultTab }: DealDeta
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className="text-white hover:bg-white/20"
+              className="text-gray-500 hover:bg-gray-100"
             >
               <X className="h-5 w-5" />
             </Button>

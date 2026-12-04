@@ -376,6 +376,9 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page, #F9FAFB)' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["License Administrator"]}
+        maxWidth={1280}
         icon={<ListTodo className="h-6 w-6" />}
         title="Tasks"
         subtitle="Review upcoming expirations, overdue payments, and setup tasks that require your attention."
@@ -383,7 +386,7 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
         isAIDrawerOpen={isAIDrawerOpen}
       />
 
-      <div className="p-6 max-w-7xl mx-auto space-y-5">
+      <div className="px-8 py-6 max-w-7xl mx-auto space-y-5">
 
         {/* Metric cards */}
         <div className="rounded-2xl border border-gray-200 bg-white p-5">
@@ -535,12 +538,12 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
         <Dialog open={!!detailTask} onOpenChange={open => { if (!open) setDetailTask(null); }}>
           <DialogContent className="max-w-sm p-0 overflow-hidden" style={{ borderRadius: '12px' }}>
             {/* Blue header */}
-            <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+            <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
               <DialogHeader>
-                <DialogTitle style={{ fontSize: '18px', fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+                <DialogTitle style={{ fontSize: '18px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                   Task Details
                 </DialogTitle>
-                <DialogDescription style={{ fontSize: '12px', color: 'rgba(255,255,255,0.75)', fontFamily: 'Inter, sans-serif' }}>
+                <DialogDescription style={{ fontSize: '12px', color: '#6b7280', fontFamily: 'Inter, sans-serif' }}>
                   {detailTask.licenseId}
                 </DialogDescription>
               </DialogHeader>
@@ -675,9 +678,9 @@ export function Tasks({ onAIAssistantOpen = () => {}, isAIDrawerOpen = false }: 
       {/* ── New Task modal ──────────────────────────────────────────────────── */}
       <Dialog open={showNew} onOpenChange={setShowNew}>
         <DialogContent className="max-w-lg p-0 overflow-hidden" style={{ borderRadius: '12px' }}>
-          <div style={{ backgroundColor: '#005B94', padding: '16px 20px' }}>
+          <div style={{ backgroundColor: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 20px' }}>
             <DialogHeader>
-              <DialogTitle style={{ fontSize: '18px', fontWeight: 600, color: '#fff', fontFamily: 'Inter, sans-serif' }}>
+              <DialogTitle style={{ fontSize: '18px', fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>
                 New Task
               </DialogTitle>
               <DialogDescription className="sr-only">Create a new license admin task</DialogDescription>

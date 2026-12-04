@@ -287,42 +287,25 @@ export function PaymentManagement({
 
   return (
     <div className="min-h-screen bg-muted/30">
-      {/* Blue Header */}
-      <div 
-        className="px-6 py-8"
-        style={{ backgroundColor: '#005B94', color: '#FFFFFF' }}
+      <PageHeader
+        variant="light"
+        breadcrumb={["License Administrator"]}
+        maxWidth={1280}
+        icon={<CreditCard className="h-6 w-6" />}
+        title="Venue Payments"
+        subtitle="View and manage all upcoming workspace payment obligations in one place."
       >
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <CreditCard className="h-6 w-6" />
-                <h1 
-                  style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'Inter, sans-serif', color: '#FFFFFF', lineHeight: '1.2' }}
-                >
-                  Venue Payments
-                </h1>
-              </div>
-              <p 
-                style={{ fontSize: '16px', fontWeight: 400, fontFamily: 'Inter, sans-serif', color: 'rgba(255, 255, 255, 0.9)', lineHeight: '1.5' }}
-              >
-                View and manage all upcoming workspace payment obligations in one place.
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Button 
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20"
-                style={{ fontSize: '14px', fontWeight: 500, fontFamily: 'Inter, sans-serif' }}
-              >
-                Export Data
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+        <Button
+          variant="outline"
+          className="bg-white text-gray-700 hover:bg-gray-50"
+          style={{ fontSize: '13px', fontWeight: 500, fontFamily: 'Inter, sans-serif', borderColor: '#d1d5db', borderRadius: 12, height: 36 }}
+        >
+          Export Data
+        </Button>
+      </PageHeader>
 
       {/* Main Content */}
-      <div className="p-6 max-w-7xl mx-auto">
+      <div className="px-8 py-6 max-w-7xl mx-auto">
         <Card 
           className="bg-white border-0 shadow-card"
           style={{ borderRadius: '12px' }}

@@ -25,9 +25,9 @@ export function UpdateCollectionModal({ requirement, onClose, onConfirm }: Props
     <Dialog open onOpenChange={(o) => { if (!o) onClose(); }}>
       <DialogContent className="sm:max-w-[560px] p-0 overflow-hidden [&>button]:hidden gap-0" style={{ borderRadius: 16, border: 'none', boxShadow: '0 20px 60px rgba(0,0,0,.15)', background: '#fff' }}>
         <DialogDescription className="sr-only">Search again with the current requirement and update the collection</DialogDescription>
-        <div style={{ background: BLUE, padding: '20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <DialogTitle style={{ color: '#fff', fontSize: 24, fontWeight: 700, fontFamily: FONT }}>Update Collection</DialogTitle>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}><X size={20} /></button>
+        <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding: '20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <DialogTitle style={{ color: '#1f2937', fontSize: 24, fontWeight: 700, fontFamily: FONT }}>Update Collection</DialogTitle>
+          <button type="button" onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer' }}><X size={20} /></button>
         </div>
         <div style={{ padding: '20px 24px 24px', fontFamily: FONT }}>
           <div style={{ border: '1px solid #E5E7EB', background: '#F9FAFB', borderRadius: 12, padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
