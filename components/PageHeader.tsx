@@ -1,7 +1,8 @@
 import React from 'react';
 
 interface PageHeaderProps {
-  icon: React.ReactNode;
+  /** Shown only by the legacy 'brand' variant; the light header has no icon. */
+  icon?: React.ReactNode;
   title: string;
   subtitle: string;
   onAIAssistantOpen?: () => void;
@@ -29,17 +30,14 @@ export function PageHeader({
     /* LS Design System v4.1 page header.
        A white band with a hairline bottom edge frames the page title and joins the white sidebar,
        so the title zone reads as structure rather than text floating on the grey canvas.
-       Left: tinted product icon tile, product eyebrow (brand blue), title, subtitle.
+       Left: product eyebrow (brand blue), title, subtitle. No icon: the sidebar already shows the page's icon.
        Right: page-level actions (filters, export, primary action), centred on the title block. */
     const [product, ...trail] = breadcrumb ?? [];
     return (
       <header style={{ background: '#ffffff', borderBottom: '1px solid #e5e7eb', marginBottom: 8, fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth, margin: '0 auto', padding: '24px 32px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 0 }}>
-            <div className="ls-page-icon" aria-hidden="true" style={{ width: 48, height: 48, borderRadius: 14, background: '#e6f1f8', border: '1px solid #cce3f1', color: '#004d7d', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-              {icon}
-            </div>
-            <div style={{ minWidth: 0 }}>
+          <div style={{ minWidth: 0 }}>
+            <div>
               {product && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: 4 }}>
                   <span style={{ color: '#005b94' }}>{product}</span>
