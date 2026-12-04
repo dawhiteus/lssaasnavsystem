@@ -315,7 +315,8 @@ export function RequirementDetailsModal({ requirement, isOpen, onClose, onSave, 
     <Dialog open={isOpen} onOpenChange={(o) => { if (!o) onClose(); }}>
       <DialogContent
         className="sm:max-w-[820px] p-0 overflow-hidden [&>button]:hidden flex flex-col gap-0"
-        style={{ borderRadius: 24, border: 'none', maxHeight: '94vh' }}
+        // One size on every tab (as License Details), so the header and tabs never move; short tabs leave space below.
+        style={{ borderRadius: 24, border: 'none', height: 'min(90vh, 960px)' }}
       >
         <DialogDescription className="sr-only">Requirement details</DialogDescription>
         <div style={{ background: '#fff', borderBottom: '1px solid #e5e7eb', padding: '16px 16px 16px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
@@ -344,7 +345,7 @@ export function RequirementDetailsModal({ requirement, isOpen, onClose, onSave, 
           ))}
         </div>
 
-        <div style={{ overflowY: 'auto', padding: '20px 20px 28px', background: '#fff' }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '20px 20px 28px', background: '#fff' }}>
           {tab === 'Workflow' ? (
             <RequirementWorkflowTab
               status={requirement.status}
