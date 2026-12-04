@@ -30,7 +30,7 @@ import { useSearchParams } from 'react-router-dom';
 import { readHubOrigin, formatVerdict, formatPurpose, formatUsd } from './hubOrigin';
 import { useRequirements } from './data/requirementsStore';
 import { useCollectionFlow, CollectionPill, withRealCollectionUrl } from './collections/CollectionFlow';
-import { TrackerSummary, ViewTabs, StageBoard, DatesTimeline, attentionOf, type Attention, type TrackerView } from './requirements/RequirementViews';
+import { TrackerSummary, ViewTabs, StageBoard, DatesTimeline, attentionOf, VIEW_FRAME_H, type Attention, type TrackerView } from './requirements/RequirementViews';
 import { ACTIVE_REQUIRED, type FieldProvenance, EMPTY_DETAILS, defaultTasks, defaultTeam, CURRENT_USER_EMAIL, type MvpRequirement } from './data/mvpRequirements';
 
 const FONT = 'Inter, sans-serif';
@@ -506,8 +506,8 @@ export function RequirementsHome() {
         {view === 'timeline' && <DatesTimeline rows={filtered} onOpen={(r) => setDetailId(r.id)} />}
 
         {/* Table card */}
-        {view === 'table' && <div className="ls-card" style={{ overflow: 'visible' }}>
-          <div>
+        {view === 'table' && <div className="ls-card" style={{ overflow: 'visible', minHeight: VIEW_FRAME_H, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
               <thead>
                 <tr>
@@ -563,7 +563,7 @@ export function RequirementsHome() {
                 )}
               </tbody>
             </table>
-
+            <div style={{ flex: 1 }} />
             <Pager pageSize={pageSize} onPageSize={(n) => { setPageSize(n); setPage(1); }} page={current} totalPages={totalPages} onPage={setPage} start={start} count={visible.length} total={filtered.length} />
           </div>
         </div>}

@@ -127,11 +127,15 @@ export function CollectionLine({ r }: { r: MvpRequirement }) {
 }
 
 // ─── Board ───────────────────────────────────────────────────────────────────
+/** Table, Board and Timeline share this frame height, so switching views doesn't resize the page.
+ *  Board and Timeline scroll inside it; the table fills it at the default page size. */
+export const VIEW_FRAME_H = 640;
+
 export function StageBoard({ rows, onOpen, onCreateCollection }: { rows: MvpRequirement[]; onOpen: (r: MvpRequirement) => void; onCreateCollection: (r: MvpRequirement) => void }) {
   return (
-    <section aria-label="Board" style={{ background: '#fff', border: `1px solid ${T.border}`, borderRadius: 16, boxShadow: T.shadowCard, overflow: 'hidden' }}>
-      <div style={{ overflowX: 'auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${STAGES.length}, minmax(216px, 1fr))`, minWidth: 1100 }}>
+    <section aria-label="Board" style={{ background: '#fff', border: `1px solid ${T.border}`, borderRadius: 16, boxShadow: T.shadowCard, overflow: 'hidden', height: VIEW_FRAME_H, display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto', overscrollBehavior: 'contain' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${STAGES.length}, minmax(216px, 1fr))`, minWidth: 1100, minHeight: '100%' }}>
           {STAGES.map((stage, i) => {
             const list = rows.filter((r) => r.stage === stage);
             return (
@@ -265,7 +269,7 @@ export function DatesTimeline({ rows, onOpen }: { rows: MvpRequirement[]; onOpen
   const markColor = isClose ? T.purple : '#059669';
 
   return (
-    <section aria-label="Timeline" style={{ background: '#fff', border: `1px solid ${T.border}`, borderRadius: 16, boxShadow: T.shadowCard, overflow: 'hidden', fontFamily: FONT }}>
+    <section aria-label="Timeline" style={{ background: '#fff', border: `1px solid ${T.border}`, borderRadius: 16, boxShadow: T.shadowCard, overflow: 'hidden', fontFamily: FONT, height: VIEW_FRAME_H, display: 'flex', flexDirection: 'column' }}>
       <div style={{ padding: '20px 24px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
         <div>
           <h3 style={{ margin: 0, fontSize: 18, lineHeight: 1.3, fontWeight: 600, color: T.heading }}>Dates to track</h3>
@@ -276,9 +280,9 @@ export function DatesTimeline({ rows, onOpen }: { rows: MvpRequirement[]; onOpen
           <Toggle aria="Date range" value={range} onChange={setRange} options={[{ v: '90', l: 'Next 90 days' }, { v: 'all', l: 'All' }]} />
         </div>
       </div>
-      <div style={{ overflowX: 'auto' }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto', overscrollBehavior: 'contain' }}>
         <div style={{ minWidth: 960, paddingBottom: 30, position: 'relative' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: `${NAME_W}px 1fr ${DATE_W}px`, height: 36, alignItems: 'end', background: T.page, borderTop: `1px solid ${T.border}`, borderBottom: `1px solid ${T.border}` }}>
+          <div style={{ display: 'grid', gridTemplateColumns: `${NAME_W}px 1fr ${DATE_W}px`, height: 36, alignItems: 'end', background: T.page, position: 'sticky', top: 0, zIndex: 2, borderTop: `1px solid ${T.border}`, borderBottom: `1px solid ${T.border}` }}>
             <span style={{ padding: '0 0 10px 24px', fontSize: 11, fontWeight: 600, letterSpacing: '.06em', textTransform: 'uppercase', color: T.muted }}>Requirement · stage</span>
             <div style={{ position: 'relative', height: 36 }}>
               {months.map((m) => <span key={m.l + m.x} style={{ position: 'absolute', bottom: 10, left: `${m.x}%`, paddingLeft: 6, fontSize: 11, color: T.muted, whiteSpace: 'nowrap' }}>{m.l}</span>)}
