@@ -360,3 +360,5 @@ html {
     transform: scale(1.05);
   }
 }
+/* License Tracker map card: agreement rows */
+.ls-tip-row:hover, .ls-tip-row:focus-visible { background: #f0f6fb !important; outline: none; }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import * as topojson from 'topojson-client';
 import { Agreement, BUCKET, BUCKET_ORDER, Bucket, money, fmtDate, relDays, typeBadge } from './agreements';
@@ -33,7 +33,16 @@ function insight(list: Agreement[]): { text: string; tone: [string, string] } {
   return { text: 'Rolling agreements · no decision date', tone: grey };
 }
 
-function Tip({ city, list, x, y }: { city: string; list: Agreement[]; x: number; y: number }) {
+/** Most urgent agreement at a location: soonest notice date, then the costliest. */
+const mostUrgent = (list: Agreement[]) => list.slice().sort((a, b) => (a.ndD ?? 1e9) - (b.ndD ?? 1e9) || b.cost - a.cost)[0];
+
+interface TipProps {
+  city: string; list: Agreement[]; x: number; y: number;
+  onOpen?: (rec: any) => void; onEnter: () => void; onLeave: () => void;
+}
+
+/** The location card. The pointer can move into it: it stays open while hovered or focused, and its rows open their license. */
+function Tip({ city, list, x, y, onOpen, onEnter, onLeave }: TipProps) {
   const total = list.reduce((s, a) => s + a.cost, 0);
   const seats = list.reduce((s, a) => s + (a.seats ?? 0), 0);
   const ins = insight(list);
@@ -41,8 +50,11 @@ function Tip({ city, list, x, y }: { city: string; list: Agreement[]; x: number;
   const rows = list.slice().sort((a, b) => b.cost - a.cost);
   const right = x > 0.6, below = y < 0.32;
   return (
-    <div role="tooltip" style={{
-      position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, zIndex: 5, width: 330, pointerEvents: 'none',
+    <div role="dialog" aria-label={`${city} agreements`}
+      onMouseEnter={onEnter} onMouseLeave={onLeave} onFocus={onEnter}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) onLeave(); }}
+      style={{
+      position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, zIndex: 5, width: 330,
       transform: `translate(${right ? 'calc(-100% - 16px)' : '16px'}, ${below ? '8px' : 'calc(-100% - 8px)'})`,
       background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, boxShadow: '0 8px 24px rgba(0,34,56,0.14)', padding: '12px 14px', fontSize: 12, color: '#374151',
     }}>
@@ -57,17 +69,23 @@ function Tip({ city, list, x, y }: { city: string; list: Agreement[]; x: number;
       )}
       <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
         {rows.slice(0, 3).map(a => (
-          <li key={a.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0 8px' }}>
+          <li key={a.id}>
+            <button type="button" onClick={() => onOpen?.(a.rec)} className="ls-tip-row" title={`Open ${a.id}`}
+              style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '0 8px', width: 'calc(100% + 12px)', margin: '0 -6px', padding: '4px 6px', border: 0, borderRadius: 8, background: 'transparent', textAlign: 'left', font: 'inherit', fontSize: 12, cursor: 'pointer' }}>
             <span style={{ fontWeight: 600, color: '#002238', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{a.operator}</span>
             <span style={{ fontWeight: 600, color: '#002238' }}>{money(a.cost)}</span>
             <span style={{ color: '#6b7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{typeBadge(a.type).label}{a.rvm != null ? ` · ${a.rvm > 0 ? '+' : ''}${a.rvm}% vs market` : ''}</span>
             <span style={{ color: '#6b7280', textAlign: 'right', whiteSpace: 'nowrap' }}>{a.noticeDate ? `Notice ${fmtDate(a.noticeDate)}` : 'Rolling'}</span>
+            </button>
           </li>
         ))}
-        {rows.length > 3 && <li style={{ color: '#6b7280' }}>+{rows.length - 3} more</li>}
+        {rows.length > 3 && <li style={{ color: '#6b7280', padding: '0 0 0 0' }}>+{rows.length - 3} more in the table below</li>}
       </ul>
-      <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid #f3f4f6', color: '#005b94', fontWeight: 600 }}>
-        Click to open {list.length > 1 ? 'the most urgent license' : 'the license'} →
+      <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #f3f4f6' }}>
+        <button type="button" onClick={() => onOpen?.(mostUrgent(list).rec)}
+          style={{ border: 0, background: 'none', padding: 0, color: '#005b94', fontWeight: 600, fontSize: 12, font: 'inherit', cursor: 'pointer' }}>
+          Open {list.length > 1 ? 'the most urgent license' : 'the license'} →
+        </button>
       </div>
     </div>
   );
@@ -77,7 +95,17 @@ function Tip({ city, list, x, y }: { city: string; list: Agreement[]; x: number;
 export function FootprintMap({ agreements, view, onView, onOpen }: Props) {
   const [topo, setTopo] = useState<{ us?: any; world?: any }>({});
   const [active, setActive] = useState<string | null>(null);
-  useEffect(() => setActive(null), [view]);
+  const closeTimer = useRef<number>();
+  const show = (city: string) => { window.clearTimeout(closeTimer.current); setActive(city); };
+  const hideSoon = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setActive(null), 250); };
+  useEffect(() => { setActive(null); }, [view]);
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+  useEffect(() => {
+    if (!active) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setActive(null); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [active]);
   useEffect(() => {
     let live = true;
     load(view).then(t => live && setTopo(p => ({ ...p, [view]: t }))).catch(() => {});
@@ -165,12 +193,12 @@ export function FootprintMap({ agreements, view, onView, onOpen }: Props) {
           const r = Math.max(5, 4 + Math.sqrt(m.cost) * scale);
           const on = active === m.city;
           // Click opens the most urgent agreement here: soonest notice date first, then the costliest.
-          const target = m.list.slice().sort((a, b) => (a.ndD ?? 1e9) - (b.ndD ?? 1e9) || b.cost - a.cost)[0];
+          const target = mostUrgent(m.list);
           return (
             <g key={m.city} tabIndex={0} role="button"
               aria-label={`${m.city}: ${money(m.cost)} per month, ${m.n} agreement${m.n > 1 ? 's' : ''}. ${insight(m.list).text}. Open license.`}
-              onMouseEnter={() => setActive(m.city)} onMouseLeave={() => setActive(a => (a === m.city ? null : a))}
-              onFocus={() => setActive(m.city)} onBlur={() => setActive(a => (a === m.city ? null : a))}
+              onMouseEnter={() => show(m.city)} onMouseLeave={hideSoon}
+              onFocus={() => show(m.city)} onBlur={hideSoon}
               onClick={() => onOpen?.(target.rec)}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen?.(target.rec); } }}
               style={{ cursor: onOpen ? 'pointer' : 'default', outline: 'none' }}>
@@ -190,7 +218,7 @@ export function FootprintMap({ agreements, view, onView, onOpen }: Props) {
 
       {(() => {
         const m = markers.find(x => x.city === active);
-        return m ? <Tip city={m.city} list={m.list} x={m.xy[0] / W} y={m.xy[1] / h} /> : null;
+        return m ? <Tip city={m.city} list={m.list} x={m.xy[0] / W} y={m.xy[1] / h} onOpen={onOpen} onEnter={() => show(m.city)} onLeave={hideSoon} /> : null;
       })()}
 
       {usAnchor && usCount > 0 && (
