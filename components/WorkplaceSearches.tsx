@@ -61,8 +61,8 @@ function HeaderDropdown({ value, options, onChange, icon }: { value: string; opt
   }, [open]);
   return (
     <div ref={ref} style={{ position:'relative' }}>
-      <button onClick={() => setOpen(o => !o)} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 14px', borderRadius:8, border:'1px solid rgba(255,255,255,0.5)', backgroundColor:'rgba(255,255,255,0.12)', color:'#fff', fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:500, cursor:'pointer' }}>
-        {icon}{value}<ChevronDown className="h-3.5 w-3.5" style={{ opacity:0.8 }} />
+      <button onClick={() => setOpen(o => !o)} style={{ display:'inline-flex', alignItems:'center', gap:6, height:36, padding:'0 14px', borderRadius:12, border:'1px solid #d1d5db', backgroundColor:'#fff', color:'#374151', fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:600, cursor:'pointer' }}>
+        {icon}{value}<ChevronDown className="h-3.5 w-3.5" style={{ color:'#6b7280' }} />
       </button>
       {open && (
         <div style={{ position:'absolute', right:0, top:'calc(100% + 6px)', zIndex:100, backgroundColor:'#fff', border:'1px solid #E5E7EB', borderRadius:8, boxShadow:'0 8px 24px rgba(0,0,0,0.12)', minWidth:200, overflow:'hidden' }}>
@@ -146,12 +146,12 @@ function SearchDetailsModal({ row, onClose }: { row: typeof SEARCHES[0]; onClose
     <div style={{ position:'fixed', inset:0, zIndex:200, display:'flex', alignItems:'center', justifyContent:'center', backgroundColor:'rgba(0,0,0,0.45)' }} onClick={onClose}>
       <div style={{ width:740, maxHeight:'90vh', borderRadius:12, overflow:'hidden', display:'flex', flexDirection:'column', backgroundColor:'#fff' }} onClick={e => e.stopPropagation()}>
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'18px 24px', borderBottom:'1px solid #E5E7EB', flexShrink:0 }}>
-          <h2 style={{ fontSize:18, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', margin:0 }}>Search details</h2>
+          <h2 style={{ fontSize:18, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', margin:0 }}>Search details</h2>
           <button onClick={onClose} style={{ background:'none', border:'none', color:'#9CA3AF', cursor:'pointer', fontSize:20, lineHeight:1 }}>✕</button>
         </div>
         <div style={{ flex:1, overflowY:'auto', padding:24, display:'flex', flexDirection:'column', gap:16 }}>
           {/* Member info */}
-          <div className="rounded-xl border border-gray-200 p-5">
+          <div className="ls-subcard p-5">
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <tbody>
                 {[
@@ -170,8 +170,8 @@ function SearchDetailsModal({ row, onClose }: { row: typeof SEARCHES[0]; onClose
           </div>
 
           {/* Filter */}
-          <div className="rounded-xl border border-gray-200 p-5">
-            <p style={{ fontSize:16, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Filter</p>
+          <div className="ls-subcard p-5">
+            <p style={{ fontSize:16, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Filter</p>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <tbody>
                 <tr style={{ borderBottom:'1px solid #F3F4F6' }}>
@@ -200,8 +200,8 @@ function SearchDetailsModal({ row, onClose }: { row: typeof SEARCHES[0]; onClose
           </div>
 
           {/* Results */}
-          <div className="rounded-xl border border-gray-200 p-5">
-            <p style={{ fontSize:16, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', marginBottom:12 }}>Results ({row.results.toLocaleString()})</p>
+          <div className="ls-subcard p-5">
+            <p style={{ fontSize:16, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', marginBottom:12 }}>Results ({row.results.toLocaleString()})</p>
             <p style={{ fontSize:13, color:'#6B7280', fontFamily:'Inter,sans-serif', marginBottom:8 }}>First page</p>
             <ol style={{ paddingLeft:20, margin:0 }}>
               {results.map((r, i) => (
@@ -211,8 +211,8 @@ function SearchDetailsModal({ row, onClose }: { row: typeof SEARCHES[0]; onClose
           </div>
 
           {/* Insights */}
-          <div className="rounded-xl border border-gray-200 p-5">
-            <p style={{ fontSize:16, fontWeight:700, fontStyle:'italic', color:'#111827', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Insights</p>
+          <div className="ls-subcard p-5">
+            <p style={{ fontSize:16, fontWeight:700, fontStyle:'italic', color:'#1f2937', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Insights</p>
             {[
               ['IP',          '172.56.127.238'],
               ['Search from', '(34.113; −118.1888)'],
@@ -254,8 +254,10 @@ export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen
   );
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor:'var(--surface-page,#F9FAFB)' }}>
+    <div className="min-h-screen" style={{ backgroundColor:'#f8f9fa' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Workplace Manager", "Activity"]}
         icon={<Activity className="h-7 w-7" />}
         title="Searches"
         subtitle="Track and report on search activity across your teams."
@@ -267,15 +269,19 @@ export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen
         <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} icon={<Calendar className="h-3.5 w-3.5" style={{ marginRight:2 }} />} />
       </PageHeader>
 
-      <div style={{ padding:'24px', maxWidth:1280, margin:'0 auto' }}>
+      <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto' }}>
         {/* Chart */}
-        <div className="rounded-2xl border border-gray-200 bg-white" style={{ padding:24, marginBottom:24 }}>
+        <div className="ls-card" style={{ padding:24, marginBottom:24 }}>
+          <div style={{ marginBottom:16 }}>
+            <div style={{ fontSize:16, fontWeight:600, color:'#1f2937' }}>Searches over time</div>
+            <div style={{ fontSize:13, color:'#6b7280', marginTop:2 }}>Monthly searches by your members</div>
+          </div>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={CHART_DATA} margin={{ top:8, right:8, left:0, bottom:0 }}>
               <defs>
                 <linearGradient id="searchGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.15} />
-                  <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.01} />
+                  <stop offset="5%" stopColor="#005b94" stopOpacity={0.15} />
+                  <stop offset="95%" stopColor="#005b94" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
@@ -285,13 +291,13 @@ export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen
                 contentStyle={{ borderRadius:8, border:'1px solid #E5E7EB', fontSize:13, fontFamily:'Inter,sans-serif' }}
                 formatter={(v: number) => [v.toLocaleString(), 'Searches']}
               />
-              <Area type="monotone" dataKey="searches" stroke="#3B82F6" strokeWidth={2.5} fill="url(#searchGradient)" dot={{ r:4, fill:'#3B82F6', strokeWidth:0 }} activeDot={{ r:5 }} />
+              <Area type="monotone" dataKey="searches" stroke="#005b94" strokeWidth={2.5} fill="url(#searchGradient)" dot={{ r:4, fill:'#005b94', strokeWidth:0 }} activeDot={{ r:5 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
 
         {/* Table */}
-        <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+        <div className="ls-card overflow-hidden">
           <div style={{ padding:24 }}>
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16, flexWrap:'wrap', gap:10 }}>
               <div style={{ display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
@@ -318,7 +324,7 @@ export function WorkplaceSearches({ onAIAssistantOpen = () => {}, isAIDrawerOpen
               <TableHeader>
                 <TableRow style={{ borderColor:'#E5E7EB' }}>
                   {['Date','Member','Team','Search','Type','Capacity','Space Type','Results',''].map((h,i) => (
-                    <TableHead key={i} style={{ fontSize:11, fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
+                    <TableHead key={i} style={{ fontSize:11, fontWeight:600, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>

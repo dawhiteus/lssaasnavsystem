@@ -4,10 +4,10 @@ import {
   Cell, CartesianGrid, PieChart, Pie, ReferenceLine,
 } from 'recharts';
 import {
-  Users, Activity, DollarSign, Star, ChevronDown,
-  ArrowUpRight, ArrowDownRight, Minus, TrendingUp, Filter,
-  Building2, Lightbulb, Database, LayoutDashboard,
+  Users, Activity, DollarSign, Star, ArrowUpRight, ArrowDownRight, Minus,
+  TrendingUp, Search, Building2, Database, LayoutDashboard, CalendarDays, MapPin, ArrowRight,
 } from 'lucide-react';
+import { T, Card, Section, CardHead, IconTile, Badge, FilterButton, btn, th, td, Bar as Progress, axisTick, tooltipStyle, NUM, FONT } from './wm/ds';
 import { PageHeader } from './PageHeader';
 import USActivityHeatmap from './USActivityHeatmap';
 import rawMetros from './data/allstate-metros.json';
@@ -15,14 +15,14 @@ import { DataAssistant } from './DataAssistant';
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
 
+// LS Design System v4 data palette (see ./wm/ds)
 const C = {
-  navy:    '#0C2340',
-  blue:    '#1D6FB8',
-  teal:    '#0D9488',
-  amber:   '#F59E0B',
-  slate:   '#9CA3AF',
-  primary: '#005B94',
-  accent:  '#F59E0B',
+  navy:    T.ls700,
+  blue:    T.ls400,
+  teal:    T.ls200,
+  amber:   T.purple,
+  slate:   '#94a3b8',
+  primary: T.ls500,
 };
 
 // ─── Real Allstate data (seeded from HourlyDailyReservations.parquet) ─────────
@@ -159,11 +159,11 @@ const MAP_PEAK_VALUE = Math.max(..._TD_ADOPTIONS);
 const MAP_GROWTH     = parseFloat(((_TD_ADOPTIONS[_TD_ADOPTIONS.length - 1] - _TD_ADOPTIONS[0]) / _TD_ADOPTIONS[0] * 100).toFixed(1));
 
 const EMPLOYEES = [
-  { rank: 1, name: 'ALEX MORGAN',    team: 'Engineering',  bookings:  12, spend: 924455 },
-  { rank: 2, name: 'PRIYA SHARMA',   team: 'Engineering',  bookings:  11, spend: 786312 },
-  { rank: 3, name: 'JAMES WALKER',   team: 'Product',      bookings: 454, spend: 203891 },
-  { rank: 4, name: 'CASEY NGUYEN',   team: 'Finance',      bookings: 454, spend: 234561 },
-  { rank: 5, name: 'TAYLOR BROOKS',  team: 'Legal',        bookings:   9, spend: 612443 },
+  { rank: 1, name: 'Alex Morgan',    team: 'Engineering',  bookings:  12, spend: 924455 },
+  { rank: 2, name: 'Priya Sharma',   team: 'Engineering',  bookings:  11, spend: 786312 },
+  { rank: 3, name: 'James Walker',   team: 'Product',      bookings: 454, spend: 203891 },
+  { rank: 4, name: 'Casey Nguyen',   team: 'Finance',      bookings: 454, spend: 234561 },
+  { rank: 5, name: 'Taylor Brooks',  team: 'Legal',        bookings:   9, spend: 612443 },
 ];
 
 // Top 5 markets by total spend — real data from allstate-metros.json
@@ -194,7 +194,7 @@ const BOOKING_STATUS = [
   { name: 'Completed', value: _COMPLETED,  color: C.navy,  pct: 94.3, trend:  1.8 },
   { name: 'Active',    value: _ACTIVE,     color: C.blue,  pct:  1.6, trend: 12.0 },
   { name: 'Scheduled', value: _SCHEDULED,  color: C.teal,  pct:  2.8, trend: -3.0 },
-  { name: 'Cancelled', value: _CANCELLED,  color: C.amber, pct:  1.2, trend: -8.0 },
+  { name: 'Cancelled', value: _CANCELLED,  color: C.slate, pct:  1.2, trend: -8.0 },
 ];
 
 const WEEKLY_USAGE = [
@@ -223,28 +223,28 @@ const GATHERING_TYPES = [
 
 const METRIC_CARDS = [
   {
-    key: 'adoption', icon: <Users style={{ width:15, height:15, color:C.primary }} />, iconBg:'#E3F2FD',
+    key: 'adoption', icon: <Users size={15} />, tone:'blue' as const,
     label:'Adoption', trend:12.5,
     mainVal:'6,840', mainLabel:'Joined',
     subLabel:'Adoption rate', subVal:84, subSuffix:'%',
     progressVal:84, footnote:'6,840 of 8,148 invited',
   },
   {
-    key:'engagement', icon:<Activity style={{ width:15, height:15, color:'#7C3AED' }} />, iconBg:'#EDE9FE',
+    key:'engagement', icon:<Activity size={15} />, tone:'purple' as const,
     label:'Engagement', trend:8.3,
     mainVal:'5,198', mainLabel:'Active',
     subLabel:'Monthly active users', subVal:76, subSuffix:'%',
     progressVal:76, footnote:'5,198 of 6,840 employees',
   },
   {
-    key:'spend', icon:<DollarSign style={{ width:15, height:15, color:'#059669' }} />, iconBg:'#E8F5E8',
+    key:'spend', icon:<DollarSign size={15} />, tone:'green' as const,
     label:'Spend', trend:23.1,
     mainVal:'$' + (TOTAL_SPEND / 1000).toFixed(0) + 'K', mainLabel:'Total',
-    subLabel:'Top market (Atlanta) share', subVal: Math.round((83007 / TOTAL_SPEND) * 100), subSuffix:'%',
+    subLabel:'Atlanta share of spend', subVal: Math.round((83007 / TOTAL_SPEND) * 100), subSuffix:'%',
     progressVal: Math.round((83007 / TOTAL_SPEND) * 100), footnote:`$${AVG_COST_PER_RES} per reservation`,
   },
   {
-    key:'reviews', icon:<Star style={{ width:15, height:15, color:C.amber }} />, iconBg:'#FFF3E0',
+    key:'reviews', icon:<Star size={15} />, tone:'amber' as const,
     label:'Reviews', trend:0.2,
     mainVal:'4.5', mainLabel:'Rating',
     subLabel:'Sentiment breakdown', subVal:null, subSuffix:'',
@@ -258,76 +258,37 @@ function fmtFull(n: number) { return '$' + n.toLocaleString(); }
 function fmtK(n: number) { return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n); }
 
 function TrendBadge({ value }: { value: number }) {
-  if (value > 0) return (
-    <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', padding:'2px 8px', borderRadius:'9999px', fontSize:'12px', fontWeight:600, backgroundColor:'#DCFCE7', color:'#15803D', whiteSpace:'nowrap' }}>
-      <ArrowUpRight style={{ width:12, height:12 }} />+{Math.abs(value).toFixed(1)}%
-    </span>
-  );
-  if (value < 0) return (
-    <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', padding:'2px 8px', borderRadius:'9999px', fontSize:'12px', fontWeight:600, backgroundColor:'#FEE2E2', color:'#DC2626', whiteSpace:'nowrap' }}>
-      <ArrowDownRight style={{ width:12, height:12 }} />{value.toFixed(1)}%
-    </span>
-  );
-  return (
-    <span style={{ display:'inline-flex', alignItems:'center', gap:'2px', padding:'2px 8px', borderRadius:'9999px', fontSize:'12px', fontWeight:500, backgroundColor:'#F3F4F6', color:'#6B7280', whiteSpace:'nowrap' }}>
-      <Minus style={{ width:12, height:12 }} />0.0%
-    </span>
-  );
+  if (value > 0) return <Badge tone="green"><ArrowUpRight size={12} />+{Math.abs(value).toFixed(1)}%</Badge>;
+  if (value < 0) return <Badge tone="red"><ArrowDownRight size={12} />{value.toFixed(1)}%</Badge>;
+  return <Badge tone="slate"><Minus size={12} />0.0%</Badge>;
 }
 
-function FilterPill({ label, value }: { label: string; value: string }) {
+/** Segmented control, as the Term end / Notice date toggle on License Tracker. */
+function Segmented<V extends string>({ value, options, onChange }: { value: V; options: { value: V; label: string }[]; onChange: (v: V) => void }) {
   return (
-    <button style={{ display:'inline-flex', alignItems:'center', gap:'6px', padding:'7px 14px', borderRadius:'8px', background:'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.22)', color:'#fff', fontSize:'13px', fontWeight:500, cursor:'pointer', whiteSpace:'nowrap', fontFamily:'Inter, sans-serif' }}>
-      <span style={{ color:'rgba(255,255,255,0.65)' }}>{label}:</span>
-      <span style={{ fontWeight:600 }}>{value}</span>
-      <ChevronDown style={{ width:13, height:13, opacity:0.7 }} />
-    </button>
-  );
-}
-
-function SCard({ children, style = {} }: { children: React.ReactNode; style?: React.CSSProperties }) {
-  return (
-    <div style={{ backgroundColor:'#fff', borderRadius:'12px', border:'1px solid #E5E7EB', boxShadow:'0 1px 3px rgba(0,0,0,0.06)', overflow:'hidden', ...style }}>
-      {children}
+    <div style={{ display:'inline-flex', padding:3, gap:2, borderRadius:12, background:T.page, border:`1px solid ${T.border}` }}>
+      {options.map(o => {
+        const on = o.value === value;
+        return (
+          <button key={o.value} onClick={() => onChange(o.value)} style={{ height:28, padding:'0 12px', borderRadius:9, border: on ? `1px solid ${T.border}` : '1px solid transparent', background: on ? '#fff' : 'transparent', boxShadow: on ? '0 1px 2px rgba(0,0,0,.06)' : 'none', color: on ? T.ls500 : T.muted, fontSize:12, fontWeight: on ? 600 : 500, cursor:'pointer', fontFamily:FONT, whiteSpace:'nowrap' }}>
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
 
-function AccentCard({ title, subtitle, children, right }: { title: string; subtitle: string; children: React.ReactNode; right?: React.ReactNode }) {
+function Legend({ items }: { items: { label: string; color: string; value?: React.ReactNode }[] }) {
   return (
-    <SCard>
-      <div style={{ display:'flex', height:'100%' }}>
-        <div style={{ width:'4px', backgroundColor:C.accent, flexShrink:0 }} />
-        <div style={{ flex:1, padding:'20px 22px' }}>
-          <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', gap:'16px', marginBottom:'18px', flexWrap:'wrap' }}>
-            <div>
-              <div style={{ fontSize:'16px', fontWeight:700, color:'#111827', marginBottom:'2px' }}>{title}</div>
-              <div style={{ fontSize:'13px', color:'#6B7280' }}>{subtitle}</div>
-            </div>
-            {right && <div style={{ flexShrink:0 }}>{right}</div>}
-          </div>
-          {children}
+    <div style={{ display:'flex', gap:16, flexWrap:'wrap' }}>
+      {items.map(it => (
+        <div key={it.label} style={{ display:'flex', alignItems:'center', gap:6, fontSize:12, color:T.text }}>
+          <span style={{ width:8, height:8, borderRadius:9999, background:it.color, flexShrink:0 }} />
+          {it.label}{it.value !== undefined && <b style={{ fontWeight:600, ...NUM }}>{it.value}</b>}
         </div>
-      </div>
-    </SCard>
-  );
-}
-
-function IconCard({ icon, iconBg, title, subtitle, children, topRight }: { icon: React.ReactNode; iconBg: string; title: string; subtitle: string; children: React.ReactNode; topRight?: React.ReactNode }) {
-  return (
-    <SCard style={{ padding:'20px 22px' }}>
-      <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:'16px' }}>
-        <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-          <div style={{ width:36, height:36, borderRadius:'9px', backgroundColor:iconBg, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{icon}</div>
-          <div>
-            <div style={{ fontSize:'15px', fontWeight:700, color:'#111827' }}>{title}</div>
-            <div style={{ fontSize:'12px', color:'#6B7280', marginTop:'1px' }}>{subtitle}</div>
-          </div>
-        </div>
-        {topRight && <div style={{ flexShrink:0 }}>{topRight}</div>}
-      </div>
-      {children}
-    </SCard>
+      ))}
+    </div>
   );
 }
 
@@ -341,573 +302,523 @@ interface WorkplaceManagerDashboardProps {
 export function WorkplaceManagerDashboard({ isAIDrawerOpen = false, onAIAssistantOpen = () => {} }: WorkplaceManagerDashboardProps) {
   const [activeMetric, setActiveMetric] = useState('adoption');
   const [trendMetric, setTrendMetric] = useState<'adoption'|'engagement'|'spend'>('adoption');
-  const [trendPeriod, setTrendPeriod] = useState('Last 12 Months');
+  const [trendPeriod, setTrendPeriod] = useState<'12'|'6'|'3'>('12');
   const [teamFilter, setTeamFilter] = useState('');
   const [perPage, setPerPage] = useState(5);
 
   const q = teamFilter.toLowerCase();
 
-  const trendColor = { adoption:'#0D9488', engagement:'#7C3AED', spend:'#059669' }[trendMetric];
   const trendKey = trendMetric;
-  const last = TREND_DATA[TREND_DATA.length - 1][trendKey] as number;
-  const prev = TREND_DATA[TREND_DATA.length - 2][trendKey] as number;
+  const trendData = TREND_DATA.slice(-Number(trendPeriod));
+  const last = trendData[trendData.length - 1][trendKey] as number;
+  const prev = trendData[trendData.length - 2][trendKey] as number;
   const latestDiff = (last - prev).toFixed(1);
 
-  const periodAvg = (TREND_DATA.reduce((s, d) => s + (d[trendKey] as number), 0) / TREND_DATA.length).toFixed(1);
-  const peak = Math.max(...TREND_DATA.map(d => d[trendKey] as number)).toFixed(1);
-  const growth = ((last - (TREND_DATA[0][trendKey] as number)) / (TREND_DATA[0][trendKey] as number) * 100).toFixed(1);
+  const periodAvg = (trendData.reduce((s, d) => s + (d[trendKey] as number), 0) / trendData.length).toFixed(1);
+  const peak = Math.max(...trendData.map(d => d[trendKey] as number)).toFixed(1);
+  const growth = ((last - (trendData[0][trendKey] as number)) / (trendData[0][trendKey] as number) * 100).toFixed(1);
+  const unit = trendMetric === 'spend' ? 'M' : '%';
 
   const totalBookings = BOOKING_STATUS.reduce((s, b) => s + b.value, 0);
+  const marketsTotal = MARKETS.reduce((s, m) => s + m.total, 0);
+  const marketMax = Math.max(...MARKETS.map(m => m.total));
 
   const inputStyle: React.CSSProperties = {
-    height:'34px', borderRadius:'8px', border:'1px solid #E5E7EB',
-    padding:'0 10px', fontSize:'13px', fontFamily:'Inter, sans-serif',
-    color:'#374151', backgroundColor:'#F9FAFB', outline:'none',
+    height:34, borderRadius:10, border:`1px solid ${T.borderStrong}`,
+    padding:'0 10px', fontSize:13, fontFamily:FONT, color:T.text, backgroundColor:'#fff', outline:'none',
+  };
+  const selectStyle: React.CSSProperties = {
+    ...inputStyle, paddingRight:28, appearance:'none' as const,
+    backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+    backgroundRepeat:'no-repeat', backgroundPosition:'right 9px center', cursor:'pointer',
   };
 
-  const selectStyle: React.CSSProperties = {
-    ...inputStyle, paddingRight:'26px', appearance:'none' as const,
-    backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
-    backgroundRepeat:'no-repeat', backgroundPosition:'right 7px center', cursor:'pointer',
-  };
+  const tdName: React.CSSProperties = { ...td, fontWeight:500, color:T.heading };
+  const totalTd: React.CSSProperties = { ...td, fontWeight:600, color:T.heading, borderBottom:'none', borderTop:`1px solid ${T.border}`, background:T.page };
+  const hov = { onMouseEnter: (e: React.MouseEvent<HTMLTableRowElement>) => (e.currentTarget.style.backgroundColor=T.page), onMouseLeave: (e: React.MouseEvent<HTMLTableRowElement>) => (e.currentTarget.style.backgroundColor='transparent') };
+  const tableStyle: React.CSSProperties = { width:'100%', borderCollapse:'collapse', fontSize:13, ...NUM };
 
   return (
     <>
-    <div style={{ minHeight:'100vh', backgroundColor:'#F1F4F9', fontFamily:'Inter, sans-serif' }}>
+    <div style={{ minHeight:'100vh', backgroundColor:T.page, fontFamily:FONT, color:T.text }}>
 
       <PageHeader
-        icon={<LayoutDashboard style={{ width:22, height:22, color:'#fff' }} />}
+        variant="light"
+        breadcrumb={['Workplace Manager']}
+        icon={<LayoutDashboard />}
         title="Dashboard"
-        subtitle="Monitor adoption, engagement, and spend across your workplace portfolio."
+        subtitle="Adoption, engagement and spend across your workplace portfolio."
         onAIAssistantOpen={onAIAssistantOpen}
         isAIDrawerOpen={isAIDrawerOpen}
         hideAIButton
       >
-        <FilterPill label="Region" value="US" />
-        <FilterPill label="Team" value="All" />
-        <FilterPill label="Period" value="This Month" />
+        <FilterButton label="Region" value="US" />
+        <FilterButton label="Team" value="All" />
+        <FilterButton label="Period" value="This Month" />
       </PageHeader>
 
-      {/* ── Content ────────────────────────────────────────────────────────── */}
-      <div style={{ maxWidth:1440, margin:'0 auto', padding:'24px 32px 48px', display:'flex', flexDirection:'column', gap:20 }}>
+      <div style={{ maxWidth:1440, margin:'0 auto', padding:'20px 32px 56px', display:'flex', flexDirection:'column', gap:32 }}>
 
+        {/* ── Portfolio overview ────────────────────────────────────────── */}
+        <Section label="Portfolio overview">
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:16 }}>
+            {[
+              { val: TOTAL_MEMBERS.toLocaleString(),          label:'Active team members',  detail:'Joined and booking',          icon:<Users size={16} />,        tone:'blue' as const },
+              { val: TOTAL_RESERVATIONS.toLocaleString(),     label:'Total reservations',   detail:'All space types',             icon:<CalendarDays size={16} />, tone:'purple' as const },
+              { val: '$' + AVG_COST_PER_RES.toLocaleString(), label:'Cost per reservation', detail:`${fmtFull(Math.round(TOTAL_SPEND))} total spend`, icon:<DollarSign size={16} />, tone:'green' as const },
+              { val: TOTAL_VENUES.toLocaleString(),           label:'Active venues',        detail:`${ALLSTATE_METROS.length} metros`, icon:<MapPin size={16} />,   tone:'amber' as const },
+            ].map(({ val, label, detail, icon, tone }) => (
+              <Card key={label} pad="20px 22px">
+                <IconTile tone={tone}>{icon}</IconTile>
+                <div style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color:T.muted, marginTop:14 }}>{label}</div>
+                <div style={{ fontSize:30, fontWeight:700, color:T.heading, lineHeight:1.15, margin:'4px 0 2px', letterSpacing:'-0.02em', ...NUM }}>{val}</div>
+                <div style={{ fontSize:12, color:T.muted }}>{detail}</div>
+              </Card>
+            ))}
+          </div>
+        </Section>
 
-        {/* ── Stat Cards ─────────────────────────────────────────────────── */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:16 }}>
-          {[
-            { val: TOTAL_MEMBERS.toLocaleString(),            label:'Active Team Members' },
-            { val: TOTAL_RESERVATIONS.toLocaleString(),       label:'Total Reservations' },
-            { val: '$' + AVG_COST_PER_RES.toLocaleString(),   label:'Cost Per Reservation' },
-            { val: TOTAL_VENUES.toLocaleString(),             label:'Active Venues' },
-          ].map(({ val, label }) => (
-            <SCard key={label} style={{ padding:'22px 24px' }}>
-              <div style={{ fontSize:32, fontWeight:700, color:'#111827', lineHeight:1.1, marginBottom:6 }}>{val}</div>
-              <div style={{ fontSize:13, color:'#6B7280' }}>{label}</div>
-            </SCard>
-          ))}
-        </div>
+        {/* ── Performance ───────────────────────────────────────────────── */}
+        <Section label="Performance">
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:16, marginBottom:16 }}>
+            {METRIC_CARDS.map(m => {
+              const isActive = activeMetric === m.key;
+              return (
+                <button key={m.key} onClick={() => setActiveMetric(m.key)} style={{ textAlign:'left', fontFamily:FONT, backgroundColor:'#fff', borderRadius:16, border: isActive ? `1.5px solid ${T.ls500}` : `1px solid ${T.border}`, boxShadow: isActive ? `0 0 0 4px ${T.ls50}` : T.shadowCard, padding: isActive ? '17.5px 19.5px' : '18px 20px', cursor:'pointer', display:'flex', flexDirection:'column', gap:10, transition:'border-color 150ms, box-shadow 150ms' }}>
+                  <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', width:'100%' }}>
+                    <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                      <IconTile tone={m.tone} size={28}>{m.icon}</IconTile>
+                      <span style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color: isActive ? T.ls500 : T.muted }}>{m.label}</span>
+                    </div>
+                    <TrendBadge value={m.trend} />
+                  </div>
+                  <div style={{ display:'flex', alignItems:'baseline', gap:6 }}>
+                    <span style={{ fontSize:26, fontWeight:700, color:T.heading, letterSpacing:'-0.02em', ...NUM }}>{m.mainVal}</span>
+                    <span style={{ fontSize:13, color:T.muted }}>{m.mainLabel}</span>
+                  </div>
+                  {m.subVal !== null ? (
+                    <div style={{ width:'100%' }}>
+                      <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
+                        <span style={{ fontSize:12, color:T.muted }}>{m.subLabel}</span>
+                        <span style={{ fontSize:12, fontWeight:600, color:T.text, ...NUM }}>{m.subVal}{m.subSuffix}</span>
+                      </div>
+                      <Progress pct={m.progressVal ?? 0} />
+                    </div>
+                  ) : (
+                    <div style={{ width:'100%' }}>
+                      <div style={{ fontSize:12, color:T.muted, marginBottom:6 }}>{m.subLabel}</div>
+                      <div style={{ height:6, borderRadius:9999, overflow:'hidden', display:'flex', gap:2 }}>
+                        <div style={{ flex:3, backgroundColor:T.success, borderRadius:3 }} />
+                        <div style={{ flex:1, backgroundColor:T.warning, borderRadius:3 }} />
+                        <div style={{ flex:0.4, backgroundColor:T.danger, borderRadius:3 }} />
+                      </div>
+                    </div>
+                  )}
+                  <div style={{ fontSize:12, color:T.disabled, ...NUM }}>{m.footnote}</div>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* ── Metric Cards ───────────────────────────────────────────────── */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap:16 }}>
-          {METRIC_CARDS.map(m => {
-            const isActive = activeMetric === m.key;
+          {(() => {
+            const titleMap: Record<string, [string, string]> = {
+              adoption:   ['Team adoption',   'Invitations accepted, by team'],
+              engagement: ['Team engagement', 'Booking activity relative to team size'],
+              spend:      ['Team spend',       'OnDemand and Dedicated reservation costs, by team'],
+              reviews:    ['Recent reviews',   'Member ratings and comments'],
+            };
+            const [title, subtitle] = titleMap[activeMetric] ?? titleMap.adoption;
+
             return (
-              <div key={m.key} onClick={() => setActiveMetric(m.key)} style={{ backgroundColor:'#fff', borderRadius:12, border: isActive ? '2px solid #005B94' : '1px solid #E5E7EB', boxShadow: isActive ? '0 0 0 3px rgba(0,91,148,0.08)' : '0 1px 3px rgba(0,0,0,0.06)', padding:'18px 20px', cursor:'pointer', display:'flex', flexDirection:'column', gap:10, transition:'border-color 150ms, box-shadow 150ms' }}>
-                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-                  <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                    <div style={{ width:28, height:28, borderRadius:7, backgroundColor:m.iconBg, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{m.icon}</div>
-                    <div>
-                      <div style={{ fontSize:13, fontWeight:600, color:'#111827' }}>{m.label}</div>
+              <Card pad={0} style={{ overflow:'hidden' }}>
+                <CardHead
+                  style={{ padding:'20px 24px 0' }}
+                  title={title}
+                  sub={subtitle}
+                  right={
+                    <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                      <div style={{ position:'relative' }}>
+                        <Search style={{ position:'absolute', left:10, top:'50%', transform:'translateY(-50%)', width:14, height:14, color:T.disabled }} />
+                        <input style={{ ...inputStyle, paddingLeft:30, width:180 }} placeholder="Filter teams" value={teamFilter} onChange={e => setTeamFilter(e.target.value)} />
+                      </div>
+                      <select style={{ ...selectStyle, width:130 }} value={perPage} onChange={e => setPerPage(Number(e.target.value))}>
+                        <option value={5}>5 per page</option>
+                        <option value={10}>10 per page</option>
+                      </select>
                     </div>
-                  </div>
-                  <TrendBadge value={m.trend} />
-                </div>
-                <div style={{ display:'flex', alignItems:'baseline', gap:6 }}>
-                  <span style={{ fontSize:26, fontWeight:700, color:'#111827' }}>{m.mainVal}</span>
-                  <span style={{ fontSize:13, color:'#6B7280' }}>{m.mainLabel}</span>
-                </div>
-                {m.subVal !== null ? (
-                  <>
-                    <div style={{ display:'flex', justifyContent:'space-between' }}>
-                      <span style={{ fontSize:12, color:'#6B7280' }}>{m.subLabel}</span>
-                      <span style={{ fontSize:12, fontWeight:600, color:'#374151' }}>{m.subVal}{m.subSuffix}</span>
-                    </div>
-                    <div style={{ height:6, backgroundColor:'#E5E7EB', borderRadius:'9999px', overflow:'hidden' }}>
-                      <div style={{ width:`${m.progressVal}%`, height:'100%', backgroundColor:C.primary, borderRadius:'9999px' }} />
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div style={{ fontSize:12, color:'#6B7280' }}>{m.subLabel}</div>
-                    <div style={{ height:6, borderRadius:'9999px', overflow:'hidden', display:'flex', gap:2 }}>
-                      <div style={{ flex:3, backgroundColor:'#28A745', borderRadius:3 }} />
-                      <div style={{ flex:1, backgroundColor:C.amber, borderRadius:3 }} />
-                      <div style={{ flex:0.4, backgroundColor:'#EF4444', borderRadius:3 }} />
-                    </div>
-                  </>
-                )}
-                <div style={{ fontSize:11, color:'#9CA3AF' }}>{m.footnote}</div>
-              </div>
+                  }
+                />
+
+                {activeMetric === 'adoption' && (() => {
+                  const rows = ADOPTION_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
+                  return (
+                    <table style={tableStyle}>
+                      <thead><tr>
+                        {['Team','Invited','Joined','Adoption'].map((h, i) => <th key={h} style={{ ...th, paddingLeft: i === 0 ? 24 : 12, paddingRight: i === 3 ? 24 : 12, textAlign: i === 0 ? 'left' : 'right', width: i === 3 ? '32%' : undefined }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {rows.map(row => (
+                          <tr key={row.team} {...hov}>
+                            <td style={{ ...tdName, paddingLeft:24 }}>{row.team}</td>
+                            <td style={{ ...td, textAlign:'right' }}>{row.invited.toLocaleString()}</td>
+                            <td style={{ ...td, textAlign:'right' }}>{row.joined.toLocaleString()}</td>
+                            <td style={{ ...td, paddingRight:24 }}>
+                              <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                                <div style={{ flex:1 }}><Progress pct={row.rate} /></div>
+                                <span style={{ width:48, textAlign:'right', fontWeight:500 }}>{row.rate.toFixed(1)}%</span>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                        <tr>
+                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>8,148</td><td style={{ ...totalTd, textAlign:'right' }}>6,840</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>84.0%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  );
+                })()}
+
+                {activeMetric === 'engagement' && (() => {
+                  const rows = ENGAGEMENT_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
+                  return (
+                    <table style={tableStyle}>
+                      <thead><tr>
+                        {['Team','Employees joined','Employees booked','Engagement'].map((h, i) => <th key={h} style={{ ...th, paddingLeft: i === 0 ? 24 : 12, paddingRight: i === 3 ? 24 : 12, textAlign: i === 0 ? 'left' : 'right', width: i === 3 ? '32%' : undefined }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {rows.map(row => (
+                          <tr key={row.team} {...hov}>
+                            <td style={{ ...tdName, paddingLeft:24 }}>{row.team}</td>
+                            <td style={{ ...td, textAlign:'right' }}>{row.joined.toLocaleString()}</td>
+                            <td style={{ ...td, textAlign:'right' }}>{row.booked.toLocaleString()}</td>
+                            <td style={{ ...td, paddingRight:24 }}>
+                              <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                                <div style={{ flex:1 }}><Progress pct={row.pct} color={T.purple} /></div>
+                                <span style={{ width:48, textAlign:'right', fontWeight:500 }}>{row.pct}%</span>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                        <tr>
+                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td><td style={{ ...totalTd, textAlign:'right' }}>6,840</td><td style={{ ...totalTd, textAlign:'right' }}>5,095</td><td style={{ ...totalTd, paddingRight:24, textAlign:'right' }}>75%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  );
+                })()}
+
+                {activeMetric === 'spend' && (() => {
+                  const rows = SPEND_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
+                  const bL: React.CSSProperties = { borderLeft:`1px solid ${T.border}` };
+                  return (
+                    <table style={tableStyle}>
+                      <thead>
+                        <tr>
+                          <th style={{ ...th, paddingLeft:24, verticalAlign:'bottom' }} rowSpan={2}>Team</th>
+                          <th style={{ ...th, textAlign:'center', ...bL, borderBottom:`1px solid ${T.hairline}` }} colSpan={2}>OnDemand</th>
+                          <th style={{ ...th, textAlign:'center', ...bL, borderBottom:`1px solid ${T.hairline}` }} colSpan={2}>Dedicated</th>
+                          <th style={{ ...th, textAlign:'center', ...bL, borderBottom:`1px solid ${T.hairline}` }} colSpan={2}>Total</th>
+                        </tr>
+                        <tr>
+                          {['Count','Spend','Count','Spend','Count','Spend'].map((h, i) => (
+                            <th key={i} style={{ ...th, fontSize:10, color:T.disabled, padding:'6px 12px', ...(i % 2 === 0 ? bL : {}) }}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map(row => (
+                          <tr key={row.team} {...hov}>
+                            <td style={{ ...tdName, paddingLeft:24 }}>{row.team}</td>
+                            <td style={{ ...td, ...bL }}>{row.odCount.toLocaleString()}</td>
+                            <td style={td}>{fmtFull(row.odSpend)}</td>
+                            <td style={{ ...td, ...bL }}>{row.dedCount.toLocaleString()}</td>
+                            <td style={td}>{row.dedSpend > 0 ? fmtFull(row.dedSpend) : '$0'}</td>
+                            <td style={{ ...td, ...bL }}>{(row.odCount + row.dedCount).toLocaleString()}</td>
+                            <td style={{ ...td, fontWeight:600, color:T.heading }}>{fmtFull(row.odSpend + row.dedSpend)}</td>
+                          </tr>
+                        ))}
+                        <tr>
+                          <td style={{ ...totalTd, paddingLeft:24 }}>Total</td>
+                          <td style={{ ...totalTd, ...bL }}>3,650</td><td style={totalTd}>$464,709</td>
+                          <td style={{ ...totalTd, ...bL }}>15</td><td style={totalTd}>$175,133</td>
+                          <td style={{ ...totalTd, ...bL }}>3,665</td><td style={totalTd}>$639,842</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  );
+                })()}
+
+                {activeMetric === 'reviews' && (() => {
+                  const rows = REVIEWS_TABLE.filter(r => !q || r.name.toLowerCase().includes(q) || r.team.toLowerCase().includes(q)).slice(0, perPage);
+                  return (
+                    <table style={tableStyle}>
+                      <thead><tr>
+                        {['Name','Team','Date','Rating','Comments'].map((h, i) => <th key={h} style={{ ...th, paddingLeft: i === 0 ? 24 : 12 }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {rows.map(row => (
+                          <tr key={`${row.name}-${row.date}`} {...hov}>
+                            <td style={{ ...tdName, paddingLeft:24 }}>{row.name}</td>
+                            <td style={td}>{row.team}</td>
+                            <td style={td}>{row.date}</td>
+                            <td style={td}>
+                              <span style={{ display:'inline-flex', gap:1 }}>
+                                {[1,2,3,4,5].map(n => <Star key={n} size={13} fill={n <= row.rating ? T.warning : 'none'} color={n <= row.rating ? T.warning : T.borderStrong} />)}
+                              </span>
+                            </td>
+                            <td style={{ ...td, color: row.comment === 'N/A' ? T.disabled : T.text }}>{row.comment === 'N/A' ? '—' : row.comment}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  );
+                })()}
+              </Card>
             );
-          })}
-        </div>
+          })()}
+        </Section>
 
-        {/* ── Dynamic Metric Table ───────────────────────────────────────── */}
-        {(() => {
-          const titleMap: Record<string, [string, string]> = {
-            adoption:   ['Team Adoption Breakdown',   'User adoption and team activation metrics'],
-            engagement: ['Team Engagement Breakdown', 'Booking activity relative to team size'],
-            spend:      ['Team Spend Breakdown',       'OnDemand and dedicated reservation costs by team'],
-            reviews:    ['Recent Reviews',             'Individual member ratings and comments'],
-          };
-          const [title, subtitle] = titleMap[activeMetric] ?? titleMap.adoption;
-          const thSt: React.CSSProperties = { padding:'9px 12px', textAlign:'left', fontSize:12, fontWeight:600, color:'#6B7280', letterSpacing:'0.03em', whiteSpace:'nowrap', cursor:'pointer' };
-          const td: React.CSSProperties = { padding:'13px 12px', color:'#374151' };
-          const tdName: React.CSSProperties = { padding:'13px 12px', fontWeight:500, color:'#111827' };
-          const totalTr: React.CSSProperties = { borderTop:'2px solid #E5E7EB', backgroundColor:'#F9FAFB' };
-          const totalTd: React.CSSProperties = { padding:'13px 12px', fontWeight:700, color:'#111827' };
-          const hov = { onMouseEnter: (e: React.MouseEvent<HTMLTableRowElement>) => (e.currentTarget.style.backgroundColor='#F9FAFB'), onMouseLeave: (e: React.MouseEvent<HTMLTableRowElement>) => (e.currentTarget.style.backgroundColor='transparent') };
-
-          return (
-            <AccentCard
-              title={title}
-              subtitle={subtitle}
+        {/* ── Trends ────────────────────────────────────────────────────── */}
+        <Section label="Trends">
+          <Card pad="20px 24px">
+            <CardHead
+              title="Trends over time"
+              sub={<span>Historical performance across key KPIs · <span style={{ color:T.tint.green[2], fontWeight:600 }}>+{latestDiff}{unit} latest month</span></span>}
               right={
-                <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-                  <div style={{ position:'relative' }}>
-                    <Filter style={{ position:'absolute', left:9, top:'50%', transform:'translateY(-50%)', width:13, height:13, color:'#9CA3AF' }} />
-                    <input style={{ ...inputStyle, paddingLeft:28, width:160 }} placeholder="Filter..." value={teamFilter} onChange={e => setTeamFilter(e.target.value)} />
-                  </div>
-                  <select style={{ ...selectStyle, width:150 }} value={perPage} onChange={e => setPerPage(Number(e.target.value))}>
-                    <option value={5}>5 entries per page</option>
-                    <option value={10}>10 entries per page</option>
-                  </select>
+                <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
+                  <Segmented value={trendMetric} onChange={setTrendMetric} options={[{ value:'adoption', label:'Adoption' }, { value:'engagement', label:'Engagement' }, { value:'spend', label:'Spend' }]} />
+                  <Segmented value={trendPeriod} onChange={setTrendPeriod} options={[{ value:'12', label:'12 months' }, { value:'6', label:'6 months' }, { value:'3', label:'3 months' }]} />
                 </div>
               }
-            >
-              {activeMetric === 'adoption' && (() => {
-                const rows = ADOPTION_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
-                return (
-                  <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-                    <thead><tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                      {['Team ↕','Total Invited ↕','Total Joined ↕','Adoption'].map(h => <th key={h} style={thSt}>{h}</th>)}
-                    </tr></thead>
-                    <tbody>
-                      {rows.map((row, i) => (
-                        <tr key={row.team} style={{ borderBottom: i < rows.length-1 ? '1px solid #F3F4F6' : 'none' }} {...hov}>
-                          <td style={tdName}>{row.team}</td>
-                          <td style={td}>{row.invited.toLocaleString()}</td>
-                          <td style={td}>{row.joined.toLocaleString()}</td>
-                          <td style={td}>{row.rate.toFixed(1)}%</td>
-                        </tr>
-                      ))}
-                      <tr style={totalTr}>
-                        <td style={totalTd}>Total</td><td style={totalTd}>8,148</td><td style={totalTd}>6,840</td><td style={totalTd}>84.0%</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                );
-              })()}
-
-              {activeMetric === 'engagement' && (() => {
-                const rows = ENGAGEMENT_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
-                return (
-                  <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-                    <thead><tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                      {['Team ↕','Employees Joined ↕','Employees Booked ↕','Engagement %'].map(h => <th key={h} style={thSt}>{h}</th>)}
-                    </tr></thead>
-                    <tbody>
-                      {rows.map((row, i) => (
-                        <tr key={row.team} style={{ borderBottom: i < rows.length-1 ? '1px solid #F3F4F6' : 'none' }} {...hov}>
-                          <td style={tdName}>{row.team}</td>
-                          <td style={td}>{row.joined.toLocaleString()}</td>
-                          <td style={td}>{row.booked.toLocaleString()}</td>
-                          <td style={td}>{row.pct}%</td>
-                        </tr>
-                      ))}
-                      <tr style={totalTr}>
-                        <td style={totalTd}>Total</td><td style={totalTd}>6,840</td><td style={totalTd}>5,095</td><td style={totalTd}>75%</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                );
-              })()}
-
-              {activeMetric === 'spend' && (() => {
-                const rows = SPEND_TABLE.filter(r => !q || r.team.toLowerCase().includes(q)).slice(0, perPage);
-                const bL: React.CSSProperties = { borderLeft:'1px solid #F3F4F6' };
-                return (
-                  <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-                    <thead>
-                      <tr>
-                        <th style={{ ...thSt, verticalAlign:'bottom' }} rowSpan={2}>Team</th>
-                        <th style={{ ...thSt, textAlign:'center', borderBottom:'1px solid #E5E7EB', ...bL }} colSpan={2}>OnDemand</th>
-                        <th style={{ ...thSt, textAlign:'center', borderBottom:'1px solid #E5E7EB', ...bL }} colSpan={2}>Dedicated</th>
-                        <th style={{ ...thSt, textAlign:'center', borderBottom:'1px solid #E5E7EB', ...bL }} colSpan={2}>Total</th>
-                      </tr>
-                      <tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                        {['Count','Spend','Count','Spend','Count','Spend'].map((h, i) => (
-                          <th key={i} style={{ padding:'6px 12px', textAlign:'left', fontSize:11, fontWeight:600, color:'#9CA3AF', ...(i % 2 === 0 ? bL : {}) }}>{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((row, i) => (
-                        <tr key={row.team} style={{ borderBottom: i < rows.length-1 ? '1px solid #F3F4F6' : 'none' }} {...hov}>
-                          <td style={tdName}>{row.team}</td>
-                          <td style={{ ...td, ...bL }}>{row.odCount.toLocaleString()}</td>
-                          <td style={td}>{fmtFull(row.odSpend)}</td>
-                          <td style={{ ...td, ...bL }}>{row.dedCount.toLocaleString()}</td>
-                          <td style={td}>{row.dedSpend > 0 ? fmtFull(row.dedSpend) : '$0'}</td>
-                          <td style={{ ...td, ...bL }}>{(row.odCount + row.dedCount).toLocaleString()}</td>
-                          <td style={{ ...td, fontWeight:600, color:'#111827' }}>{fmtFull(row.odSpend + row.dedSpend)}</td>
-                        </tr>
-                      ))}
-                      <tr style={totalTr}>
-                        <td style={totalTd}>Total</td>
-                        <td style={{ ...totalTd, ...bL }}>3,650</td><td style={totalTd}>$464,709</td>
-                        <td style={{ ...totalTd, ...bL }}>15</td><td style={totalTd}>$175,133</td>
-                        <td style={{ ...totalTd, ...bL }}>3,665</td><td style={totalTd}>$639,842</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                );
-              })()}
-
-              {activeMetric === 'reviews' && (() => {
-                const rows = REVIEWS_TABLE.filter(r => !q || r.name.toLowerCase().includes(q) || r.team.toLowerCase().includes(q)).slice(0, perPage);
-                return (
-                  <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-                    <thead><tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                      {['Name','Team','Date','Review','Comments'].map(h => <th key={h} style={thSt}>{h}</th>)}
-                    </tr></thead>
-                    <tbody>
-                      {rows.map((row, i) => (
-                        <tr key={`${row.name}-${row.date}`} style={{ borderBottom: i < rows.length-1 ? '1px solid #F3F4F6' : 'none' }} {...hov}>
-                          <td style={tdName}>{row.name}</td>
-                          <td style={td}>{row.team}</td>
-                          <td style={td}>{row.date}</td>
-                          <td style={td}>{row.rating}</td>
-                          <td style={td}>{row.comment}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                );
-              })()}
-            </AccentCard>
-          );
-        })()}
-
-        {/* ── Trends Over Time ────────────────────────────────────────────── */}
-        <AccentCard
-          title="Trends Over Time"
-          subtitle="Explore historical performance across key KPIs"
-          right={
-            <div style={{ display:'flex', alignItems:'center', gap:10, flexWrap:'wrap', justifyContent:'flex-end' }}>
-              <div style={{ display:'flex', alignItems:'center', gap:6 }}>
-                <span style={{ fontSize:12, color:'#6B7280' }}>Metric:</span>
-                <select style={selectStyle} value={trendMetric} onChange={e => setTrendMetric(e.target.value as typeof trendMetric)}>
-                  <option value="adoption">Adoption</option>
-                  <option value="engagement">Engagement</option>
-                  <option value="spend">Spend</option>
-                </select>
-              </div>
-              <div style={{ display:'flex', alignItems:'center', gap:6 }}>
-                <span style={{ fontSize:12, color:'#6B7280' }}>Period:</span>
-                <select style={selectStyle} value={trendPeriod} onChange={e => setTrendPeriod(e.target.value)}>
-                  <option>Last 12 Months</option>
-                  <option>Last 6 Months</option>
-                  <option>Last 3 Months</option>
-                </select>
-              </div>
-              <span style={{ display:'inline-flex', alignItems:'center', gap:4, padding:'5px 12px', borderRadius:8, fontSize:12, fontWeight:600, backgroundColor:'#DCFCE7', color:'#15803D' }}>
-                <span style={{ fontSize:11 }}>Latest Month</span>
-                <span>+{latestDiff}%</span>
-              </span>
-            </div>
-          }
-        >
-          <ResponsiveContainer width="100%" height={220}>
-            <AreaChart data={TREND_DATA} margin={{ top:8, right:8, left:0, bottom:0 }}>
-              <defs>
-                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={trendColor} stopOpacity={0.25} />
-                  <stop offset="95%" stopColor={trendColor} stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid vertical={false} stroke="#F3F4F6" />
-              <XAxis dataKey="month" tick={{ fontSize:11, fill:'#9CA3AF', fontFamily:'Inter, sans-serif' }} axisLine={false} tickLine={false} interval={1} angle={-30} textAnchor="end" height={45} />
-              <YAxis tick={{ fontSize:11, fill:'#9CA3AF', fontFamily:'Inter, sans-serif' }} axisLine={false} tickLine={false} width={38}
-                tickFormatter={v => trendMetric === 'spend' ? `$${v}M` : `${v}%`}
-                domain={trendMetric === 'spend' ? [2, 5] : [50, 100]}
-              />
-              <Tooltip
-                formatter={(val: number) => [trendMetric === 'spend' ? `$${val}M` : `${val}%`, trendMetric.charAt(0).toUpperCase() + trendMetric.slice(1)]}
-                contentStyle={{ borderRadius:8, border:'1px solid #E5E7EB', fontSize:12, fontFamily:'Inter, sans-serif' }}
-              />
-              <Area type="monotone" dataKey={trendMetric} stroke={trendColor} strokeWidth={2.5} fill="url(#areaGrad)" dot={{ r:4, fill:trendColor, strokeWidth:2, stroke:'#fff' }} activeDot={{ r:6 }} />
-            </AreaChart>
-          </ResponsiveContainer>
-          {/* Stats below chart */}
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', borderTop:'1px solid #F3F4F6', marginTop:12 }}>
-            {[
-              { label:'Period Avg',  val:`${periodAvg}${trendMetric==='spend'?'M':'%'}`, color:'#111827' },
-              { label:'Peak Value',  val:`${peak}${trendMetric==='spend'?'M':'%'}`,   color:'#111827' },
-              { label:'Total Growth',val:`+${growth}%`,                                 color:'#15803D' },
-            ].map(({ label, val, color }, i) => (
-              <div key={label} style={{ padding:'14px 16px', textAlign:'center', borderLeft: i > 0 ? '1px solid #F3F4F6' : 'none' }}>
-                <div style={{ fontSize:12, color:'#6B7280', marginBottom:4 }}>{label}</div>
-                <div style={{ fontSize:20, fontWeight:700, color }}>{val}</div>
-              </div>
-            ))}
-          </div>
-        </AccentCard>
-
-        {/* ── US Activity Heatmap ─────────────────────────────────────────── */}
-        <SCard style={{ padding:'20px 24px' }}>
-          <div style={{ borderLeft:`4px solid ${C.accent}`, paddingLeft:16 }}>
-            <USActivityHeatmap
-              metros={MAP_METROS}
-              stats={{ periodAvg: MAP_PERIOD_AVG, peakValue: MAP_PEAK_VALUE, totalGrowth: MAP_GROWTH }}
             />
-          </div>
-        </SCard>
+            <ResponsiveContainer width="100%" height={220}>
+              <AreaChart data={trendData} margin={{ top:8, right:8, left:0, bottom:0 }}>
+                <CartesianGrid vertical={false} stroke={T.hairline} />
+                <XAxis dataKey="month" tick={axisTick} axisLine={false} tickLine={false} />
+                <YAxis tick={axisTick} axisLine={false} tickLine={false} width={40}
+                  tickFormatter={v => trendMetric === 'spend' ? `$${v}M` : `${v}%`}
+                  domain={trendMetric === 'spend' ? [2, 5] : [50, 100]}
+                  ticks={trendMetric === 'spend' ? [2, 3, 4, 5] : [50, 60, 70, 80, 90, 100]}
+                />
+                <Tooltip
+                  formatter={(val: number) => [trendMetric === 'spend' ? `$${val}M` : `${val}%`, trendMetric.charAt(0).toUpperCase() + trendMetric.slice(1)]}
+                  contentStyle={tooltipStyle}
+                />
+                <Area type="monotone" dataKey={trendMetric} stroke={T.ls500} strokeWidth={2} fill={T.ls500} fillOpacity={0.08} dot={{ r:3, fill:T.ls500, strokeWidth:0 }} activeDot={{ r:5 }} />
+              </AreaChart>
+            </ResponsiveContainer>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:12, marginTop:16 }}>
+              {[
+                { label:'Period average', val:`${periodAvg}${unit}`, color:T.heading },
+                { label:'Peak',           val:`${peak}${unit}`,      color:T.heading },
+                { label:'Total growth',   val:`+${growth}%`,          color:T.tint.green[2] },
+              ].map(({ label, val, color }) => (
+                <div key={label} style={{ border:`1px solid ${T.border}`, borderRadius:12, padding:'12px 14px' }}>
+                  <div style={{ fontSize:11, fontWeight:600, letterSpacing:'.06em', textTransform:'uppercase', color:T.muted, marginBottom:4 }}>{label}</div>
+                  <div style={{ fontSize:20, fontWeight:700, color, ...NUM }}>{val}</div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </Section>
 
-        {/* ── Most Engaged + Top Markets ──────────────────────────────────── */}
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+        {/* ── Footprint ─────────────────────────────────────────────────── */}
+        <Section label="Footprint">
+          <div style={{ display:'grid', gridTemplateColumns:'minmax(0, 2fr) minmax(300px, 1fr)', gap:16 }}>
+            <Card pad="20px 24px">
+              <USActivityHeatmap
+                metros={MAP_METROS}
+                stats={{ periodAvg: MAP_PERIOD_AVG, peakValue: MAP_PEAK_VALUE, totalGrowth: MAP_GROWTH }}
+                showStats={false}
+              />
+            </Card>
 
-          {/* Most Engaged */}
-          <IconCard
-            icon={<Users style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Most Engaged" subtitle="Most engaged employees"
-            topRight={<div style={{ textAlign:'right' }}><div style={{ fontSize:22, fontWeight:700, color:'#111827' }}>{TOTAL_MEMBERS.toLocaleString()}</div><div style={{ fontSize:11, color:'#6B7280' }}>Total Users</div></div>}
-          >
-            <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-              <thead>
-                <tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                  {['RANK','EMPLOYEE','Bookings ↕','Spend ↕'].map(h => (
-                    <th key={h} style={{ padding:'7px 10px', textAlign:'left', fontSize:11, fontWeight:600, color:'#9CA3AF', letterSpacing:'0.06em', whiteSpace:'nowrap' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {EMPLOYEES.map((e, i) => (
-                  <tr key={e.rank} style={{ borderBottom: i < EMPLOYEES.length-1 ? '1px solid #F3F4F6' : 'none' }}
-                    onMouseEnter={ev => (ev.currentTarget.style.backgroundColor='#F9FAFB')}
-                    onMouseLeave={ev => (ev.currentTarget.style.backgroundColor='transparent')}
-                  >
-                    <td style={{ padding:'11px 10px' }}>
-                      <div style={{ width:24, height:24, borderRadius:'50%', backgroundColor:C.primary, color:'#fff', display:'flex', alignItems:'center', justifyContent:'center', fontSize:11, fontWeight:700 }}>{e.rank}</div>
-                    </td>
-                    <td style={{ padding:'11px 10px' }}>
-                      <div style={{ fontSize:12, fontWeight:700, color:'#111827', letterSpacing:'0.04em' }}>{e.name}</div>
-                      <div style={{ fontSize:11, color:'#9CA3AF' }}>Team: {e.team}</div>
-                    </td>
-                    <td style={{ padding:'11px 10px', color:'#374151', fontWeight:500 }}>{e.bookings}</td>
-                    <td style={{ padding:'11px 10px', color:'#374151', fontWeight:500 }}>{fmtFull(e.spend)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <button style={{ marginTop:12, fontSize:13, color:C.primary, background:'none', border:'none', cursor:'pointer', padding:0, fontFamily:'Inter, sans-serif', fontWeight:500 }}>
-              View All Employees →
-            </button>
-          </IconCard>
-
-          {/* Top Markets */}
-          <IconCard
-            icon={<Building2 style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Top Markets" subtitle="Top 5 of 10 markets by total spending"
-            topRight={<div style={{ textAlign:'right' }}><div style={{ fontSize:22, fontWeight:700, color:'#111827' }}>$2.5M</div><div style={{ fontSize:11, color:'#6B7280' }}>Total Investment</div></div>}
-          >
-            <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
-              <thead>
-                <tr style={{ borderBottom:'1px solid #E5E7EB' }}>
-                  {['MARKET','RESERVATIONS','TOTAL COST'].map(h => (
-                    <th key={h} style={{ padding:'7px 10px', textAlign:'left', fontSize:11, fontWeight:600, color:'#9CA3AF', letterSpacing:'0.06em' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
+            {/* Top markets, ranked like Locations by cost */}
+            <Card pad="20px 24px" style={{ display:'flex', flexDirection:'column' }}>
+              <CardHead title="Top markets" sub={`Top 5 of ${ALLSTATE_METROS.length} metros by spend`} />
+              <div style={{ display:'flex', flexDirection:'column', flex:1 }}>
                 {MARKETS.map((m, i) => (
-                  <tr key={m.name} style={{ borderBottom: i < MARKETS.length-1 ? '1px solid #F3F4F6' : 'none' }}
-                    onMouseEnter={ev => (ev.currentTarget.style.backgroundColor='#F9FAFB')}
-                    onMouseLeave={ev => (ev.currentTarget.style.backgroundColor='transparent')}
-                  >
-                    <td style={{ padding:'11px 10px' }}>
-                      <div style={{ fontSize:12, fontWeight:600, color:'#111827' }}>{m.name} (Metro)</div>
-                      <div style={{ display:'flex', alignItems:'center', gap:5, marginTop:2 }}>
-                        <span style={{ fontSize:11, color:'#9CA3AF' }}>{m.region}</span>
-                        <span style={{ fontSize:11, color:'#15803D', fontWeight:600 }}>↗ +{m.trendPct}%</span>
+                  <div key={m.name} style={{ display:'flex', gap:12, padding:'12px 0', borderTop: i ? `1px solid ${T.hairline}` : 'none' }}>
+                    <span style={{ fontSize:12, color:T.disabled, width:14, paddingTop:1, ...NUM }}>{i + 1}</span>
+                    <div style={{ flex:1, minWidth:0 }}>
+                      <div style={{ display:'flex', justifyContent:'space-between', gap:8 }}>
+                        <span style={{ fontSize:13, fontWeight:600, color:T.heading }}>{m.name}</span>
+                        <span style={{ fontSize:13, fontWeight:600, color:T.heading, ...NUM }}>{fmtFull(m.total)}</span>
+                      </div>
+                      <div style={{ fontSize:12, color:T.muted, margin:'2px 0 8px', ...NUM }}>{m.region} · {m.res.toLocaleString()} reservations · ${m.avg} avg</div>
+                      <Progress pct={(m.total / marketMax) * 100} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', paddingTop:12, borderTop:`1px solid ${T.hairline}` }}>
+                <button style={btn.link}>See all markets <ArrowRight size={14} /></button>
+                <span style={{ fontSize:12, color:T.muted, ...NUM }}>{fmtFull(marketsTotal)} top 5</span>
+              </div>
+            </Card>
+          </div>
+        </Section>
+
+        {/* ── People ────────────────────────────────────────────────────── */}
+        <Section label="People">
+          <Card pad={0} style={{ overflow:'hidden' }}>
+            <CardHead
+              style={{ padding:'20px 24px 0' }}
+              title="Most engaged employees"
+              sub="Ranked by bookings and spend"
+              right={<div style={{ textAlign:'right' }}><div style={{ fontSize:20, fontWeight:700, color:T.heading, ...NUM }}>{TOTAL_MEMBERS.toLocaleString()}</div><div style={{ fontSize:12, color:T.muted }}>Total users</div></div>}
+            />
+            <table style={tableStyle}>
+              <thead>
+                <tr>{['#','Employee','Team','Bookings','Spend'].map((h, i) => <th key={h} style={{ ...th, paddingLeft: i === 0 ? 24 : 12, textAlign: i > 2 ? 'right' : 'left', paddingRight: i === 4 ? 24 : 12 }}>{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {EMPLOYEES.map(e => (
+                  <tr key={e.rank} {...hov}>
+                    <td style={{ ...td, paddingLeft:24, width:40, color:T.disabled }}>{e.rank}</td>
+                    <td style={td}>
+                      <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                        <span style={{ width:28, height:28, borderRadius:9999, background:T.ls50, color:T.ls700, display:'grid', placeItems:'center', fontSize:11, fontWeight:600 }}>{e.name.split(' ').map(w => w[0]).join('')}</span>
+                        <span style={{ fontWeight:500, color:T.heading }}>{e.name}</span>
                       </div>
                     </td>
-                    <td style={{ padding:'11px 10px' }}>
-                      <div style={{ fontSize:13, fontWeight:700, color:'#111827' }}>{m.res.toLocaleString()}</div>
-                      <div style={{ fontSize:11, color:'#9CA3AF' }}>${m.avg} avg</div>
-                    </td>
-                    <td style={{ padding:'11px 10px', fontSize:13, fontWeight:600, color:'#111827' }}>{fmtFull(m.total)}</td>
+                    <td style={td}><Badge tone="slate">{e.team}</Badge></td>
+                    <td style={{ ...td, textAlign:'right' }}>{e.bookings}</td>
+                    <td style={{ ...td, textAlign:'right', paddingRight:24, fontWeight:600, color:T.heading }}>{fmtFull(e.spend)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <button style={{ marginTop:12, fontSize:13, color:C.primary, background:'none', border:'none', cursor:'pointer', padding:0, fontFamily:'Inter, sans-serif', fontWeight:500 }}>
-              View All Markets →
-            </button>
-          </IconCard>
-        </div>
-
-        {/* ── Bookings by Status + Weekly Usage ──────────────────────────── */}
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
-
-          {/* Bookings by Status */}
-          <IconCard
-            icon={<Activity style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Bookings by Status"
-            subtitle={`${totalBookings.toLocaleString()} total bookings • Last 30 Days`}
-            topRight={<button style={{ ...inputStyle, display:'inline-flex', alignItems:'center', gap:6, padding:'5px 12px', cursor:'pointer' }}>Last 30 Days <ChevronDown style={{ width:12, height:12 }} /></button>}
-          >
-            <ResponsiveContainer width="100%" height={160}>
-              <BarChart data={BOOKING_STATUS} margin={{ top:4, right:4, left:0, bottom:0 }}>
-                <XAxis dataKey="name" tick={{ fontSize:11, fill:'#9CA3AF', fontFamily:'Inter, sans-serif' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize:10, fill:'#9CA3AF' }} axisLine={false} tickLine={false} width={34} tickFormatter={v => v >= 1000 ? `${(v/1000).toFixed(0)}k` : String(v)} />
-                <Tooltip contentStyle={{ borderRadius:8, border:'1px solid #E5E7EB', fontSize:12, fontFamily:'Inter, sans-serif' }} />
-                <Bar dataKey="value" radius={[4,4,0,0]}>
-                  {BOOKING_STATUS.map(b => <Cell key={b.name} fill={b.color} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <div style={{ display:'flex', gap:8, flexWrap:'wrap', marginTop:8, paddingTop:12, borderTop:'1px solid #F3F4F6' }}>
-              {BOOKING_STATUS.map(b => (
-                <div key={b.name} style={{ display:'flex', alignItems:'center', gap:6, flex:1, minWidth:90 }}>
-                  <div style={{ width:8, height:8, borderRadius:'50%', backgroundColor:b.color, flexShrink:0 }} />
-                  <div>
-                    <div style={{ display:'flex', alignItems:'baseline', gap:4 }}>
-                      <span style={{ fontSize:12, fontWeight:600, color:'#111827' }}>{b.pct}%</span>
-                      <span style={{ fontSize:11, color: b.trend > 0 ? '#15803D' : '#DC2626' }}>{b.trend > 0 ? '+' : ''}{b.trend}%</span>
-                    </div>
-                    <div style={{ fontSize:11, color:'#9CA3AF' }}>{b.name}</div>
-                  </div>
-                </div>
-              ))}
+            <div style={{ padding:'12px 24px' }}>
+              <button style={btn.link}>View all employees <ArrowRight size={14} /></button>
             </div>
-          </IconCard>
+          </Card>
+        </Section>
 
-          {/* Weekly Usage Patterns */}
-          <IconCard
-            icon={<Activity style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Weekly Usage Patterns"
-            subtitle={`Peak day: Tuesday (9,100) • Last 30 Days`}
-            topRight={<button style={{ ...inputStyle, display:'inline-flex', alignItems:'center', gap:6, padding:'5px 12px', cursor:'pointer' }}>Last 30 Days <ChevronDown style={{ width:12, height:12 }} /></button>}
-          >
-            <ResponsiveContainer width="100%" height={160}>
-              <BarChart data={WEEKLY_USAGE} margin={{ top:4, right:4, left:0, bottom:0 }}>
-                <XAxis dataKey="day" tick={{ fontSize:11, fill:'#9CA3AF', fontFamily:'Inter, sans-serif' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize:10, fill:'#9CA3AF' }} axisLine={false} tickLine={false} width={36} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
-                <Tooltip formatter={(val: number) => [fmtK(val), 'Bookings']} contentStyle={{ borderRadius:8, border:'1px solid #E5E7EB', fontSize:12, fontFamily:'Inter, sans-serif' }} />
-                <ReferenceLine y={WEEKLY_AVG} stroke="#9CA3AF" strokeDasharray="4 3" strokeWidth={1.5} />
-                <Bar dataKey="bookings" radius={[4,4,0,0]}>
-                  {WEEKLY_USAGE.map(d => <Cell key={d.day} fill={d.color} />)}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <div style={{ display:'flex', justifyContent:'space-between', marginTop:10, paddingTop:10, borderTop:'1px solid #F3F4F6' }}>
-              {WEEKLY_USAGE.map(d => (
-                <div key={d.day} style={{ textAlign:'center' }}>
-                  <div style={{ fontSize:12, fontWeight:600, color: d.trend > 0 ? '#111827' : '#9CA3AF', marginBottom:2 }}>{d.day}</div>
-                  <div style={{ fontSize:11, color: d.trend > 0 ? '#15803D' : '#DC2626', fontWeight:600 }}>
-                    {d.trend > 0 ? '↑' : '↓'} {Math.abs(d.trend)}%
-                  </div>
-                </div>
-              ))}
-            </div>
-          </IconCard>
-        </div>
-
-        {/* ── Space Type + Gathering Type ─────────────────────────────────── */}
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
-
-          {/* Space Type Usage */}
-          <IconCard
-            icon={<Building2 style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Space Type Usage"
-            subtitle="Reservations and utilization by space type (past 90 days)"
-          >
-            <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
-              {SPACE_TYPES.map(s => (
-                <div key={s.type}>
-                  <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
-                    <span style={{ fontSize:13, color:'#374151' }}>{s.type}</span>
-                    <span style={{ fontSize:12, color:'#9CA3AF' }}>{s.bookings} bookings</span>
-                  </div>
-                  <div style={{ height:22, backgroundColor:'#F3F4F6', borderRadius:6, overflow:'hidden', position:'relative' }}>
-                    <div style={{ width:`${s.pct}%`, height:'100%', backgroundColor:s.color, borderRadius:6, display:'flex', alignItems:'center', paddingLeft:8 }}>
-                      <span style={{ fontSize:12, fontWeight:700, color:'#fff' }}>{s.pct}%</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </IconCard>
-
-          {/* Gathering Type Distribution */}
-          <IconCard
-            icon={<Users style={{ width:18, height:18, color:C.primary }} />} iconBg="#E3F2FD"
-            title="Gathering Type Distribution"
-            subtitle="Share of reservations by group size (past 90 days)"
-          >
-            <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:12 }}>
-              <div style={{ position:'relative', width:180, height:180 }}>
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie data={GATHERING_TYPES} dataKey="value" cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={2} startAngle={90} endAngle={-270}>
-                      {GATHERING_TYPES.map((g, i) => <Cell key={i} fill={g.color} />)}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-                <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', textAlign:'center', pointerEvents:'none' }}>
-                  <div style={{ fontSize:22, fontWeight:700, color:'#111827' }}>56%</div>
-                  <div style={{ fontSize:11, color:'#6B7280' }}>Individual</div>
-                </div>
+        {/* ── Usage patterns ────────────────────────────────────────────── */}
+        <Section label="Usage patterns">
+          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+            <Card pad="20px 24px">
+              <CardHead
+                title="Bookings by status"
+                sub={`${totalBookings.toLocaleString()} bookings · Last 30 days`}
+                right={<FilterButton value="Last 30 days" />}
+              />
+              <div style={{ display:'flex', height:12, borderRadius:9999, overflow:'hidden', gap:2, margin:'4px 0 20px' }}>
+                {BOOKING_STATUS.map(b => <div key={b.name} title={`${b.name} ${b.pct}%`} style={{ flex:`${b.pct} 0 0`, minWidth:6, background:b.color }} />)}
               </div>
-              <div style={{ width:'100%', padding:'8px 16px', borderRadius:8, backgroundColor:'#F9FAFB', border:'1px solid #F3F4F6', textAlign:'center' }}>
-                <span style={{ fontSize:13, color:'#6B7280' }}>Avg group size: </span>
-                <span style={{ fontSize:13, fontWeight:600, color:'#111827' }}>2.8 people per reservation</span>
-              </div>
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px 16px', width:'100%' }}>
-                {GATHERING_TYPES.map(g => (
-                  <div key={g.name} style={{ display:'flex', alignItems:'center', gap:7 }}>
-                    <div style={{ width:10, height:10, borderRadius:'50%', backgroundColor:g.color, flexShrink:0 }} />
-                    <span style={{ fontSize:12, color:'#374151' }}>{g.name} <strong>{g.value}%</strong></span>
+              <div style={{ display:'flex', flexDirection:'column' }}>
+                {BOOKING_STATUS.map((b, i) => (
+                  <div key={b.name} style={{ display:'grid', gridTemplateColumns:'1fr 80px 64px 56px', alignItems:'center', gap:8, padding:'10px 0', borderTop: i ? `1px solid ${T.hairline}` : 'none', fontSize:13, ...NUM }}>
+                    <span style={{ display:'flex', alignItems:'center', gap:8, color:T.text }}>
+                      <span style={{ width:8, height:8, borderRadius:9999, background:b.color }} />{b.name}
+                    </span>
+                    <span style={{ textAlign:'right', color:T.muted }}>{b.value.toLocaleString()}</span>
+                    <span style={{ textAlign:'right', fontWeight:600, color:T.heading }}>{b.pct}%</span>
+                    <span style={{ textAlign:'right', fontSize:12, fontWeight:600, color: b.trend > 0 ? T.tint.green[2] : T.tint.red[2] }}>{b.trend > 0 ? '+' : ''}{b.trend}%</span>
                   </div>
                 ))}
               </div>
-            </div>
-          </IconCard>
-        </div>
+            </Card>
 
-        {/* ── Related Tools ───────────────────────────────────────────────── */}
-        <SCard style={{ padding:'20px 24px' }}>
-          <div style={{ fontSize:13, fontWeight:600, color:'#6B7280', marginBottom:14, textTransform:'uppercase', letterSpacing:'0.06em' }}>Related Tools</div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:12 }}>
-            {[
-              { icon:<TrendingUp style={{ width:16, height:16, color:C.primary }} />,  iconBg:'#E3F2FD', title:'Scenario Planner',  desc:'Model future portfolio configurations by business unit.' },
-              { icon:<Building2  style={{ width:16, height:16, color:'#059669' }} />,  iconBg:'#E8F5E8', title:'License Admin',      desc:'Manage licenses, renewals, and compliance in one place.' },
-              { icon:<Database   style={{ width:16, height:16, color:C.amber   }} />,  iconBg:'#FFF3E0', title:'Data API',           desc:'Export workplace usage and spend data into your own systems.' },
-            ].map(({ icon, iconBg, title, desc }) => (
-              <div key={title} style={{ display:'flex', alignItems:'flex-start', gap:12, padding:'14px 16px', borderRadius:10, border:'1px solid #E5E7EB', cursor:'pointer', transition:'box-shadow 150ms' }}
-                onMouseEnter={e => (e.currentTarget.style.boxShadow='0 2px 8px rgba(0,0,0,0.07)')}
-                onMouseLeave={e => (e.currentTarget.style.boxShadow='none')}
-              >
-                <div style={{ width:30, height:30, borderRadius:7, backgroundColor:iconBg, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>{icon}</div>
-                <div style={{ flex:1 }}>
-                  <div style={{ fontSize:13, fontWeight:600, color:'#111827', marginBottom:3 }}>{title}</div>
-                  <div style={{ fontSize:12, color:'#6B7280', lineHeight:1.5 }}>{desc}</div>
+            <Card pad="20px 24px">
+              <CardHead
+                title="Weekly usage"
+                sub="Peak day Tuesday (9,100) · Last 30 days"
+                right={<FilterButton value="Last 30 days" />}
+              />
+              <ResponsiveContainer width="100%" height={170}>
+                <BarChart data={WEEKLY_USAGE} margin={{ top:4, right:4, left:0, bottom:0 }}>
+                  <CartesianGrid vertical={false} stroke={T.hairline} />
+                  <XAxis dataKey="day" tick={axisTick} axisLine={false} tickLine={false} />
+                  <YAxis tick={axisTick} axisLine={false} tickLine={false} width={36} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
+                  <Tooltip formatter={(val: number) => [fmtK(val), 'Bookings']} contentStyle={tooltipStyle} cursor={{ fill:T.page }} />
+                  <ReferenceLine y={WEEKLY_AVG} stroke={T.disabled} strokeDasharray="4 3" />
+                  <Bar dataKey="bookings" radius={[6,6,0,0]} maxBarSize={56}>
+                    {WEEKLY_USAGE.map(d => <Cell key={d.day} fill={d.day === 'Tue' ? T.ls500 : T.ls200} />)}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap:8, marginTop:12, paddingTop:12, borderTop:`1px solid ${T.hairline}`, textAlign:'center' }}>
+                {WEEKLY_USAGE.map(d => (
+                  <div key={d.day}>
+                    <div style={{ fontSize:12, color:T.muted }}>{d.day}</div>
+                    <div style={{ fontSize:12, fontWeight:600, color: d.trend > 0 ? T.tint.green[2] : T.tint.red[2], ...NUM }}>{d.trend > 0 ? '+' : ''}{d.trend}%</div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card pad="20px 24px">
+              <CardHead title="Space type usage" sub="Reservations by space type · Past 90 days" />
+              <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
+                {SPACE_TYPES.map(s => (
+                  <div key={s.type}>
+                    <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6, fontSize:13 }}>
+                      <span style={{ color:T.text, fontWeight:500 }}>{s.type}</span>
+                      <span style={{ color:T.muted, ...NUM }}>{s.bookings} bookings · <b style={{ color:T.heading, fontWeight:600 }}>{s.pct}%</b></span>
+                    </div>
+                    <Progress pct={s.pct / 0.38} color={s.color} />
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            <Card pad="20px 24px">
+              <CardHead title="Gathering type" sub="Share of reservations by group size · Past 90 days" right={<Badge tone="blue">Avg 2.8 people</Badge>} />
+              <div style={{ display:'flex', alignItems:'center', gap:24 }}>
+                <div style={{ position:'relative', width:170, height:170, flexShrink:0 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie data={GATHERING_TYPES} dataKey="value" cx="50%" cy="50%" innerRadius={56} outerRadius={80} paddingAngle={2} startAngle={90} endAngle={-270} stroke="none">
+                        {GATHERING_TYPES.map((g, i) => <Cell key={i} fill={g.color} />)}
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div style={{ position:'absolute', inset:0, display:'grid', placeItems:'center', textAlign:'center', pointerEvents:'none' }}>
+                    <div>
+                      <div style={{ fontSize:22, fontWeight:700, color:T.heading }}>58%</div>
+                      <div style={{ fontSize:11, color:T.muted }}>Individual</div>
+                    </div>
+                  </div>
                 </div>
+                <div style={{ display:'flex', flexDirection:'column', gap:12, flex:1 }}>
+                  {GATHERING_TYPES.map(g => (
+                    <div key={g.name} style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8, fontSize:13 }}>
+                      <span style={{ display:'flex', alignItems:'center', gap:8, color:T.text }}>
+                        <span style={{ width:8, height:8, borderRadius:9999, background:g.color }} />{g.name}
+                      </span>
+                      <b style={{ fontWeight:600, color:T.heading, ...NUM }}>{g.value}%</b>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          </div>
+        </Section>
+
+        {/* ── Related tools ─────────────────────────────────────────────── */}
+        <Section label="Related tools">
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:16 }}>
+            {[
+              { icon:<TrendingUp size={16} />, tone:'blue' as const,   title:'Scenario Modeler', desc:'Model future portfolio configurations by business unit.' },
+              { icon:<Building2 size={16} />,  tone:'green' as const,  title:'License Tracker',  desc:'Every lease and license, and every decision date, in one place.' },
+              { icon:<Database size={16} />,   tone:'purple' as const, title:'Data API',         desc:'Export workplace usage and spend data into your own systems.' },
+            ].map(({ icon, tone, title, desc }) => (
+              <div key={title} style={{ display:'flex', alignItems:'flex-start', gap:14, padding:'18px 20px', borderRadius:16, background:'#fff', border:`1px solid ${T.border}`, boxShadow:T.shadowCard, cursor:'pointer', transition:'border-color 150ms' }}
+                onMouseEnter={e => (e.currentTarget.style.borderColor=T.ls200)}
+                onMouseLeave={e => (e.currentTarget.style.borderColor=T.border)}
+              >
+                <IconTile tone={tone}>{icon}</IconTile>
+                <div style={{ flex:1 }}>
+                  <div style={{ fontSize:14, fontWeight:600, color:T.heading, marginBottom:3 }}>{title}</div>
+                  <div style={{ fontSize:13, color:T.muted, lineHeight:1.5 }}>{desc}</div>
+                </div>
+                <ArrowRight size={16} color={T.disabled} />
               </div>
             ))}
           </div>
-        </SCard>
+        </Section>
 
       </div>
     </div>

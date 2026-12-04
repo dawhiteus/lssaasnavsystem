@@ -91,15 +91,15 @@ const S = {
 
 function Card({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden" style={{ marginBottom: 20 }}>
+    <div className="ls-card overflow-hidden" style={{ marginBottom: 20 }}>
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '13px 20px', borderBottom: '1px solid #E5E7EB', backgroundColor: '#FAFBFC',
+        padding: '18px 24px 0', backgroundColor: '#fff',
       }}>
-        <span style={{ fontSize: 14, fontWeight: 600, color: '#005B94', fontFamily: 'Inter, sans-serif' }}>{title}</span>
+        <span style={{ fontSize: 16, fontWeight: 600, color: '#1f2937', fontFamily: 'Inter, sans-serif' }}>{title}</span>
         {action}
       </div>
-      <div style={{ padding: 20 }}>{children}</div>
+      <div style={{ padding: '16px 24px 24px' }}>{children}</div>
     </div>
   );
 }
@@ -754,8 +754,10 @@ export function WorkplaceSetup({ onAIAssistantOpen, isAIDrawerOpen }: WorkplaceS
   const [tab, setTab] = useState<SetupSection>('general');
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page, #F9FAFB)' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f8f9fa' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Workplace Manager"]} maxWidth={1080}
         icon={<Settings className="h-6 w-6" />}
         title="Setup"
         subtitle="Manage account details, admins, enrollment, and integrations."
@@ -763,19 +765,19 @@ export function WorkplaceSetup({ onAIAssistantOpen, isAIDrawerOpen }: WorkplaceS
         isAIDrawerOpen={isAIDrawerOpen}
         hideAIButton
       />
-      <div style={{ padding: 24, maxWidth: 1080, margin: '0 auto' }}>
+      <div style={{ padding: '16px 32px 48px', maxWidth: 1080, margin: '0 auto' }}>
         {/* Tab bar */}
-        <div className="rounded-2xl border border-gray-200 bg-white" style={{ display: 'flex', gap: 4, padding: '6px 10px', marginBottom: 20 }}>
+        <div style={{ display: 'flex', gap: 4, borderBottom: '1px solid #e5e7eb', marginBottom: 24 }}>
           {TABS.map(t => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
               style={{
-                padding: '9px 16px', border: 'none', background: 'none', cursor: 'pointer',
+                border: 'none', background: 'none', cursor: 'pointer',
                 fontSize: 14, fontFamily: 'Inter, sans-serif',
                 fontWeight: tab === t.id ? 600 : 400,
                 color: tab === t.id ? '#005B94' : '#6B7280',
-                borderBottom: tab === t.id ? '2px solid #005B94' : '2px solid transparent',
+                borderBottom: tab === t.id ? '2px solid #005B94' : '2px solid transparent', marginBottom: -1, padding: '10px 4px', marginRight: 20,
               }}
             >
               {t.label}

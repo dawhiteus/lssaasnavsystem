@@ -380,8 +380,10 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page, #F9FAFB)' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f8f9fa' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Workplace Manager"]}
         icon={<Users className="h-6 w-6" />}
         title="Teams"
         subtitle="Manage team membership, permissions, budgets, and communication settings."
@@ -390,10 +392,10 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
         hideAIButton
       />
 
-      <div style={{ padding: '24px', maxWidth: 1280, margin: '0 auto', display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+      <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto', display: 'flex', gap: 20, alignItems: 'flex-start' }}>
 
         {/* ── Left: Team list ──────────────────────────────────────────────── */}
-        <div className="rounded-2xl border border-gray-200 bg-white" style={{ width: 236, flexShrink: 0 }}>
+        <div className="ls-card" style={{ width: 236, flexShrink: 0 }}>
           <div style={{ padding: '14px 14px 10px' }}>
             <div style={{ position: 'relative' }}>
               <Search className="h-4 w-4" style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF', pointerEvents: 'none' }} />
@@ -442,7 +444,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
 
         {/* ── Right: Team detail ───────────────────────────────────────────── */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+          <div className="ls-card overflow-hidden">
 
             {/* Tab bar */}
             <div style={{ borderBottom: '1px solid #E5E7EB', padding: '0 20px', display: 'flex', gap: 2 }}>
@@ -548,7 +550,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
               {/* ── General ──────────────────────────────────────────── */}
               {activeTab === 'general' && (
                 <div style={{ maxWidth: 580 }} className="space-y-5">
-                  <div className="rounded-xl border border-gray-200 p-5 space-y-4">
+                  <div className="ls-subcard p-5 space-y-4">
                     <p style={S.sectionTitle}>General</p>
                     <FormRow label="Name">
                       <input value={genName} onChange={e => setGenName(e.target.value)} style={S.input} />
@@ -602,7 +604,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                 <div className="space-y-4">
 
                   {/* Location Permissions */}
-                  <div className="rounded-xl border border-gray-200 p-5">
+                  <div className="ls-subcard p-5">
                     <p style={S.sectionTitle}>Location Permissions</p>
                     <p style={{ fontSize: 13, color: '#6B7280', fontFamily: 'Inter, sans-serif', margin: '8px 0 16px', lineHeight: 1.5 }}>
                       Give your team access to workspace locations in the LiquidSpace Marketplace. Choose Limited to curate by space type, or choose None to only make HQ and Preferred Locations visible.
@@ -668,7 +670,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                   </div>
 
                   {/* Budget Limits */}
-                  <div className="rounded-xl border border-gray-200 p-5">
+                  <div className="ls-subcard p-5">
                     <p style={S.sectionTitle}>Budget Limits</p>
                     <div style={{ marginTop: 16 }} className="space-y-3">
                       <BudgetSection title="Hourly / Daily Budget Settings" open={budgetOpen.hourly} onToggle={() => setBudgetOpen(b => ({ ...b, hourly: !b.hourly }))}>
@@ -694,7 +696,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                   </div>
 
                   {/* Booking Details */}
-                  <div className="rounded-xl border border-gray-200 p-5">
+                  <div className="ls-subcard p-5">
                     <p style={S.sectionTitle}>Booking Details</p>
                     <div style={{ marginTop: 14 }}>
                       <ToggleRow label="Require Reason for Booking" checked={requireReason} onChange={setRequireReason} />
@@ -703,7 +705,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
                   </div>
 
                   {/* Payment Methods */}
-                  <div className="rounded-xl border border-gray-200 p-5">
+                  <div className="ls-subcard p-5">
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
                       <p style={S.sectionTitle}>Payment Methods</p>
                       <button onClick={() => setModal('payment-choose')} style={S.btnPrimary}>
@@ -736,7 +738,7 @@ export function WorkplaceTeams({ onAIAssistantOpen = () => {}, isAIDrawerOpen = 
               {/* ── Communications ────────────────────────────────────── */}
               {activeTab === 'communications' && (
                 <div>
-                  <div className="rounded-xl border border-gray-200 p-5">
+                  <div className="ls-subcard p-5">
                     <p style={S.sectionTitle}>Banner & Popup</p>
                     <div style={{ marginTop: 14 }}>
                       <ToggleRow

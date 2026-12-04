@@ -96,15 +96,15 @@ const S = {
 };
 
 function pill(status: string) {
-  const map: Record<string, { bg: string; color: string }> = {
-    Future:    { bg: '#06B6D4', color: '#fff' },
-    Active:    { bg: '#1E3A5F', color: '#fff' },
-    Completed: { bg: '#16A34A', color: '#fff' },
-    Cancelled: { bg: '#9CA3AF', color: '#fff' },
+  const map: Record<string, { bg: string; bd: string; color: string }> = {
+    Future:    { bg: '#e6f1f8', bd: '#cce3f1', color: '#004d7d' },
+    Active:    { bg: '#f5f3ff', bd: '#ddd6fe', color: '#6d28d9' },
+    Completed: { bg: '#f0fdf4', bd: '#bbf7d0', color: '#15803d' },
+    Cancelled: { bg: '#f8fafc', bd: '#e2e8f0', color: '#475569' },
   };
-  const s = map[status] ?? { bg: '#E5E7EB', color: '#374151' };
+  const s = map[status] ?? { bg: '#f8fafc', bd: '#e2e8f0', color: '#475569' };
   return (
-    <span style={{ display:'inline-block', padding:'3px 12px', borderRadius:20, fontSize:11, fontWeight:700, fontFamily:'Inter,sans-serif', backgroundColor:s.bg, color:s.color, letterSpacing:'0.02em' }}>
+    <span style={{ display:'inline-block', padding:'1px 8px', borderRadius:9999, fontSize:11, fontWeight:600, fontFamily:'Inter,sans-serif', backgroundColor:s.bg, border:`1px solid ${s.bd}`, color:s.color }}>
       {status}
     </span>
   );
@@ -150,8 +150,8 @@ function HeaderDropdown({ value, options, onChange, icon }: { value: string; opt
   }, [open]);
   return (
     <div ref={ref} style={{ position:'relative' }}>
-      <button onClick={() => setOpen(o => !o)} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 14px', borderRadius:8, border:'1px solid rgba(255,255,255,0.5)', backgroundColor:'rgba(255,255,255,0.12)', color:'#fff', fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:500, cursor:'pointer', backdropFilter:'blur(4px)' }}>
-        {icon}{value}<ChevronDown className="h-3.5 w-3.5" style={{ opacity:0.8 }} />
+      <button onClick={() => setOpen(o => !o)} style={{ display:'inline-flex', alignItems:'center', gap:6, height:36, padding:'0 14px', borderRadius:12, border:'1px solid #d1d5db', backgroundColor:'#fff', color:'#374151', fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:600, cursor:'pointer' }}>
+        {icon}{value}<ChevronDown className="h-3.5 w-3.5" style={{ color:'#6b7280' }} />
       </button>
       {open && (
         <div style={{ position:'absolute', right:0, top:'calc(100% + 6px)', zIndex:100, backgroundColor:'#fff', border:'1px solid #E5E7EB', borderRadius:8, boxShadow:'0 8px 24px rgba(0,0,0,0.12)', minWidth:200, overflow:'hidden' }}>
@@ -303,7 +303,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
           {tab === 'profile' && (
             <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
               {/* Status card */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
                   <span style={{ display:'inline-block', padding:'3px 12px', borderRadius:20, backgroundColor:'#DCFCE7', color:'#16A34A', fontSize:12, fontWeight:700, fontFamily:'Inter,sans-serif' }}>Active</span>
                   <button style={{ background:'none', border:'none', cursor:'pointer', color:'#9CA3AF' }}><MoreHorizontal className="h-4 w-4" /></button>
@@ -316,7 +316,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               </div>
 
               {/* Budget card */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <p style={{ fontSize:14, fontWeight:600, color:'#374151', fontFamily:'Inter,sans-serif', marginBottom:2 }}>Spend this month</p>
                 <p style={{ fontSize:13, color:'#6B7280', fontFamily:'Inter,sans-serif', marginBottom:12 }}>13% of budget</p>
                 <a href="#" style={{ fontSize:13, color:'#005B94', fontFamily:'Inter,sans-serif', display:'block', marginBottom:8 }}>Manage</a>
@@ -328,7 +328,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                       </Pie>
                     </PieChart>
                     <div style={{ position:'absolute', left:0, right:0, bottom:0, textAlign:'center' }}>
-                      <div style={{ fontSize:22, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', lineHeight:1 }}>$105</div>
+                      <div style={{ fontSize:22, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', lineHeight:1 }}>$105</div>
                       <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif', marginTop:2 }}>of $800</div>
                     </div>
                   </div>
@@ -336,7 +336,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               </div>
 
               {/* Info card */}
-              <div className="rounded-xl border border-gray-200 p-5" style={{ gridColumn:'1/-1' }}>
+              <div className="ls-subcard p-5" style={{ gridColumn:'1/-1' }}>
                 <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:8 }}>
                   <button style={{ background:'none', border:'none', cursor:'pointer', color:'#9CA3AF' }}><MoreHorizontal className="h-4 w-4" /></button>
                 </div>
@@ -358,13 +358,13 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
           {tab === 'permissions' && (
             <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
               {/* Team */}
-              <div className="rounded-xl border border-gray-200 p-4" style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+              <div className="ls-subcard p-4" style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
                 <span style={{ fontSize:14, fontFamily:'Inter,sans-serif', color:'#374151' }}>Los Angeles Metro Area</span>
                 <button style={{ fontSize:13, color:'#005B94', fontFamily:'Inter,sans-serif', background:'none', border:'none', cursor:'pointer', fontWeight:600 }}>Edit</button>
               </div>
 
               {/* Access */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <p style={{ fontSize:14, fontWeight:600, color:'#374151', fontFamily:'Inter,sans-serif', marginBottom:12 }}>Access to Marketplace</p>
                 <div style={{ display:'inline-flex', borderRadius:8, overflow:'hidden', border:'1px solid #D1D5DB', marginBottom:16 }}>
                   {(['Open','Limited','None'] as AccessMode[]).map((m,i) => (
@@ -396,7 +396,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               </div>
 
               {/* Budget */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <p style={{ fontSize:14, fontWeight:600, color:'#374151', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Configure Budget</p>
                 {[
                   { label:'Hourly/Daily Budget Limits', expanded:hourlyExpanded, toggle:setHourlyExpanded, rows:[['Member Limit (per day)','150'],['Member Limit (per month)','800']] },
@@ -430,7 +430,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               </div>
 
               {/* Payment */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <p style={{ fontSize:13, fontWeight:600, color:'#374151', fontFamily:'Inter,sans-serif', marginBottom:12 }}>Enable Payment Type</p>
                 <Toggle checked={payEnabled} onChange={setPayEnabled} />
                 <br /><button style={{ fontSize:13, color:'#005B94', fontFamily:'Inter,sans-serif', background:'none', border:'none', cursor:'pointer', marginTop:10 }}>Add Payment Method</button>
@@ -445,8 +445,8 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                 { title:'Current Reservations', rows:currentRes },
                 { title:'Past Reservations', rows:pastRes },
               ].map(section => (
-                <div key={section.title} className="rounded-xl border border-gray-200 p-5">
-                  <p style={{ fontSize:15, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', marginBottom:14 }}>{section.title}</p>
+                <div key={section.title} className="ls-subcard p-5">
+                  <p style={{ fontSize:15, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', marginBottom:14 }}>{section.title}</p>
                   {section.rows.map((r, i) => (
                     <div key={i} style={{ display:'flex', alignItems:'center', gap:12, padding:'10px 0', borderBottom:'1px solid #F3F4F6', fontSize:14, fontFamily:'Inter,sans-serif', color:'#374151' }}>
                       <span style={{ minWidth:80 }}>{r.date}</span>
@@ -466,8 +466,8 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               ))}
 
               {/* Events timeline */}
-              <div className="rounded-xl border border-gray-200 p-5">
-                <p style={{ fontSize:15, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Events</p>
+              <div className="ls-subcard p-5">
+                <p style={{ fontSize:15, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif', marginBottom:14 }}>Events</p>
                 {events.map((ev, i) => (
                   <div key={i} style={{ display:'flex', gap:12, alignItems:'flex-start', marginBottom:12 }}>
                     <span style={{ fontSize:12, color:'#9CA3AF', fontFamily:'Inter,sans-serif', minWidth:72, paddingTop:2 }}>{ev.date}</span>
@@ -485,18 +485,18 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
             <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
               <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:16 }}>
                 {/* Reservations */}
-                <div className="rounded-xl border border-gray-200 p-5" style={{ textAlign:'center' }}>
+                <div className="ls-subcard p-5" style={{ textAlign:'center' }}>
                   <p style={{ fontSize:13, color:'#6B7280', fontFamily:'Inter,sans-serif', marginBottom:8 }}>Reservations</p>
                   <div style={{ fontSize:14, color:'#005B94', margin:'8px 0' }}>📅</div>
-                  <div style={{ fontSize:36, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif' }}>4</div>
+                  <div style={{ fontSize:36, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif' }}>4</div>
                   <p style={{ fontSize:12, color:'#6B7280', fontFamily:'Inter,sans-serif', marginTop:4 }}>4 active reservations, 5 total</p>
                 </div>
                 {/* Reviews */}
-                <div className="rounded-xl border border-gray-200 p-5" style={{ textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <div className="ls-subcard p-5" style={{ textAlign:'center', display:'flex', alignItems:'center', justifyContent:'center' }}>
                   <p style={{ fontSize:14, color:'#9CA3AF', fontFamily:'Inter,sans-serif' }}>No Reviews</p>
                 </div>
                 {/* Total Spend */}
-                <div className="rounded-xl border border-gray-200 p-5" style={{ textAlign:'center' }}>
+                <div className="ls-subcard p-5" style={{ textAlign:'center' }}>
                   <p style={{ fontSize:13, color:'#6B7280', fontFamily:'Inter,sans-serif', marginBottom:4 }}>Total Spend</p>
                   <div style={{ display:'flex', justifyContent:'center', alignItems:'center', position:'relative' }}>
                     <PieChart width={120} height={120}>
@@ -506,7 +506,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
                     </PieChart>
                     <div style={{ position:'absolute', textAlign:'center' }}>
                       <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif' }}>June</div>
-                      <div style={{ fontSize:18, fontWeight:700, color:'#111827', fontFamily:'Inter,sans-serif' }}>$105</div>
+                      <div style={{ fontSize:18, fontWeight:700, color:'#1f2937', fontFamily:'Inter,sans-serif' }}>$105</div>
                       <div style={{ fontSize:11, color:'#6B7280', fontFamily:'Inter,sans-serif' }}>13%</div>
                     </div>
                   </div>
@@ -514,7 +514,7 @@ function MemberProfileModal({ name, onClose }: { name: string; onClose: () => vo
               </div>
 
               {/* Map */}
-              <div className="rounded-xl border border-gray-200 p-5">
+              <div className="ls-subcard p-5">
                 <p style={{ fontSize:14, fontWeight:600, color:'#374151', fontFamily:'Inter,sans-serif', marginBottom:12 }}>Reservations in previous 12 months</p>
                 <div style={{ borderRadius:8, overflow:'hidden', height:220 }}>
                   <iframe
@@ -578,7 +578,7 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
           </div>
 
           {/* Info card */}
-          <div className="rounded-xl border border-gray-200 p-5" style={{ marginBottom:16, position:'relative' }}>
+          <div className="ls-subcard p-5" style={{ marginBottom:16, position:'relative' }}>
             <button style={{ position:'absolute', top:14, right:14, background:'none', border:'none', cursor:'pointer', color:'#9CA3AF' }}><MoreHorizontal className="h-4 w-4" /></button>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <tbody>
@@ -600,7 +600,7 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
           </div>
 
           {/* Payment card */}
-          <div className="rounded-xl border border-gray-200 p-5" style={{ marginBottom:16 }}>
+          <div className="ls-subcard p-5" style={{ marginBottom:16 }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <tbody>
                 {[
@@ -617,12 +617,12 @@ function ReservationDetailsModal({ res, onClose }: { res: OnDemandRes; onClose: 
           </div>
 
           {/* Transaction table */}
-          <div className="rounded-xl border border-gray-200" style={{ overflow:'hidden' }}>
+          <div className="ls-subcard" style={{ overflow:'hidden' }}>
             <Table>
               <TableHeader>
                 <TableRow style={{ borderColor:'#E5E7EB' }}>
                   {['Date','Transaction Id','Payment','Amount','Status'].map(h => (
-                    <TableHead key={h} style={{ fontSize:11, fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif' }}>{h}</TableHead>
+                    <TableHead key={h} style={{ fontSize:11, fontWeight:600, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif' }}>{h}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
@@ -668,16 +668,18 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
   );
 
   const CHART_LEGEND = [
-    { label:'Total Spend',           color:'#10B981' },
-    { label:'On-Demand Spend',       color:'#3B82F6' },
-    { label:'Dedicated Spend',       color:'#F59E0B' },
-    { label:'On-Demand Reservations',color:'#3B82F6' },
-    { label:'Dedicated Reservations',color:'#F59E0B' },
+    { label:'Total Spend',           color:'#7c3aed' },
+    { label:'On-Demand Spend',       color:'#002238' },
+    { label:'Dedicated Spend',       color:'#338fc7' },
+    { label:'On-Demand Reservations',color:'#005b94' },
+    { label:'Dedicated Reservations',color:'#99c7e3' },
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor:'var(--surface-page,#F9FAFB)' }}>
+    <div className="min-h-screen" style={{ backgroundColor:'#f8f9fa' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Workplace Manager", "Activity"]}
         icon={<Calendar className="h-7 w-7" />}
         title="Reservations"
         subtitle="Track and report on reservation activity across your teams."
@@ -689,9 +691,13 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
         <HeaderDropdown value={selectedDate} options={DATE_RANGES} onChange={setSelectedDate} icon={<Calendar className="h-3.5 w-3.5" style={{ marginRight:2 }} />} />
       </PageHeader>
 
-      <div style={{ padding:'24px', maxWidth:1280, margin:'0 auto' }}>
+      <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto' }}>
         {/* Chart card */}
-        <div className="rounded-2xl border border-gray-200 bg-white" style={{ padding:24, marginBottom:24 }}>
+        <div className="ls-card" style={{ padding:24, marginBottom:24 }}>
+          <div style={{ marginBottom:16 }}>
+            <div style={{ fontSize:16, fontWeight:600, color:'#1f2937' }}>Reservations and spend</div>
+            <div style={{ fontSize:13, color:'#6b7280', marginTop:2 }}>Monthly reservations by booking type, with spend</div>
+          </div>
           <ResponsiveContainer width="100%" height={240}>
             <ComposedChart data={CHART_DATA} margin={{ top:8, right:60, left:0, bottom:0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
@@ -699,11 +705,11 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
               <YAxis yAxisId="left" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} domain={[0,800]} />
               <YAxis yAxisId="right" orientation="right" tick={{ fontSize:12, fontFamily:'Inter,sans-serif', fill:'#9CA3AF' }} axisLine={false} tickLine={false} domain={[0,80000]} tickFormatter={v => `$${(v/1000).toFixed(0)}k`} />
               <Tooltip content={<ResChartTooltip />} />
-              <Bar yAxisId="left" dataKey="onDemandRes"  name="On-Demand Reservations" stackId="a" fill="#3B82F6" radius={[0,0,0,0]} />
-              <Bar yAxisId="left" dataKey="dedicatedRes" name="Dedicated Reservations" stackId="a" fill="#F59E0B" radius={[3,3,0,0]} />
-              <Line yAxisId="right" type="monotone" dataKey="totalSpend"     name="Total Spend"       stroke="#10B981" strokeWidth={2} dot={{ r:4, fill:'#10B981', strokeWidth:0 }} activeDot={{ r:5 }} />
-              <Line yAxisId="right" type="monotone" dataKey="onDemandSpend"  name="On-Demand Spend"   stroke="#3B82F6" strokeWidth={2} dot={{ r:4, fill:'#3B82F6', strokeWidth:0 }} activeDot={{ r:5 }} />
-              <Line yAxisId="right" type="monotone" dataKey="dedicatedSpend" name="Dedicated Spend"   stroke="#F59E0B" strokeWidth={2} dot={{ r:4, fill:'#F59E0B', strokeWidth:0 }} activeDot={{ r:5 }} />
+              <Bar yAxisId="left" dataKey="onDemandRes"  name="On-Demand Reservations" stackId="a" fill="#005b94" radius={[0,0,0,0]} />
+              <Bar yAxisId="left" dataKey="dedicatedRes" name="Dedicated Reservations" stackId="a" fill="#99c7e3" radius={[3,3,0,0]} />
+              <Line yAxisId="right" type="monotone" dataKey="totalSpend"     name="Total Spend"       stroke="#7c3aed" strokeWidth={2} dot={{ r:4, fill:'#7c3aed', strokeWidth:0 }} activeDot={{ r:5 }} />
+              <Line yAxisId="right" type="monotone" dataKey="onDemandSpend"  name="On-Demand Spend"   stroke="#002238" strokeWidth={2} dot={{ r:4, fill:'#002238', strokeWidth:0 }} activeDot={{ r:5 }} />
+              <Line yAxisId="right" type="monotone" dataKey="dedicatedSpend" name="Dedicated Spend"   stroke="#338fc7" strokeWidth={2} dot={{ r:4, fill:'#338fc7', strokeWidth:0 }} activeDot={{ r:5 }} />
             </ComposedChart>
           </ResponsiveContainer>
           {/* Legend */}
@@ -718,7 +724,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
         </div>
 
         {/* Table card */}
-        <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+        <div className="ls-card overflow-hidden">
           {/* Tabs */}
           <div style={{ borderBottom:'1px solid #E5E7EB', padding:'0 20px', display:'flex', gap:2 }}>
             {(['on-demand','dedicated','reports'] as ResTab[]).map(tab => (
@@ -752,7 +758,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
                   <TableHeader>
                     <TableRow style={{ borderColor:'#E5E7EB' }}>
                       {['Date','Member','Team','Location','Venue','Space','Cost','Status',''].map((h,i) => (
-                        <TableHead key={i} style={{ fontSize:11, fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
+                        <TableHead key={i} style={{ fontSize:11, fontWeight:600, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
                       ))}
                     </TableRow>
                   </TableHeader>
@@ -828,7 +834,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
                     <TableHeader>
                       <TableRow style={{ borderColor:'#E5E7EB' }}>
                         {['Start Date','End Date','Venue','Workspace','Booker','Total Cost','Setup Fee','Deposit','Incidentals','Payment Method','Status',''].map((h,i) => (
-                          <TableHead key={i} style={{ fontSize:11, fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
+                          <TableHead key={i} style={{ fontSize:11, fontWeight:600, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif', whiteSpace:'nowrap' }}>{h}</TableHead>
                         ))}
                       </TableRow>
                     </TableHeader>
@@ -890,7 +896,7 @@ export function WorkplaceReservations({ onAIAssistantOpen = () => {}, isAIDrawer
                   <TableHeader>
                     <TableRow style={{ borderColor:'#E5E7EB' }}>
                       {['Created','Parameters','Status',''].map((h,i) => (
-                        <TableHead key={i} style={{ fontSize:11, fontWeight:700, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif' }}>{h}</TableHead>
+                        <TableHead key={i} style={{ fontSize:11, fontWeight:600, color:'#6B7280', textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:'Inter,sans-serif' }}>{h}</TableHead>
                       ))}
                     </TableRow>
                   </TableHeader>

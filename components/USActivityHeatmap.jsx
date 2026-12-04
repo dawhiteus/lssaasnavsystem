@@ -21,19 +21,19 @@ const METROS = [
 ];
 
 const TIER_COLOR = {
-  "very-high": "#0d2d6e",
-  "high": "#2563eb",
-  "moderate": "#6abeac",
-  "low-moderate": "#f0a840",
-  "low": "#c0bdb8",
+  "very-high": "#003f66",
+  "high": "#005b94",
+  "moderate": "#338fc7",
+  "low-moderate": "#7c3aed",
+  "low": "#9ca3af",
 };
 
 const TIER_ALPHA = {
-  "very-high": 0.18,
-  "high": 0.14,
-  "moderate": 0.12,
-  "low-moderate": 0.10,
-  "low": 0.07,
+  "very-high": 0.10,
+  "high": 0.09,
+  "moderate": 0.08,
+  "low-moderate": 0.07,
+  "low": 0.05,
 };
 
 const LEGEND = [
@@ -51,6 +51,7 @@ function getRadius(spaces) {
 export default function USActivityHeatmap({
   metros = METROS,
   stats = { periodAvg: 77.8, peakValue: 86.4, totalGrowth: 26.1 },
+  showStats = true,
 }) {
   const svgRef = useRef(null);
   const containerRef = useRef(null);
@@ -78,7 +79,7 @@ export default function USActivityHeatmap({
           .data(states.features)
           .join("path")
           .attr("d", path)
-          .attr("fill", "#dde8f0")
+          .attr("fill", "#e5e9ef")
           .attr("stroke", "#fff")
           .attr("stroke-width", 0.8);
 
@@ -113,7 +114,7 @@ export default function USActivityHeatmap({
 
       g.append("circle")
         .attr("cx", x).attr("cy", y)
-        .attr("r", r * 3.5)
+        .attr("r", r * 2.2)
         .attr("fill", col)
         .attr("fill-opacity", alpha)
         .attr("stroke", "none");
@@ -122,9 +123,9 @@ export default function USActivityHeatmap({
         .attr("cx", x).attr("cy", y)
         .attr("r", r)
         .attr("fill", col)
-        .attr("fill-opacity", 0.9)
+        .attr("fill-opacity", 0.85)
         .attr("stroke", "#fff")
-        .attr("stroke-width", 1.5);
+        .attr("stroke-width", 2);
 
       g.on("mousemove", (event) => {
         const svgRect = svgRef.current.getBoundingClientRect();
@@ -145,12 +146,12 @@ export default function USActivityHeatmap({
   };
 
   return (
-    <div style={{ fontFamily: "system-ui, sans-serif" }}>
+    <div style={{ fontFamily: "Inter, sans-serif" }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
         <div>
-          <p style={{ fontWeight: 500, fontSize: 15, margin: "0 0 2px", color: "#111" }}>US Activity Heatmap</p>
-          <p style={{ fontSize: 12, color: "#888", margin: 0 }}>Regional workspace utilization and metro activity across the United States</p>
+          <p style={{ fontWeight: 600, fontSize: 16, margin: "0 0 2px", color: "#1f2937" }}>United States activity</p>
+          <p style={{ fontSize: 13, color: "#6b7280", margin: 0 }}>Regional workspace utilization and metro activity across the United States</p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
           {LEGEND.map(({ tier, label }) => (
@@ -159,7 +160,7 @@ export default function USActivityHeatmap({
               onClick={() => handleLegendClick(tier)}
               style={{
                 display: "flex", alignItems: "center", gap: 5,
-                fontSize: 11, color: activeFilter && activeFilter !== tier ? "#bbb" : "#555",
+                fontSize: 12, color: activeFilter && activeFilter !== tier ? "#d1d5db" : "#374151",
                 background: "none", border: "none", padding: 0, cursor: "pointer",
                 fontFamily: "inherit",
               }}
@@ -172,36 +173,36 @@ export default function USActivityHeatmap({
       </div>
 
       {/* Map */}
-      <div ref={containerRef} style={{ position: "relative", border: "1px solid #e2e8f0", borderRadius: 12, overflow: "hidden", background: "#f0f4f8" }}>
+      <div ref={containerRef} style={{ position: "relative", border: "1px solid #e5e7eb", borderRadius: 12, overflow: "hidden", background: "#f8f9fa" }}>
         {tooltip.visible && tooltip.data && (
           <div style={{
             position: "absolute", left: tooltip.x, top: tooltip.y,
-            background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8,
-            padding: "8px 12px", fontSize: 12, pointerEvents: "none", zIndex: 10,
+            background: "#fff", border: "1px solid #e5e7eb", borderRadius: 12, boxShadow: "0 8px 24px rgba(0,0,0,.08)",
+            padding: "8px 12px", fontSize: 12, color: "#374151", pointerEvents: "none", zIndex: 10,
           }}>
-            <div style={{ fontWeight: 500, marginBottom: 3 }}>{tooltip.data.city}, {tooltip.data.state}</div>
-            <div style={{ color: "#666" }}>Utilization: {tooltip.data.util}%</div>
-            <div style={{ color: "#666" }}>Spaces: {tooltip.data.spaces.toLocaleString()}</div>
+            <div style={{ fontWeight: 600, marginBottom: 3 }}>{tooltip.data.city}, {tooltip.data.state}</div>
+            <div style={{ color: "#6b7280" }}>Utilization: {tooltip.data.util}%</div>
+            <div style={{ color: "#6b7280" }}>Spaces: {tooltip.data.spaces.toLocaleString()}</div>
           </div>
         )}
         <svg ref={svgRef} viewBox="0 0 960 400" style={{ width: "100%", display: "block" }} />
       </div>
 
       {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginTop: 10 }}>
+      {showStats && <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginTop: 12 }}>
         <StatCard label="Period avg" value={`${stats.periodAvg}%`} />
         <StatCard label="Peak value" value={`${stats.peakValue}%`} />
         <StatCard label="Total growth" value={`+${stats.totalGrowth}%`} positive />
-      </div>
+      </div>}
     </div>
   );
 }
 
 function StatCard({ label, value, positive }) {
   return (
-    <div style={{ background: "#f8fafc", borderRadius: 8, padding: "10px 12px" }}>
-      <div style={{ fontSize: 11, color: "#888", marginBottom: 2 }}>{label}</div>
-      <div style={{ fontSize: 18, fontWeight: 500, color: positive ? "#1a7a4a" : "#111" }}>{value}</div>
+    <div style={{ border: "1px solid #e5e7eb", borderRadius: 12, padding: "12px 14px" }}>
+      <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".06em", textTransform: "uppercase", color: "#6b7280", marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 20, fontWeight: 700, color: positive ? "#15803d" : "#1f2937", fontVariantNumeric: "tabular-nums" }}>{value}</div>
     </div>
   );
 }

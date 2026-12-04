@@ -271,8 +271,10 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--surface-page, #F9FAFB)' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f8f9fa' }}>
       <PageHeader
+        variant="light"
+        breadcrumb={["Workplace Manager"]}
         icon={<MapPin className="h-6 w-6" />}
         title="Locations"
         subtitle="Manage the locations your members can access. Curate brands, set preferred locations, and add HQ and Hub locations."
@@ -281,8 +283,8 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
         hideAIButton
       />
 
-      <div style={{ padding: '24px', maxWidth: 1280, margin: '0 auto' }}>
-        <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
+      <div style={{ padding: '16px 32px 48px', maxWidth: 1440, margin: '0 auto' }}>
+        <div className="ls-card overflow-hidden">
 
           {/* Tab bar */}
           <div style={{ borderBottom: '1px solid #E5E7EB', padding: '0 20px', display: 'flex', gap: 2 }}>
@@ -401,7 +403,7 @@ export function WorkplaceLocations({ onAIAssistantOpen = () => {}, isAIDrawerOpe
             {/* ── Brands ───────────────────────────────────────────────── */}
             {activeTab === 'brands' && (
               <div>
-                <div className="rounded-xl border border-gray-200 p-5">
+                <div className="ls-subcard p-5">
                   <p style={{ fontSize: 13, color: '#6B7280', fontFamily: 'Inter, sans-serif', marginBottom: 14 }}>
                     Manage the coworking brands that are discoverable by your team members.
                   </p>
