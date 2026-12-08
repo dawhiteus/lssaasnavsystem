@@ -1,0 +1,48 @@
+/* LiquidSpace Product Guides: shared brand bar, search and footer.
+   Edit here to change branding on every guide at once. */
+.lsb{--lsb-blue:#005b94;--lsb-ink:var(--ink,#0f2a3d);--lsb-soft:var(--soft,#4b5b6b);--lsb-line:var(--line,#e3e8ee);--lsb-bg:var(--bg,#fff);--lsb-panel:var(--panel,#f4f7fa);--lsb-acc:var(--acc,#005b94)}
+.lsb-bar{position:relative;z-index:30;background:var(--lsb-bg);border-bottom:1px solid var(--lsb-line);font:500 14px/1.2 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.lsb-in{max-width:1240px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:14px}
+.lsb-home{display:flex;align-items:center;gap:12px;color:var(--lsb-ink);text-decoration:none;min-width:0}
+.lsb-logo{color:var(--lsb-blue);display:flex}
+.lsb-logo svg{height:24px;width:auto}
+@media (prefers-color-scheme:dark){.lsb-logo{color:#e6eef5}}
+.lsb-div{width:1px;height:22px;background:var(--lsb-line)}
+.lsb-col{font-weight:600;white-space:nowrap}
+.lsb-crumb{color:var(--lsb-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsb-crumb:before{content:"/";margin-right:8px;opacity:.6}
+.lsb-sp{flex:1}
+.lsb-sbtn{display:flex;align-items:center;gap:8px;min-width:240px;padding:8px 10px 8px 12px;border:1px solid var(--lsb-line);border-radius:10px;background:var(--lsb-panel);color:var(--lsb-soft);font:inherit;cursor:pointer;text-align:left}
+.lsb-sbtn:hover{border-color:var(--lsb-acc)}
+.lsb-sbtn span{flex:1}
+.lsb-kbd{font:600 11px/1 ui-monospace,Menlo,monospace;border:1px solid var(--lsb-line);border-radius:5px;padding:3px 6px;background:var(--lsb-bg);color:var(--lsb-soft)}
+.lsb-all{color:var(--lsb-acc);text-decoration:none;font-weight:600;white-space:nowrap}
+.lsb-all:hover{text-decoration:underline}
+.lsb-fab{position:fixed;right:20px;bottom:20px;z-index:40;display:none;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:0;background:var(--lsb-blue);color:#fff;font:600 14px/1 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,40,70,.28);cursor:pointer}
+.lsb-fab.on{display:flex}
+/* search dialog */
+.lsb-ov{position:fixed;inset:0;z-index:100;background:rgba(10,30,45,.45);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 16px}
+.lsb-ov.on{display:flex}
+.lsb-dlg{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--lsb-bg);color:var(--lsb-ink);border-radius:16px;box-shadow:0 24px 60px rgba(0,30,50,.35);overflow:hidden;font:400 15px/1.45 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.lsb-q{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--lsb-line)}
+.lsb-q input{flex:1;border:0;outline:0;background:transparent;color:inherit;font:500 18px/1.3 inherit;font-family:inherit}
+.lsb-x{border:0;background:transparent;color:var(--lsb-soft);font-size:13px;cursor:pointer}
+.lsb-f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-bottom:1px solid var(--lsb-line)}
+.lsb-f button{border:1px solid var(--lsb-line);background:var(--lsb-bg);color:var(--lsb-ink);border-radius:999px;padding:5px 11px;font:500 13px/1 inherit;font-family:inherit;cursor:pointer}
+.lsb-f button[aria-pressed=true]{background:var(--lsb-blue);border-color:var(--lsb-blue);color:#fff}
+.lsb-r{overflow:auto;padding:6px 8px 10px;margin:0;list-style:none}
+.lsb-r li a{display:block;padding:10px 12px;border-radius:10px;color:inherit;text-decoration:none}
+.lsb-r li a:hover,.lsb-r li a[aria-selected=true]{background:var(--lsb-panel)}
+.lsb-r .t{font-weight:600}
+.lsb-r .m{font-size:12px;color:var(--lsb-soft);margin:2px 0 3px}
+.lsb-r .m b{font-weight:600;color:var(--lsb-acc)}
+.lsb-r .x{font-size:13.5px;color:var(--lsb-soft)}
+.lsb-r mark{background:rgba(253,207,133,.55);color:inherit;border-radius:3px;padding:0 1px}
+.lsb-e{padding:22px 16px;color:var(--lsb-soft)}
+.lsb-hint{padding:8px 16px;border-top:1px solid var(--lsb-line);font-size:12px;color:var(--lsb-soft)}
+/* footer */
+.lsb-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--lsb-line);font-size:13px;color:var(--lsb-soft)}
+.lsb-foot .lsb-logo svg{height:16px}
+.lsb-foot a{color:var(--lsb-acc)}
+@media (max-width:760px){.lsb-crumb,.lsb-div,.lsb-all{display:none}.lsb-sbtn{min-width:0}.lsb-sbtn span,.lsb-kbd{display:none}}
+@media print{.lsb-bar,.lsb-fab,.lsb-ov{display:none!important}}

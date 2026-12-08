@@ -1,0 +1,43 @@
+{
+  "brand": {
+    "name": "LiquidSpace",
+    "collection": "Product Guides",
+    "tagline": "Guides to the LiquidSpace workplace platform",
+    "footer": "Screens and figures use sample data for fictional companies.",
+    "asOf": "December 2026"
+  },
+  "guides": [
+    {
+      "key": "tm",
+      "file": "transaction-manager-user-guide.html",
+      "product": "Transaction Manager",
+      "title": "Transaction Manager User Guide",
+      "kind": "User guide",
+      "summary": "Requirements, workflow stages, collections, proposals and deals."
+    },
+    {
+      "key": "la",
+      "file": "license-administrator-user-guide.html",
+      "product": "License Administrator",
+      "title": "License Administrator User Guide",
+      "kind": "User guide",
+      "summary": "Every license, payment record and renewal in one place."
+    },
+    {
+      "key": "ws",
+      "file": "workplace-strategist-user-guide.html",
+      "product": "Workplace Strategist",
+      "title": "Workplace Strategist User Guide",
+      "kind": "User guide",
+      "summary": "Portfolio Compiler, Scenario Modeler and Hub Locator."
+    },
+    {
+      "key": "wsm",
+      "file": "workplace-strategist-methodology.html",
+      "product": "Workplace Strategist",
+      "title": "Workplace Strategist: Data and Methodology",
+      "kind": "Methodology",
+      "summary": "Data sources, data model and how every score and figure is calculated."
+    }
+  ]
+}

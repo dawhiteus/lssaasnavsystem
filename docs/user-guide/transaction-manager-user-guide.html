@@ -97,6 +97,7 @@ dl.defs dd{margin:0;color:var(--soft)}
 .gloss span{color:var(--soft);font-size:15px}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){.cursor{transition:none}.ripple{animation:none;display:none}}
+@media(max-width:1024px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero .lead,.split,.split.flip{grid-template-columns:minmax(0,1fr)}.split.flip>.txt{order:0}.hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}.hot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}}
 /* ── Product replica: always light, values taken from production ── */
@@ -181,6 +182,8 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 .ui .evi{width:30px;height:30px;border-radius:50%;background:#1d4ed8}
 .ui .drop{border:2px dashed #d1d5db;border-radius:12px;padding:30px;text-align:center}
 </style>
+<meta name="ls-guide" content="tm">
+<link rel="stylesheet" href="assets/ls-brand.css">
 </head>
 <body>
 <header class="band hero" id="top">
@@ -566,5 +569,7 @@ document.addEventListener('keydown',e=>{if(!dst.closest('.player').contains(docu
 still();
 }
 </script>
+<script src="assets/search-index.js"></script>
+<script src="assets/ls-brand.js"></script>
 </body>
 </html>
