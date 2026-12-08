@@ -40,6 +40,27 @@
         "cd '/Users/davidwhite/Desktop/Transaction Manager/.claude/worktrees/fervent-dijkstra-37c2f3' && node node_modules/.bin/vite --port 5177"
       ],
       "port": 5177
+    },
+    {
+      "name": "Self-Serve",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/davidwhite/Desktop/Self-Serve Prototype' && node node_modules/.bin/vite --port 5180"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "Product Guides",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "/Users/davidwhite/Desktop/Transaction Manager/docs/user-guide",
+        "--listen",
+        "5181",
+        "--no-clipboard"
+      ],
+      "port": 5181
     }
   ]
 }
