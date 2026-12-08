@@ -55,7 +55,7 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": [
         "serve",
-        "/Users/davidwhite/Desktop/Transaction Manager/docs/user-guide",
+        "/Users/davidwhite/Desktop/liquidspace-product-guides",
         "--listen",
         "5181",
         "--no-clipboard"
