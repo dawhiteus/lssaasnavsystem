@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Strategist: Data and Methodology</title>
+<meta name="description" content="A companion to the Workplace Strategist user guide. Where the data comes from, how it is structured, and how every score, figure and recommendation in Portfolio Compiler, Scenario Modeler and Hub Locator is calculated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Base copied from the Workplace Strategist user guide: band / wrap / sec layout, hero, sticky nav, defs, tip, cmp tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--deep:light-dark(#004a7c,#06263f);--acc:light-dark(#005b94,#6cb4e8);--ok:#2e9d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+h4{font-size:16px;font-weight:700;margin:18px 0 4px}
+p{margin:0 0 12px;max-width:72ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+li{margin-bottom:4px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#004a7c,#005b94 55%,#0a6fae);color:#fff}
+.hero p{color:#dbeaf6;font-size:17px}
+.hero a{color:#fff}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero .facts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fact b{display:inline;margin-right:8px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.fact b{font-size:16px}
+.fact span{font-size:13px;color:#dbeaf6}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:#bcd6ea}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);color:var(--ink)}
+nav.toc a.home{color:var(--acc)}
+nav.toc a:focus-visible{outline:3px solid #6cb4e8;outline-offset:2px}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--panel)}
+.txt{max-width:900px}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 14px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.sec:nth-of-type(even) .chip{background:var(--bg)}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--soft);margin:14px 0;max-width:72ch}
+.partband{background:linear-gradient(160deg,#004a7c,#005b94 60%,#0a6fae);color:#fff;border-bottom:0}
+.partband p{color:#dbeaf6;font-size:17px}
+.partband .kick{color:#9fd0f2}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.tblwrap{overflow-x:auto;margin:8px 0 16px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.cmp th{font-size:13px;color:var(--soft);font-weight:700;white-space:nowrap}
+.cmp td:first-child{font-weight:700}
+.cmp td{color:var(--soft)}
+.cmp td:first-child{color:var(--ink)}
+.cmp td.num,.cmp th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.gloss div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sec:nth-of-type(even) .gloss div{background:var(--bg)}
+.gloss b{display:block}
+.gloss span{color:var(--soft);font-size:15px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+/* ── Methodology additions ── */
+.fx{font:600 15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:12px 16px;margin:10px 0 16px;max-width:900px;overflow-x:auto;white-space:pre-wrap;color:var(--ink)}
+.sec:nth-of-type(even) .fx{background:var(--bg)}
+.fx .c{color:var(--soft);font-weight:400}
+.ifx{font:600 14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.metric{border-top:1px solid var(--line);padding-top:6px;margin-top:26px;scroll-margin-top:72px}
+.metric>h3{margin-top:14px}
+.metric>h3 .ab{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;background:var(--blue);color:#fff;border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:3px}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0 18px;max-width:900px}
+.sec:nth-of-type(odd) .ex{background:var(--panel)}
+.ex h4{margin-top:0}
+.ex ol{margin-bottom:0}
+.ok{color:var(--ok);font-weight:700}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.sw.g{background:#2e9d4a}.sw.a{background:#e0a12a}.sw.r{background:#d64545}
+.toc2{columns:2 18em;column-gap:32px;padding-left:20px;max-width:none}
+.toc2 li{break-inside:avoid}
+@media(max-width:860px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ifx{white-space:normal}dl.defs{grid-template-columns:minmax(0,1fr)}dl.defs dd{margin-bottom:8px}}
+@media print{nav.toc{position:static}.band{padding:18px 0}.hero,.partband{background:#fff;color:#0f2a3d}.hero p,.partband p,.fact span,.hero .note{color:#4b5b6b}.fact{border-color:#e3e8ee}.hero a{color:#005b94}}
+</style>
+</head>
+<body>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <p class="kick" style="color:#9fd0f2;margin-bottom:6px">Companion to the user guide</p>
+        <h1>Workplace Strategist: Data and Methodology</h1>
+        <p style="margin-top:12px">How Workplace Strategist gets its numbers. Where the data comes from, how it fits together, and exactly how each score, figure and recommendation in Portfolio Compiler, Scenario Modeler and Hub Locator is calculated.</p>
+        <p class="note">For how to use the product, see the <a href="workplace-strategist-user-guide.html">Workplace Strategist User Guide</a>. Sample figures use the guide's fictional company, Northwind Analytics.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Rules, not guesses</b><span>Every number comes from fixed formulas over your data</span></div>
+        <div class="fact"><b>Source on every figure</b><span>Each value says where it came from and how sure it is</span></div>
+        <div class="fact"><b>AI writes words only</b><span>Narrative is written from figures already calculated</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a class="home" href="workplace-strategist-user-guide.html">← User guide</a><a href="#read">How to read this</a><a href="#sources">Data sources</a><a href="#schema">Data model</a><a href="#provenance">Provenance and confidence</a><a href="#compiler">Portfolio Compiler</a><a href="#phi">PHI</a><a href="#ecwd">EC/WD</a><a href="#considerations">Considerations</a><a href="#lease-scenarios">Market scenarios</a><a href="#modeler">Scenario Modeler</a><a href="#scenarios">Scenario math</a><a href="#hub">Hub Locator</a><a href="#hvs">HVS</a><a href="#verdict">Verdict</a><a href="#stress-test">Stress test</a><a href="#briefs">AI briefs</a><a href="#examples">Worked examples</a><a href="#limits">Limits</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<!-- ───────────────────────── 1. HOW TO READ ───────────────────────── -->
+<section class="band sec" id="read"><div class="wrap"><div class="txt">
+  <h2>How to read this</h2>
+  <p>Workplace Strategist turns booking records, agreements and the facts you supply into scores, costs and recommendations. This addendum explains each step so that any figure on screen can be traced back to its inputs.</p>
+  <h3>Four principles</h3>
+  <dl class="defs">
+    <dt>Deterministic</dt><dd>Every score, dollar figure, ranking and verdict is calculated by fixed formulas. The same inputs always give the same result. Nothing is sampled or randomised.</dd>
+    <dt>AI writes narrative only</dt><dd>AI writes the plain-language briefs, from figures that have already been calculated. It does not calculate, change or choose any number. See <a href="#briefs">AI-written briefs</a>.</dd>
+    <dt>Provenance on every figure</dt><dd>Each value carries a source (where it came from) and a status (how sure it is). Market rates are always marked as estimates, however much data stands behind them. See <a href="#provenance">Provenance and confidence</a>.</dd>
+    <dt>Unknown is never zero</dt><dd>Missing data is shown as missing ("—", "Seat count not confirmed", "Unable to estimate", "Withheld"), never as 0. Estimates carry a "~" and wider ranges. Assumptions are labelled as assumptions.</dd>
+  </dl>
+  <h3>Conventions in this document</h3>
+  <ul>
+    <li>Formulas are written in plain notation inside a box, for example <code class="ifx">PHI = 0.35 × PAI + 0.40 × PEI + 0.25 × WFI</code>. "round" means round to the nearest whole number; "min" and "max" pick the smaller or larger value.</li>
+    <li>Each metric has an inputs table: the input, where it comes from, and what happens when it is missing.</li>
+    <li>"Not specified" means the product's methodology does not define that detail. Nothing here is invented to fill a gap.</li>
+    <li>Colour bands are the same everywhere: <span class="sw g"></span>green at 70 and above, <span class="sw a"></span>amber from 40 to 69, <span class="sw r"></span>red below 40.</li>
+  </ul>
+</div></div></section>
+
+<!-- ───────────────────────── 2. SOURCES ───────────────────────── -->
+<section class="band sec" id="sources"><div class="wrap"><div class="txt">
+  <h2>Data sources and freshness</h2>
+  <p>Workplace Strategist reads from four kinds of source: LiquidSpace marketplace activity, LiquidSpace marketplace supply, your LiquidSpace account, and what you tell it. Where none of these covers a value, a labelled benchmark or assumption is used.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Source</th><th>What it contains</th><th>Window and freshness</th><th>Status it carries</th></tr></thead>
+    <tbody>
+      <tr><td>Marketplace bookings (Pulse)</td><td>Your people's completed LiquidSpace bookings: where, when, booking type, quantity, price paid, venue and member. Aggregated per market into bookings, total spend, workplace spend, workplace seat-days, venues and active members, plus a daily demand series.</td><td>Completed bookings in the trailing 365 days. Markets with fewer than 3 bookings are left out. May lag up to 24 hours.</td><td>Verified (real transactions)</td></tr>
+      <tr><td>Marketplace supply (listings)</td><td>Asking prices for whole dedicated spaces on LiquidSpace (Private Office, Team Office, Office Suite), per venue, with capacity, currency and location.</td><td>A periodic snapshot of public listings. Converted prices carry the native amount, exchange rate and as-of date. Refresh cadence: not specified.</td><td>Estimated, at any sample size</td></tr>
+      <tr><td>Marketplace realized day-desk prices</td><td>Prices actually paid for Coworking and Open Desk bookings, per desk-day, across all LiquidSpace customers in a market.</td><td>Completed bookings, trailing 365 days.</td><td>Estimated</td></tr>
+      <tr><td>Your LiquidSpace account</td><td>Active dedicated flex licences, including agreements uploaded to License Administrator: operator, seats, monthly cost, start and end, contract type, renewal option.</td><td>Current licences only. A licence that ends drops out; a new one appears on the next compile.</td><td>Verified when its cost is confirmed, otherwise Estimated</td></tr>
+      <tr><td>You provided</td><td>Intake answers (headcount, invited members, work mode, attendance, goals, budget), leases and flex agreements you enter or upload, and edits on Manage data.</td><td>As saved. Uploaded files are not kept, only the rows you confirmed.</td><td>Estimated until you mark a cost Verified</td></tr>
+      <tr><td>Benchmarks and assumptions</td><td>Fixed values used only when no data exists, always labelled (see table below).</td><td>Fixed.</td><td>Assumed / Benchmark</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Workplace bookings versus meeting bookings</h3>
+  <p>Not every booking is evidence that someone needs a desk. Strategist separates the <b>workplace cohort</b> (Coworking, Open Desk, Dedicated Desk, Private Office, Team Office) from meeting, event and training bookings. Workplace spend and workplace seat-days drive hub sizing, hub economics, the Hub Candidate threshold and the realized flex benchmark. Meeting activity is kept as a separate signal about collaboration (see <a href="#hwi-cpi">HWI and CPI</a>). Measured across LiquidSpace's enterprise markets, meeting activity and co-located desk demand are only weakly related, so one is never used to stand in for the other.</p>
+  <h3>Standing benchmarks and assumptions</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Value</th><th>Used for</th><th>When it applies</th></tr></thead>
+    <tbody>
+      <tr><td>220 workdays a year</td><td>Any per-seat cost per day (EC/WD, flex benchmark, Scenario Modeler person-days)</td><td>Always. It is the days one seat can be used: weekdays less holidays and leave.</td></tr>
+      <tr><td>261 weekdays a year</td><td>Hub Locator recurrence (how often a market is in use)</td><td>Always. A market can be used on any weekday, whatever one person's leave.</td></tr>
+      <tr><td>80% utilisation</td><td>Contracted flex seats and flex-hub scenarios, when turning a monthly contract into a cost per seat-day</td><td>Always. No customer-specific utilisation exists yet.</td></tr>
+      <tr><td>$420 per seat per month</td><td>Scenario Modeler hub rate</td><td>Only when no listing evidence exists at city, region or country level. Labelled "modeled assumption".</td></tr>
+      <tr><td>$41 per day</td><td>Scenario Modeler spoke rate</td><td>Only when neither the market nor the country has 30 or more qualifying bookings. Labelled "modeled assumption".</td></tr>
+      <tr><td>$280 / $420 / $650</td><td>Hub Locator stress-test cost curve (P25 / median / P75)</td><td>Only when the market has no listing distribution. Labelled "Modeled default".</td></tr>
+      <tr><td>Venues × 8</td><td>Flex seats in PAI</td><td>Only when no flex agreement or per-market flex seat count is on file. A warning shows under PAI.</td></tr>
+      <tr><td>15% of headcount</td><td>Invited members</td><td>Default in the intake wizard when left blank.</td></tr>
+      <tr><td>32% attendance</td><td>Attendance rate</td><td>Starting value of the intake slider; you set the real figure.</td></tr>
+      <tr><td>1 day a week</td><td>Scenario Modeler peak frequency</td><td>Until you set it. Shown "~ Assumed".</td></tr>
+      <tr><td>+25% demand uplift</td><td>Hub Locator stress test and ERI</td><td>Default slider position. Never part of the verdict or the recommendation card's Net Saving.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What each feature reads</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Feature</th><th>Reads</th><th>Does not read</th></tr></thead>
+    <tbody>
+      <tr><td>Portfolio Compiler</td><td>Your intake and edits; account licences; marketplace bookings per market; listing rates for flex-hub and renewal comparisons.</td><td>Anything from another company.</td></tr>
+      <tr><td>Scenario Modeler</td><td>The figures you enter or that prefill from a lease or licence on file (as of your last compile); listing rates for the hub; realized day-desk prices for the spoke.</td><td>On-demand bookings as an existing workplace. Naming the company does not change any rate.</td></tr>
+      <tr><td>Hub Locator</td><td>Marketplace bookings per market (daily demand, venues, workplace spend); listing rates and supply; booking types and co-presence for hub purpose.</td><td>Your leases and licences, which do not affect a market's viability score.</td></tr>
+      <tr><td>Data &amp; Sources page</td><td>The latest compiled Portfolio Compiler analysis.</td><td>It changes nothing; it explains.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>When no intake exists</h3>
+  <p>If a company has never completed the intake, Portfolio Compiler builds a starting portfolio from its booking data alone. Its data confidence is fixed at 20% ("Significant data gaps") until you add headcount and your leases, because the missing facts are structural, not just unverified.</p>
+</div></div></section>
+
+<!-- ───────────────────────── 3. SCHEMA ───────────────────────── -->
+<section class="band sec" id="schema"><div class="wrap"><div class="txt">
+  <h2>Data model in plain terms</h2>
+  <p>Everything in Workplace Strategist hangs off one company. Its agreements and its booking activity are kept apart, then lined up by location so you can see both side by side.</p>
+  <h3>Entities</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Entity</th><th>What it is</th><th>Key fields</th></tr></thead>
+    <tbody>
+      <tr><td>Company (enterprise)</td><td>The organisation whose portfolio is analysed. Every read and calculation is scoped to exactly one company; no other company's data is ever shown as a fallback.</td><td>Name, headcount, invited members, work mode, days in office, attendance rate, headcount trajectory, industry, HQ region, fiscal year end, monthly real estate budget, evaluation drivers</td></tr>
+      <tr><td>Market</td><td>A canonical place: city plus state or region, plus an explicit country. Names are matched without regard to case or accents, using a short reviewed alias list.</td><td>City, state/region, country</td></tr>
+      <tr><td>Location</td><td>A unique city in your portfolio. Several agreements, or an agreement plus on-demand activity, in one city are one location.</td><td>City; count of agreements and activity in it</td></tr>
+      <tr><td>Lease (Traditional Lease)</td><td>A committed lease you entered or uploaded.</td><td>City, address, structure (direct lease, sublease, coworking), square feet, seats, monthly cost, term start and end, months remaining, contract type, renewal option, cost verified, headcount assigned</td></tr>
+      <tr><td>Flex agreement</td><td>A dedicated flex commitment: Dedicated (External License), Dedicated (LiquidSpace), Managed Space or Virtual Office.</td><td>City, operator, agreement type, space type, seats (or "unknown"), monthly cost and currency, term, via LiquidSpace, cost verified, License Administrator ID when it has one</td></tr>
+      <tr><td>On-demand market aggregate</td><td>Your booking activity in one market over the last 365 days.</td><td>Bookings, total spend, workplace spend, workplace seat-days, venues, active members, monthly breakdown</td></tr>
+      <tr><td>Daily demand</td><td>One row per day with bookings in a market.</td><td>Date, bookings, workplace seat-days, workplace spend</td></tr>
+      <tr><td>Venue</td><td>A place your people booked.</td><td>Name, coordinates, spend, workplace spend, bookings</td></tr>
+      <tr><td>Compile</td><td>A dated snapshot of a compiled portfolio. Used for "change since last compile" and as the Scenario Modeler baseline.</td><td>Date, intake as compiled, scores</td></tr>
+      <tr><td>Scenario baseline and saved scenario</td><td>One location's current (or needed) workplace, and frozen comparisons you save.</td><td>Headcount, capacity, annual cost, average and peak attendance, peak frequency, rates and their sources</td></tr>
+      <tr><td>Hub analysis</td><td>Hub Locator's evaluation of one market. Recalculated each time; stress-test settings you save are kept as named scenarios.</td><td>HVS and sub-scores, required seats, recurrence, economics, verdict, hub purpose</td></tr>
+      <tr><td>Requirement</td><td>A hub sourcing need originated from Hub Locator or Scenario Modeler, saved in Strategist and completed in Transaction Manager.</td><td>REQ ID, company, city, seats, estimated annual value, analysis context (score, verdict, purpose, saving, payback)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How agreements roll up</h3>
+  <ul>
+    <li><b>Location Details</b> shows one row per agreement, plus one On-Demand row per market with bookings. A city with a lease and on-demand activity appears twice: once as the lease, once as market-wide bookings.</li>
+    <li><b>Location type</b> follows the strongest commitment: a city with a lease is a leased location; otherwise a city with a flex agreement is licensed; otherwise it is on-demand.</li>
+    <li><b>Booking activity wins for shared cities</b>, and your agreement data is overlaid on it rather than replacing it. Cities that exist only in your intake are added with no activity.</li>
+    <li><b>Account licences are the base</b> for flex agreements. Your edits to a licence overlay it (the account record is never changed); flex rows you added that LiquidSpace doesn't know about are kept alongside. A licence that is no longer current drops out, even if an old copy was saved.</li>
+    <li><b>Demand and supply are never merged.</b> On-demand bookings never count as committed seats, and licences never count as on-demand demand.</li>
+    <li><b>Totals:</b> committed seats = leased seats + licensed seats. Annual spend = leased + licensed + on-demand. Portfolio capacity adds active on-demand members to committed seats. Virtual Office agreements carry no seats.</li>
+  </ul>
+  <h3>Identifiers</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Row</th><th>How it is identified</th><th>Stability</th></tr></thead>
+    <tbody>
+      <tr><td>Lease</td><td>A lease ID, stamped when the lease is first saved. Before that, an ID derived from its city, region and address.</td><td>Permanent once saved. Editing city, region or address before the first save changes it.</td></tr>
+      <tr><td>Flex licence from License Administrator</td><td>Its License Administrator licence ID.</td><td>Permanent; owned by License Administrator.</td></tr>
+      <tr><td>Flex agreement you added</td><td>City, operator and its order among agreements with the same city and operator.</td><td>Two agreements with the same operator in the same city can swap IDs if their order changes.</td></tr>
+      <tr><td>On-Demand market row</td><td>City and region.</td><td>Stable; one per market.</td></tr>
+    </tbody>
+  </table></div>
+</div></div></section>
+
+<!-- ───────────────────────── 4. PROVENANCE ───────────────────────── -->
+<section class="band sec" id="provenance"><div class="wrap"><div class="txt">
+  <h2>Provenance and confidence</h2>
+  <p>Every figure answers two questions: where did it come from, and how sure is it? A third measure, the score range, says how much the headline score would move if the unconfirmed inputs were wrong.</p>
+  <h3>Source</h3>
+  <dl class="defs">
+    <dt>Market data (Pulse)</dt><dd>LiquidSpace marketplace bookings, rates and venues. Read-only.</dd>
+    <dt>In your LiquidSpace account</dt><dd>Dedicated flex licences and bookings on record. You confirm these rather than edit them.</dd>
+    <dt>You provided</dt><dd>Leases, agreements and answers you entered or uploaded. Editable.</dd>
+    <dt>We estimated</dt><dd>Modeled values, such as a missing cost or term. Your override replaces the estimate.</dd>
+    <dt>We calculated</dt><dd>Scores and economics. Never stored; recalculated from the inputs on every compile.</dd>
+  </dl>
+  <h3>Status tags you will see</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Tag</th><th>Meaning</th><th>Typical examples</th></tr></thead>
+    <tbody>
+      <tr><td>✓ Verified</td><td>Confirmed customer data, or completed booking transactions.</td><td>A lease cost you marked Verified; on-demand spend.</td></tr>
+      <tr><td>✓ Intake / Provided</td><td>A figure you entered. Treated as firm for phrasing, but not independently confirmed.</td><td>Committed seats, headcount assigned, term start; Scenario Modeler inputs.</td></tr>
+      <tr><td>Pulse verified</td><td>Taken directly from your completed bookings.</td><td>On-demand market spend, bookings, members.</td></tr>
+      <tr><td>~ Estimated</td><td>Present but unconfirmed, or inferred from market data. All market rates are Estimated, never Verified.</td><td>An unverified lease cost; a listing-based hub rate.</td></tr>
+      <tr><td>ƒ Derived</td><td>Calculated from other inputs.</td><td>Hub capacity set to average attendance; spoke days a year.</td></tr>
+      <tr><td>~ Assumed</td><td>A default the tool applied.</td><td>Peak frequency of 1 day a week; a defaulted peak attendance.</td></tr>
+      <tr><td>~ Benchmark / modeled assumption</td><td>A fixed fallback value, used because no data exists.</td><td>$420/seat/month hub rate; $41/day spoke rate.</td></tr>
+      <tr><td>? Needs confirmation / Unknown</td><td>Not on file.</td><td>A licence with no seat count.</td></tr>
+      <tr><td>◆ Demo data / ~ Modeled</td><td>Demonstration or modeled behavioural data, not your real bookings.</td><td>Hub purpose on a market without booking-level records.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="metric" id="confidence">
+    <h3><span class="ab">%</span>Data confidence</h3>
+    <p>Data confidence is the share of your portfolio spend that rests on verified figures, lowered further when a structural gap would break a score.</p>
+    <div class="fx">Confidence = round(verified spend ÷ total spend × 100), then apply caps
+<span class="c">verified spend = verified lease costs + verified flex costs + all on-demand booking spend
+total spend    = all lease costs + all flex costs + all on-demand booking spend</span></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Cap</th><th>Applies when</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>Leases have cost but no seat counts, or seat counts but no cost</td><td>PEI cannot be calculated</td></tr>
+        <tr><td>55</td><td>Leases on file but no flex agreements</td><td>PEI's benchmark is less direct</td></tr>
+        <tr><td>60</td><td>Leases on file but no attendance rate</td><td>Cost per occupied day is unknown</td></tr>
+        <tr><td>65</td><td>A licence cost is in a currency with no rate on file</td><td>Spend totals are a floor, not a total</td></tr>
+        <tr><td>70</td><td>No invited members</td><td>WFI activation cannot be measured</td></tr>
+        <tr><td>45</td><td>A licence works out below $50 per seat per month</td><td>Probably a per-seat rate entered as a total; it would distort PEI</td></tr>
+        <tr><td>20 (fixed)</td><td>Portfolio built from booking data alone (no intake)</td><td>Headcount and leases are unknown</td></tr>
+        <tr><td>0</td><td>No spend of any kind on file</td><td>No evidence is not the same as fully verified</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Level</th><th>Score</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>High confidence</td><td>80 and above</td><td>PHI shows its band label (Well positioned / Room to optimize / Priority to address). AI briefs may use firm phrasing for verified values.</td></tr>
+        <tr><td>Medium confidence</td><td>50 to 79</td><td rowspan="2">PHI shows "Early read — add your data to confirm". Briefs use estimated phrasing.</td></tr>
+        <tr><td>Based on estimates</td><td>20 to 49</td></tr>
+        <tr><td>Significant data gaps</td><td>Below 20</td><td>As above, with the most cautious phrasing.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The improvement hint under the confidence figure names the single change with the largest effect, in this order: add seats to leases, add flex agreements, set attendance, add cost to leases, check an implausible licence rate, resolve an unknown currency, add invited members, then verify the largest unverified costs.</p>
+  </div>
+
+  <div class="metric" id="sensitivity">
+    <h3><span class="ab">±</span>Score range (sensitivity)</h3>
+    <p>The range shows how far PHI could move if the unconfirmed inputs were off. It measures sensitivity, not correctness.</p>
+    <div class="fx">Optimistic  = PHI with unverified lease costs × 0.80 and attendance + 10 points
+Pessimistic = PHI with unverified lease costs × 1.20 and attendance − 10 points
+Range = lowest to highest of (PHI, optimistic, pessimistic)
+± = round up ((highest − lowest) ÷ 2)</div>
+    <p>Attendance is varied only when it has not been verified (for example, from badge data). The range is shown only when it is ±3 or more; below that it is noise. With every input verified the range is zero.</p>
+  </div>
+
+  <h3>How verifying changes scores</h3>
+  <ul>
+    <li><b>Marking a cost Verified does not change the cost, so it does not change PHI.</b> It raises data confidence, narrows the ± range, removes the "~" and tightens dollar ranges (unverified ranges are widened by 20% each way).</li>
+    <li>Crossing 80% confidence replaces "Early read" with the band label.</li>
+    <li><b>Correcting a value</b> (a cost, seat count, term or attendance rate) changes the scores that use it on the next recompile.</li>
+    <li>Filling a structural gap (seats, flex agreements, attendance, invited members) both lifts the confidence cap and can turn a withheld or proxy-based score into a measured one.</li>
+  </ul>
+</div></div></section>
+
+<!-- ───────────────────────── 5. PORTFOLIO COMPILER ───────────────────────── -->
+<section class="band partband" id="compiler"><div class="wrap">
+  <p class="kick">Part 1</p>
+  <h2>Portfolio Compiler</h2>
+  <p>Portfolio Compiler scores the whole workplace footprint. It produces the Portfolio Health Index and its three sub-scores, effective cost per work day, a ranked list of planning considerations, and scenarios for each lease, licence and on-demand market.</p>
+</div></section>
+
+<section class="band sec" id="phi"><div class="wrap"><div class="txt">
+  <h2>Portfolio Health Index (PHI)</h2>
+  <p>PHI is a 0–100 summary of how well the portfolio is positioned: how flexible it is, how cost-efficient it is, and how well the workforce uses it. Economics carries the largest weight.</p>
+  <div class="fx">PHI = round(0.35 × PAI + 0.40 × PEI + 0.25 × WFI)
+<span class="c">If PEI is withheld:  PHI = round((0.35 × PAI + 0.25 × WFI) ÷ 0.60)</span></div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Band</th><th>PHI</th><th>Label (high confidence only)</th><th>Sub-score label</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw g"></span>Green</td><td>70 and above</td><td>Well positioned</td><td>Healthy</td></tr>
+      <tr><td><span class="sw a"></span>Amber</td><td>40 to 69</td><td>Room to optimize</td><td>Optimization Needed</td></tr>
+      <tr><td><span class="sw r"></span>Red</td><td>Below 40</td><td>Priority to address</td><td>At Risk</td></tr>
+    </tbody>
+  </table></div>
+  <p>Below high confidence the label is always "Early read — add your data to confirm". PHI is recalculated each time the dashboard loads; the footer's change ("↑ / ↓ since last compile") compares with the previous compile snapshot. Projections at 12 and 36 months re-score the portfolio as if leases ending within that horizon had been released.</p>
+
+  <div class="metric" id="pai">
+    <h3><span class="ab">PAI</span>Portfolio Agility Index (35% of PHI)</h3>
+    <p>PAI measures how much of your capacity can flex: on-demand access scores highest, flex agreements next, long leases lowest, with a small credit for leases that are close to a decision point.</p>
+    <div class="fx">total seats   = leased seats + flex seats + on-demand seats
+agility       = (0.95 × on-demand seats + 0.55 × flex seats + 0.12 × leased seats) ÷ total seats
+average term  = seat-weighted average months remaining across leases
+term bonus    = min(8, max(0, (48 − average term) ÷ 48) × 8 × leased seats ÷ total seats)
+PAI           = round(between 10 and 100 of: agility × 100 + term bonus)</div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+      <tbody>
+        <tr><td>Leased seats</td><td>Your leases</td><td>Counted as 0. "Seat count not confirmed" shows instead of 0.</td></tr>
+        <tr><td>Flex seats</td><td>Flex agreement seats; else flex seats you entered per market; else venues × 8 per market</td><td>The venues × 8 proxy is used and PAI shows a warning: "PAI is estimated using a flex-availability proxy (venues × 8)…"</td></tr>
+        <tr><td>On-demand seats</td><td>Active members per market (people who booked in the last 12 months), summed across markets</td><td>Counted as 0.</td></tr>
+        <tr><td>Months remaining</td><td>Recalculated from each lease's end date at every compile</td><td>A lease with no term gets no term bonus.</td></tr>
+      </tbody>
+    </table></div>
+    <p>With no seats of any kind, PAI is 50. The drill-down also shows, for context only, the share of seats locked for more than 36 months, flex seats ending within 12 months, the seat-weighted average commitment, and lease events within 36 months. These do not enter the score.</p>
+  </div>
+
+  <div class="metric" id="pei">
+    <h3><span class="ab">PEI</span>Portfolio Economics Index (40% of PHI)</h3>
+    <p>PEI compares what an occupied leased desk costs per day with what a flex seat costs per day, and charges the gap in proportion to how much of your spend is leased.</p>
+    <div class="fx">leased EC/WD   = annual leased cost ÷ (Σ seats × 220 × attendance)
+    <span class="c">see EC/WD below</span>
+gap            = leased EC/WD ÷ flex benchmark
+    <span class="c">both in $ per seat-day</span>
+leased share   = annual leased cost ÷ (leased + flex agreement + on-demand spend in cities with no lease)
+penalty        = leased share × max(0, gap − 1) × 14
+PEI            = round(between 10 and 100 of: 88 − penalty)</div>
+    <p><b>Flex benchmark</b>, in dollars per seat-day, from the first source available:</p>
+    <ol>
+      <li><b>Your flex agreements:</b> annual contract cost ÷ (contracted seats × 220 × 0.80). Your own contracts, so the benchmark is Verified.</li>
+      <li><b>Flex contract figures you entered per market:</b> the same calculation.</li>
+      <li><b>Realized marketplace cost:</b> workplace spend ÷ workplace seat-days, in markets where you hold no lease. Meeting, event and training activity is excluded from both sides. Market-derived, so Estimated.</li>
+      <li><b>None:</b> PEI is withheld rather than measured against an invented number.</li>
+    </ol>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Portfolio state</th><th>PEI</th></tr></thead>
+      <tbody>
+        <tr><td>No leased seats and no leased cost</td><td>88, the pure-flex baseline. A real finding: there is no lease to be inefficient about.</td></tr>
+        <tr><td>Leased seats but no leased cost</td><td>Withheld ("—"). PHI uses PAI and WFI only. Confidence capped at 50.</td></tr>
+        <tr><td>Leased cost but no seats, or attendance of zero</td><td>Withheld. Confidence capped at 50 (seats) or 60 (attendance).</td></tr>
+        <tr><td>No flex benchmark available</td><td>Withheld.</td></tr>
+        <tr><td>Everything present</td><td>Calculated. Marked Derived when the benchmark is your own contracts, Estimated when it is market-derived.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+      <tbody>
+        <tr><td>Lease monthly cost</td><td>You provided / Verified</td><td>PEI withheld</td></tr>
+        <tr><td>Lease seats</td><td>You provided</td><td>PEI withheld</td></tr>
+        <tr><td>Attendance rate</td><td>Portfolio rate, or a per-market rate you set</td><td>PEI cannot compute leased efficiency</td></tr>
+        <tr><td>Flex agreement cost and seats</td><td>Account or you provided</td><td>Falls to the realized marketplace benchmark</td></tr>
+        <tr><td>Workplace spend and seat-days</td><td>Marketplace bookings</td><td>PEI withheld if no flex agreements either</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="metric" id="wfi">
+    <h3><span class="ab">WFI</span>Workforce Fit Index (25% of PHI)</h3>
+    <p>WFI measures how well your people are using flexible workspace: how many invited people actually book, and whether your on-demand footprint is wide enough for your headcount.</p>
+    <div class="fx">activation       = active members ÷ invited members
+activation score = min(65, activation × 75)
+expected markets = max(1, headcount ÷ 250)
+coverage score   = min(20, min(1.2, markets with bookings ÷ expected markets) × 20)
+consistency      = 10
+    <span class="c">flat baseline; no data feeds it yet</span>
+WFI              = round(between 10 and 100 of: activation score + coverage score + consistency)</div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+      <tbody>
+        <tr><td>Invited members</td><td>You provided (defaults to 15% of headcount in the wizard)</td><td>Activation score is 0; confidence capped at 70</td></tr>
+        <tr><td>Active members</td><td>Members with at least one booking in the last 12 months, summed per market (someone who books in two cities counts twice)</td><td>Activation score is 0</td></tr>
+        <tr><td>Headcount</td><td>You provided</td><td>Expected markets defaults to 1</td></tr>
+        <tr><td>Markets with bookings</td><td>Marketplace bookings (markets with at least 3)</td><td>Coverage score is 0</td></tr>
+      </tbody>
+    </table></div>
+    <p>Because activation is capped at 65, coverage at 20 and consistency is 10, WFI cannot exceed 95. At a given activation rate the most WFI can reach is activation × 75 + 30.</p>
+  </div>
+</div></div></section>
+
+<section class="band sec" id="ecwd"><div class="wrap"><div class="txt">
+  <h2>Effective cost per work day (EC/WD)</h2>
+  <p>EC/WD is what one attended desk-day really costs once empty seats are counted. It is the main way Strategist compares leases, flex agreements and on-demand use on one footing.</p>
+  <div class="fx">Leased EC/WD   = annual leased cost ÷ (seats × 220 × attendance rate)
+    <span class="c">per occupied seat-day</span>
+Flex EC/WD     = flex benchmark (see PEI)
+    <span class="c">per seat-day</span>
+On-demand      = on-demand spend ÷ bookings
+    <span class="c">per booking, shown separately</span>
+EC/WD gap      = leased EC/WD ÷ flex EC/WD, to one decimal</div>
+  <h3>How attendance is used</h3>
+  <ul>
+    <li>Attendance is the share of assigned people in the office on a typical day. It turns seats into occupied seat-days for leased EC/WD.</li>
+    <li>A per-market attendance rate you set replaces the portfolio rate for that market's leases.</li>
+    <li>The same rate gives implied daily demand in <a href="#right-sizing">right-sizing</a>, and is varied ±10 points in the <a href="#sensitivity">score range</a> when unverified.</li>
+    <li>Flex agreements use an assumed 80% utilisation, not your attendance, because no utilisation data exists for contracted flex seats. The two sides are both seat-days, but one counts occupied days and the other utilised days.</li>
+  </ul>
+  <h3>Why 220 and not 261</h3>
+  <p>220 is the number of days one seat can be used in a year. Dividing a per-seat cost by 261 weekdays would understate it by about 19%, by charging the seat for days nobody could have used it. 261 is used only in Hub Locator, for how often a market is in use.</p>
+  <h3>The on-demand figure</h3>
+  <p>Cost per booking (total on-demand spend ÷ bookings) appears when there is no leased or flex comparison. It is labelled "per booking" because a booking can cover several people or days, and includes meetings. It is never divided into the EC/WD gap.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+    <tbody>
+      <tr><td>Lease cost and seats</td><td>You provided / Verified</td><td>Leased EC/WD not shown</td></tr>
+      <tr><td>Attendance rate</td><td>You provided (portfolio or per market)</td><td>Leased EC/WD not shown</td></tr>
+      <tr><td>Flex benchmark</td><td>See PEI</td><td>Flex EC/WD and the gap not shown</td></tr>
+    </tbody>
+  </table></div>
+</div></div></section>
+
+<section class="band sec" id="considerations"><div class="wrap"><div class="txt">
+  <h2>Planning considerations</h2>
+  <p>The considerations list is produced by a fixed set of rules. Each rule checks for a condition in your data, and each one that fires is given a priority. The list keeps the highest-priority item of each type, sorted by priority, up to 10.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Consideration</th><th>Fires when</th><th class="num">Priority</th><th>Potential value shown</th></tr></thead>
+    <tbody>
+      <tr><td>Act now — {City} lease event in N months</td><td>A lease has 6 months or less left</td><td class="num">95–100</td><td>Right-sizing headroom</td></tr>
+      <tr><td>Right-size {City} at upcoming lease event</td><td>7 to 18 months left</td><td class="num">75–90</td><td>Right-sizing headroom</td></tr>
+      <tr><td>Evaluate flex conversion for {City}</td><td>7 to 18 months left and EC/WD gap 1.5× or more</td><td class="num">68–78</td><td>The lease's annual cost "if converted"</td></tr>
+      <tr><td>Verify {City} lease cost</td><td>Any lease cost unverified</td><td class="num">60</td><td>None (converts ~ to ✓)</td></tr>
+      <tr><td>Close the N× cost gap</td><td>EC/WD gap 2× or more</td><td class="num">60–75</td><td>Annual run-rate from right-sizing</td></tr>
+      <tr><td>Begin planning for {City} lease event</td><td>19 to 36 months left</td><td class="num">45–60</td><td>Right-sizing headroom</td></tr>
+      <tr><td>Expand platform access</td><td>Under 30% of headcount invited</td><td class="num">50–65</td><td>Employees reachable</td></tr>
+      <tr><td>Consider dedicated hub in {City}</td><td>Top on-demand market with $25K or more a year of workplace spend and no lease or licence there</td><td class="num">30–50</td><td>About 20% of that market's annual spend</td></tr>
+      <tr><td>Activate N invited members</td><td>Under 70% of invited people book</td><td class="num">35–50</td><td>Estimated WFI gain</td></tr>
+      <tr><td>Centralise portfolio governance</td><td>Always</td><td class="num">22 (40 with no leases)</td><td>5–10% of on-demand spend in cities with no lease</td></tr>
+    </tbody>
+  </table></div>
+  <p>Within a range, priority rises with urgency: fewer months left, a bigger gap, lower coverage or activation, or more hub spend.</p>
+  <h3>Potential value</h3>
+  <div class="fx">Right-sizing headroom    = 25% to 35% of total annual leased cost
+    <span class="c">presented as three-year headroom</span>
+  unverified lease cost  → ~20% to 42%, marked "~ … estimated"
+Run-rate from the gap    = 25% to 35% of total annual leased cost at high confidence
+                           ~20% to 40% otherwise</div>
+  <p>These are modeled ranges that size the opportunity, not forecasts of savings. Unverified figures carry "~" and a wider range. The considerations themselves never change a score.</p>
+  <p>Portfolio-level "Recommended next step" cards above the list link to another feature only when a finding justifies it: a lease event within 18 months, a large EC/WD gap or capacity mismatch (Scenario Modeler); an on-demand market at or above $25K a year (Hub Locator); a data gap that blocks a score (License Administrator). A data gap takes precedence over other next steps.</p>
+</div></div></section>
+
+<section class="band sec" id="lease-scenarios"><div class="wrap"><div class="txt">
+  <h2>Market scenarios in Portfolio Compiler</h2>
+  <p>Each location row opens a market page. What it calculates depends on the agreement type: leases get lease-event scenarios and right-sizing, flex licences get renewal scenarios and a rate comparison, on-demand markets get the hub-candidate check.</p>
+
+  <h3>Lease event scenarios</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Scenario</th><th>Seats</th><th>Monthly cost</th><th>EC/WD basis</th></tr></thead>
+    <tbody>
+      <tr><td>Renew (baseline)</td><td>Current seats</td><td>Current cost</td><td>Your attendance rate</td></tr>
+      <tr><td>Right-size to demand (N seats)</td><td>Top of the right-sized range (75% utilisation), when it is below current seats</td><td>Current cost × new seats ÷ current seats</td><td>Your attendance rate</td></tr>
+      <tr><td>Right-size 30% (illustrative)</td><td>Current seats × 0.70, when headcount assigned is unknown</td><td>Current cost × 0.70</td><td>Your attendance rate</td></tr>
+      <tr><td>Convert to flex hub</td><td>Current seats</td><td>Seats × local asking rate for comparable dedicated space</td><td>80% utilisation</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fx">vs current (per year) = (scenario monthly cost − current monthly cost) × 12</div>
+  <p>The flex hub is priced only from local listings of a comparable size (see <a href="#rates">rate resolution</a>). A regional or country average is evidence of price, not of supply in this city, so it is not used here. Without local comparable supply the row reads "Cannot be modelled" or "Not available".</p>
+
+  <div class="metric" id="right-sizing">
+    <h3><span class="ab">RS</span>Right-sizing range and utilisation target</h3>
+    <p>Right-sizing asks how many seats the lease needs if it is sized to the people who actually come in, with room for busier days.</p>
+    <div class="fx">implied daily demand = round(headcount assigned × attendance rate)
+right-sized range    = round(demand ÷ 0.80)  to  round(demand ÷ 0.75)
+<span class="c">If headcount assigned is unknown, committed seats are used in place of headcount.</span></div>
+    <p>Sizing for 75–80% utilisation leaves 20–25% headroom for busier days. The lease-event scenario uses the more conservative end, demand ÷ 0.75. Because the right-sized lease keeps the same cost per seat and the same attendance rate, its EC/WD matches today's: the saving is in fewer seats, not in a cheaper day.</p>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+      <tbody>
+        <tr><td>Headcount assigned</td><td>You provided</td><td>Committed seats used; the scenario becomes "Right-size 30% (illustrative)"</td></tr>
+        <tr><td>Attendance rate</td><td>Per-market rate, else portfolio rate</td><td>No right-sizing figures</td></tr>
+        <tr><td>Committed seats, monthly cost</td><td>You provided</td><td>No scenario</td></tr>
+      </tbody>
+    </table></div>
+    <p>The Decision Timeline marks Today, the notice deadline and term end. The rule for placing the notice deadline is not specified in the methodology. Without an end date the timeline asks for one.</p>
+  </div>
+
+  <div class="metric" id="flex-renewal">
+    <h3><span class="ab">FR</span>Flex renewal scenarios and rate versus market</h3>
+    <p>For a flex licence, Strategist sets out three paths and only raises a flag when market evidence supports it.</p>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Path</th><th>Annual cost</th><th>Badge</th></tr></thead>
+      <tbody>
+        <tr><td>Maintain Current Terms</td><td>Monthly cost × 12</td><td>Never badged</td></tr>
+        <tr><td>Review Pricing</td><td>Annual cost × 0.85. A modeled 15% sensitivity, not an expected outcome or a standard tactic.</td><td>Consider if your rate is more than 10% above the market median; Opportunity if more than 25%</td></tr>
+        <tr><td>Evaluate Alternatives</td><td>Known seats × comparable local market rate × 12</td><td>Consider if the alternative is more than 10% cheaper; Opportunity if more than 25%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="fx">EC/WD (each path) = annual cost ÷ (seats × 220 × 0.80)
+Rate vs market    = your cost per seat per month compared with the market median
+                    for comparable space: within 10% neutral, 10–25% amber, over 25% red</div>
+    <p>If the licence's seat count is unknown, or no comparable local rate exists, Evaluate Alternatives shows "Unable to estimate" rather than a figure. Virtual Office agreements have no seats and no alternative analysis.</p>
+  </div>
+
+  <div class="metric" id="on-demand">
+    <h3><span class="ab">OD</span>On-demand markets</h3>
+    <dl class="defs">
+      <dt>Annual spend, bookings, members</dt><dd>Straight from the last 365 days of completed bookings in that market.</dd>
+      <dt>Hub Candidate threshold</dt><dd>$25,000 a year of <b>workplace</b> spend (desk and office bookings, not meetings). If the data has no workplace breakdown, total spend is used. It is a routing rule that decides which markets are worth opening in Hub Locator, not an economic verdict. Markets that also hold a lease or licence are not listed as hub candidates; that rule is under review.</dd>
+      <dt>Portfolio position</dt><dd>The market's rank by spend among your on-demand markets, and its share of total on-demand spend.</dd>
+      <dt>Cost per booking</dt><dd>Spend ÷ bookings. Includes meetings; per booking, not per seat-day.</dd>
+      <dt>Next action</dt><dd>At or above the threshold: hub viability analysis in Hub Locator. Below it: govern as on-demand and revisit as spend approaches $25K.</dd>
+    </dl>
+  </div>
+
+  <div class="metric" id="exports">
+    <h3><span class="ab">DOC</span>What the Word exports draw on</h3>
+    <p>The five Word documents are built from your saved intake and the compiled analysis. The methodology specifies only the following about their content:</p>
+    <ul>
+      <li><b>Executive Brief (Doc 0)</b> and <b>Portfolio Strategy (Doc 1)</b> include an AI-written narrative. It is given the full scores together with each value's provenance, and its phrasing follows your confidence level (see <a href="#briefs">AI-written briefs</a>).</li>
+      <li>Market briefs inside the documents use the same market-rate resolution and language rules as the on-screen briefs.</li>
+      <li>Sub-scores in the documents use the score-band labels Healthy, Optimization Needed and At Risk.</li>
+      <li>The content and calculations of <b>Commercial Rec. (Doc 2)</b>, <b>Workforce Module (Doc 3)</b> and <b>Carbon &amp; ESG (Doc 4)</b> are not specified in the methodology.</li>
+    </ul>
+  </div>
+</div></div></section>
+
+<!-- ───────────────────────── 6. SCENARIO MODELER ───────────────────────── -->
+<section class="band partband" id="modeler"><div class="wrap">
+  <p class="kick">Part 2</p>
+  <h2>Scenario Modeler</h2>
+  <p>Scenario Modeler compares futures for one location: keep the office, go fully on demand, take a hub sized to attendance, combine a hub with on-demand overflow, or shed part of the lease. Every option is compared on annual cost and on cost per attended employee-day.</p>
+</div></section>
+
+<section class="band sec" id="sm-inputs"><div class="wrap"><div class="txt">
+  <h2>Inputs</h2>
+  <p>The comparison screen shows two rows of parameters: what you told the tool, and what it assumed. Every input carries a source tag.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Input</th><th>Row</th><th>Source</th><th>When missing</th></tr></thead>
+    <tbody>
+      <tr><td>Headcount assigned (or needed)</td><td>You told us</td><td>You, or prefilled from a lease or licence on file</td><td>Required</td></tr>
+      <tr><td>Office capacity</td><td>You told us</td><td>You, or prefilled</td><td>Required for an existing location</td></tr>
+      <tr><td>Current annual cost</td><td>You told us</td><td>You, or prefilled; Verified if the lease cost is verified</td><td>Required for an existing location</td></tr>
+      <tr><td>Average daily attendance</td><td>You told us</td><td>You</td><td>Required. Above headcount, it is clamped to headcount.</td></tr>
+      <tr><td>Peak daily attendance</td><td>You told us</td><td>You</td><td>Defaults to min(headcount, average × 1.5), tagged "(est.)" and ~ Assumed. Below average, the two are swapped.</td></tr>
+      <tr><td>Peak frequency</td><td>You told us</td><td>You (0–5 days a week, half-day steps)</td><td>1 day a week, ~ Assumed</td></tr>
+      <tr><td>Hub rate ($/seat/month)</td><td>We assume</td><td>Listings (see below), or your override</td><td>$420 modeled assumption</td></tr>
+      <tr><td>Spoke rate ($/day)</td><td>We assume</td><td>Realized day-desk prices, or your override</td><td>$41 modeled assumption</td></tr>
+      <tr><td>Peak days a year</td><td>We assume</td><td>220 × peak frequency ÷ 5</td><td>Always calculated</td></tr>
+    </tbody>
+  </table></div>
+  <p>A combination that cannot exist is blocked, not modeled: for example, a peak that cannot occur that often while keeping the stated average. The optional "Headcount in 12–24 months" for a new location is shown but not used in any calculation. Prefill takes the company's lease or Dedicated / monthly flex licence in that city, as of the last compile; on-demand bookings do not count as an existing workplace.</p>
+  <p>Setting <b>RTO days a week</b> on an added scenario replaces average attendance with round(headcount × days ÷ 5) and scales peak in the same proportion, capped at headcount.</p>
+</div></div></section>
+
+<section class="band sec" id="rates"><div class="wrap"><div class="txt">
+  <h2>Rate resolution</h2>
+  <p>The hub rate is what a dedicated seat costs to lease in this market; the spoke rate is what a desk-day actually costs on demand. They are different goods in different units, so they are combined but never blended into one rate.</p>
+  <h3>Hub rate ($ per seat per month)</h3>
+  <div class="fx">Hub rate = median asking price per seat, counting each venue once,
+           over Private Office, Team Office and Office Suite listings
+           sized between half and double the required seats
+    <span class="c">required seats = average attendance</span></div>
+  <ol>
+    <li>This city, at a matched size (½× to 2× the required seats).</li>
+    <li>This city, at a wider size range (¼× to 4×).</li>
+    <li>The state or region.</li>
+    <li>The country, then the country at the wider size range.</li>
+    <li>This city at any size, labelled "all sizes, not size-matched".</li>
+    <li>$420, labelled "modeled assumption".</li>
+  </ol>
+  <p>Each step needs at least 5 venues. Counting each venue once stops a market with many listings per venue from outweighing one with few. Prices in other currencies are converted using LiquidSpace's own exchange data, and the native price and rate are shown. A widening step may widen geography or size; it never silently changes country, product type, currency or the asking-versus-paid basis. Every step is shown on screen ("· market data (N venues)", "· nearest size", "· state avg", "· {country} market data", "· modeled assumption", "· edited").</p>
+  <h3>Spoke rate ($ per day)</h3>
+  <div class="fx">Spoke rate = median price paid per desk-day for completed Coworking and Open Desk bookings
+             (price ÷ quantity booked), last 365 days, all LiquidSpace customers</div>
+  <ol>
+    <li>This market, if it has 30 or more such bookings.</li>
+    <li>The same country, if it has 30 or more.</li>
+    <li>$41, labelled "modeled assumption".</li>
+  </ol>
+  <p>Naming your company does not change the spoke rate. Market rates are tagged ~ Estimated at any sample size; a rate you type is tagged as yours ("· edited").</p>
+</div></div></section>
+
+<section class="band sec" id="scenarios"><div class="wrap"><div class="txt">
+  <h2>Scenario math</h2>
+  <p>Every scenario is costed for one year of 220 workdays. Demand is split into peak days and typical days so that a hub's fixed seats can be tested against busy days.</p>
+  <div class="metric" id="peak" style="border-top:0;margin-top:0;padding-top:0">
+    <h3>Demand model: peak days and peak frequency</h3>
+    <div class="fx">A = average attendance    P = peak attendance    s = peak frequency ÷ 5
+peak days a year        = 220 × s
+typical-day attendance  B = (A − s × P) ÷ (1 − s)
+    <span class="c">keeps the yearly average at A</span>
+annual demand           = 220 × A   person-days
+served at capacity C    = 220 × (s × min(P, C) + (1 − s) × min(B, C))
+overflow above C        = 220 × (s × max(0, P − C) + (1 − s) × max(0, B − C))</div>
+    <p>At a peak frequency of 0 there are no peak days and every day is the average. At 5, every day is a peak day, so peak must equal average.</p>
+  </div>
+  <h3>The five scenario types</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Scenario</th><th>Annual cost</th><th>Served person-days</th></tr></thead>
+    <tbody>
+      <tr><td>Status quo (Renew)</td><td>Today's annual cost (all fixed)</td><td>Served at current capacity. Excess shows as "~N person-days/yr unserved".</td></tr>
+      <tr><td>Full flex / Spoke</td><td>Annual demand × spoke rate (all variable)</td><td>All demand</td></tr>
+      <tr><td>Hub (fixed)</td><td>Hub seats × hub rate × 12 (all fixed). Default size: average attendance, rounded.</td><td>Served at hub capacity. Overflow is shown as unserved and not costed.</td></tr>
+      <tr><td>Hub &amp; Spoke</td><td>Hub cost + overflow person-days × spoke rate</td><td>All demand</td></tr>
+      <tr><td>Restack</td><td>Retained lease cost + supplemental hub + spoke overflow − sublease income</td><td>All demand</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fx">Restack, with reduction r (default 20%) and sublease recovery k (default 50%, an assumption):
+  retained seats   R  = round down(capacity × (1 − r))
+  retained cost       = today's cost × (1 − r)
+  sublease income     = today's cost × r × k
+  supplemental hub C2 = round(0.80 × max(0, A − R))
+    <span class="c">hub/spoke mix fixed at 80%</span>
+  hub cost            = C2 × hub rate × 12
+  spoke cost          = overflow above (R + C2) × spoke rate</div>
+  <p>Restack can show a negative net cost when sublease income is high. That is intended.</p>
+  <h3>The comparison figures on each card</h3>
+  <div class="fx">Cost per attended employee-day = annual cost ÷ served person-days
+Annual run-rate savings        = today's annual cost − scenario annual cost
+Savings %                      = savings ÷ today's annual cost × 100</div>
+  <p>Savings are a yearly run-rate. Moving, fit-out, notice and other transition costs are not modeled, so the figure is never called ROI. A card is "firm" only when every input is Verified or Provided; otherwise it reads "Rates are benchmarks — verify for a firmer number".</p>
+  <p>For a <b>new location</b> (no current office), the defaults are Spoke, Hub and Hub &amp; Spoke, with no status quo and no savings figures.</p>
+
+  <div class="metric" id="ranking">
+    <h3><span class="ab">★</span>Best option and Ready to act</h3>
+    <div class="fx">Among the alternatives (not the status quo):
+  if served person-days differ by more than 5%  → rank by cost per attended employee-day
+  otherwise                                     → rank by dollar savings
+Best-option ring → the leader, if it saves money; otherwise the status quo</div>
+    <p>The 5% rule stops a cheaper option that leaves people without a seat from looking best simply because it serves fewer days.</p>
+    <p><b>Ready to act</b> ("Create sourcing requirement →") appears when all of these hold:</p>
+    <ul>
+      <li>the best-option ring is on a Hub, Hub &amp; Spoke or Restack scenario (so it beats today's cost);</li>
+      <li>its hub and spoke rates come from market data or were entered by you, not the $420 or $41 assumptions;</li>
+      <li>seats and cost are known, and the data is not demonstration data.</li>
+    </ul>
+    <p>When the winning hub rests on an assumed rate instead, the panel offers "Explore hub viability in {City} →" to test demand in Hub Locator first. The requirement carries the hub size (or average attendance) as seats and the leading option's annual cost as the estimated value.</p>
+  </div>
+</div></div></section>
+
+<!-- ───────────────────────── 7. HUB LOCATOR ───────────────────────── -->
+<section class="band partband" id="hub"><div class="wrap">
+  <p class="kick">Part 3</p>
+  <h2>Hub Locator</h2>
+  <p>Hub Locator answers three separate questions for each market, from your people's own bookings: where a hub should go, how big it should be, and whether it would cost less than what you already spend. The viability score describes the market; the verdict comes from economics and recurrence.</p>
+</div></section>
+
+<section class="band sec" id="hvs"><div class="wrap"><div class="txt">
+  <h2>Hub Viability Score (HVS)</h2>
+  <p>HVS is a 0–100 description of how hub-shaped a market's demand is: enough steady demand, in a tight enough area, at a cost that compares well with current spend.</p>
+  <div class="fx">HVS = round(0.40 × DVI + 0.30 × DCI + 0.30 × ERI)</div>
+  <p>Colours follow the standard bands (green 70+, amber 40–69, red below 40), for HVS and for each sub-score. A sub-score below 40 also raises an alert on the market page; so do more than 15 spike days.</p>
+
+  <div class="metric" id="dvi">
+    <h3><span class="ab">DVI</span>Demand Viability (40%)</h3>
+    <p>Is there enough workplace demand, and is it steady rather than spiky?</p>
+    <div class="fx">volume score      = min(50, workplace bookings in the catchment ÷ 200 × 50)
+    <span class="c">full 50 at 200 a year</span>
+consistency score = max(0, 35 − max(0, CV − 0.5) × 20)
+                    <span class="c">CV = standard deviation ÷ mean of daily bookings</span>
+spike penalty     = min(15, spike days × 1.5)
+    <span class="c">spike day = more than 2× the daily average</span>
+DVI               = round(between 0 and 100 of: volume + consistency − spike penalty)</div>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Input</th><th>Source</th><th>When missing</th></tr></thead>
+      <tbody>
+        <tr><td>Workplace bookings</td><td>Desk and office bookings at venues inside the commute radius</td><td>All bookings used, on data with no workplace breakdown</td></tr>
+        <tr><td>Daily bookings series</td><td>Completed bookings by day, last 12 months</td><td>"No demand data available"</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="metric" id="dci">
+    <h3><span class="ab">DCI</span>Demand Concentration (30%)</h3>
+    <p>Is demand geographically tight enough for one hub to serve it?</p>
+    <div class="fx">spread score  = min(50, (100 − top venue's % of spend) × 0.5 + 25)
+venue score   = max(0, 50 − (venues − 1) × 5)
+footprint fit = max(0, 50 − max(0, footprint km − radius miles × 1.609) × 2)
+                <span class="c">footprint = 2 × the furthest venue's distance from the hub point</span>
+DCI           = round(between 0 and 100 of: (spread + venue + footprint fit) ÷ 1.5)</div>
+    <p>Fewer venues and a footprint that fits inside the radius raise DCI. The spread score rewards no single venue dominating spend.</p>
+  </div>
+
+  <div class="metric" id="eri">
+    <h3><span class="ab">ERI</span>Economic Return (30%)</h3>
+    <p>At the stress-test settings, how far would the hub's cost undercut the workplace spend it could replace?</p>
+    <div class="fx">spend         = workplace spend in the catchment × (1 + demand uplift %)
+hub cost      = hub seats × cost per seat × 12
+savings score = max(0, (spend − hub cost) ÷ spend × 80)
+cover score   = min(20, max(0, (spend ÷ 12) ÷ (hub cost ÷ 12) × 10))
+ERI           = round(between 0 and 100 of: savings score + cover score)</div>
+    <p>ERI reflects the stress test as you set it, including the demand uplift. The verdict below does not: it uses observed spend only.</p>
+  </div>
+
+  <h3>Where the hub point goes and how big the hub is</h3>
+  <dl class="defs">
+    <dt>Hub point</dt><dd>The centre of the venues your people booked, weighted by workplace spend. It shows where people already work, not a specific building. On data with no workplace breakdown, total spend is the weight and the description says so.</dd>
+    <dt>Catchment</dt><dd>Venues within the commute radius of the hub point, and their share of spend. No home-address data is used.</dd>
+    <dt>Hub size</dt><dd>Required seats to round up(1.5 × required seats). The upper end is display headroom only; pricing and handoffs use required seats.</dd>
+  </dl>
+</div></div></section>
+
+<section class="band sec" id="verdict"><div class="wrap"><div class="txt">
+  <h2>Recommendation and verdict</h2>
+  <p>The verdict asks two things: would a hub sized to your recurring desk demand cost clearly less than the desk spend it replaces, and is that demand steady enough to commit for 12 months? The composite score does not decide it.</p>
+
+  <div class="metric" id="required-seats" style="border-top:0;margin-top:0;padding-top:0">
+    <h3>1. Required seats</h3>
+    <div class="fx">seat-days on a day = Σ quantity booked across that day's workplace bookings
+required seats     = 90th percentile of daily seat-days, over days with any workplace demand</div>
+    <p>A hub big enough for all but the busiest 10% of active days. A booking for 4 people counts as 4 seat-days. Meeting, event and training bookings are excluded. Two half-day bookings on one day count as two seat-days, because start and end times within the day are not used.</p>
+  </div>
+
+  <div class="metric" id="recurrence">
+    <h3>2. Recurrence</h3>
+    <div class="fx">coverage = days with workplace demand ÷ 261 weekdays
+Sustained     38% or more
+Intermittent  17% to 37%
+Episodic      below 17%</div>
+    <p>The bands are the 75th and 25th percentiles of coverage measured across LiquidSpace enterprise markets that have both demand and priceable supply. They are drawn from the data, not chosen as round numbers.</p>
+  </div>
+
+  <div class="metric" id="economics">
+    <h3>3. Economics</h3>
+    <div class="fx">hub annual cost = required seats × local market rate × 12
+ratio           = hub annual cost ÷ replaceable workplace spend (last 12 months)
+Strong          ratio 50% or less
+Favourable      over 50%, up to 80%
+Marginal        over 80%, up to 100%
+Uneconomic      over 100%
+modeled saving  = replaceable workplace spend − hub annual cost</div>
+    <p>The 80% margin exists because about one market in nine sits within ±10% of break-even. A bare "hub costs less than spend" test would recommend hubs on noise; 80% clears that band. The local rate comes from the same venue-weighted, size-matched listing evidence as Scenario Modeler, and it must be <b>local</b>: a regional or country rate proves a price, not inventory in this market. The demand uplift never enters the verdict.</p>
+  </div>
+
+  <div class="metric" id="matrix">
+    <h3>4. Verdict matrix</h3>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Economics</th><th>Sustained</th><th>Intermittent</th><th>Episodic</th></tr></thead>
+      <tbody>
+        <tr><td>Strong (≤50%)</td><td>STRONG BUY</td><td>MONITOR</td><td>MONITOR</td></tr>
+        <tr><td>Favourable (≤80%)</td><td>BUY</td><td>MONITOR</td><td>MONITOR</td></tr>
+        <tr><td>Marginal (≤100%)</td><td>MONITOR</td><td>MONITOR</td><td>MONITOR</td></tr>
+        <tr><td>Uneconomic (&gt;100%)</td><td>ALTERNATIVE INTERVENTION</td><td>ALTERNATIVE INTERVENTION</td><td>ALTERNATIVE INTERVENTION</td></tr>
+        <tr><td>Cannot be assessed</td><td colspan="3">INSUFFICIENT DATA</td></tr>
+      </tbody>
+    </table></div>
+    <p>Each verdict carries a fixed sentence built from these numbers, for example BUY: "Sustained recurring demand and a modeled annual saving of $N."</p>
+  </div>
+
+  <div class="metric" id="safety-cap">
+    <h3>5. Below-40 safety cap</h3>
+    <p>A STRONG BUY or BUY is lowered to MONITOR if DVI, DCI or ERI is below 40. The narrative then leads with the score-based reading, adds "On the economics alone: …", and names the sub-score that "holds this at Monitor despite the composite". Because DVI, DCI and ERI respond to the stress-test radius, capacity and uplift, moving those sliders can trigger or clear the cap.</p>
+  </div>
+
+  <h3>Insufficient data, Alternative and Monitor are different answers</h3>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Verdict</th><th>What it means</th><th>Triggered by</th></tr></thead>
+    <tbody>
+      <tr><td>INSUFFICIENT DATA</td><td>Hub Locator declines to judge. Evidence is missing; this is not a negative finding.</td><td>No recurring workplace bookings (meeting or event activity only); no capacity-comparable local supply, so the hub cannot be priced; or demonstration data with no workplace/meeting split.</td></tr>
+      <tr><td>ALTERNATIVE INTERVENTION</td><td>The evidence-based "no hub": a hub would cost more than the workplace spend it could replace. A governed on-demand programme is proposed instead.</td><td>Ratio above 100%.</td></tr>
+      <tr><td>MONITOR</td><td>"Not yet": the economics could work but usage is not steady enough, or the saving is too close to call.</td><td>Favourable or strong economics without sustained recurrence; marginal economics; or the safety cap.</td></tr>
+      <tr><td>Not viable</td><td>A reserved label. The current verdict logic does not produce it.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p>A market can show a high composite score next to Insufficient data, because the score describes demand patterns while the verdict needs workplace demand, a workplace/meeting split and local supply to price a hub.</p>
+
+  <div class="metric" id="status">
+    <h3><span class="ab">→</span>Status badges, and why badge and bar can disagree</h3>
+    <div class="tblwrap"><table class="cmp">
+      <thead><tr><th>Verdict</th><th>Market-list badge</th></tr></thead>
+      <tbody>
+        <tr><td>STRONG BUY, BUY</td><td>Hub Ready</td></tr>
+        <tr><td>MONITOR</td><td>Monitoring</td></tr>
+        <tr><td>ALTERNATIVE INTERVENTION</td><td>Alternative</td></tr>
+        <tr><td>INSUFFICIENT DATA</td><td>Insufficient data</td></tr>
+        <tr><td>Not viable (reserved)</td><td>Not viable</td></tr>
+      </tbody>
+    </table></div>
+    <p>The Hub Viability bar is coloured by the HVS composite at 70 and 40. The badge follows the verdict, which uses the economics ratio (50% / 80% / 100%) and recurrence (38% / 17%). They measure different things on different scales, so an 85 bar beside "Insufficient data", or a 55 bar beside "Hub Ready", is expected. The Hub Candidates tile is a third, separate test: $25K a year of workplace spend, used only to route markets for analysis.</p>
+  </div>
+
+  <h3>Economic ROI on the recommendation card</h3>
+  <div class="fx">Baseline spend /yr = replaceable workplace spend (no uplift)
+Hub annual cost    = hub seats × cost per seat × 12
+Net saving /yr     = baseline spend − hub annual cost
+Payback (months)   = hub annual cost ÷ (net saving ÷ 12)
+    <span class="c">"N/A" when there is no saving</span></div>
+  <p>Employees benefited is the number of people who booked in the market in the last 12 months.</p>
+</div></div></section>
+
+<section class="band sec" id="hwi-cpi"><div class="wrap"><div class="txt">
+  <h2>Hub purpose: HWI and CPI</h2>
+  <p>Hub purpose describes how people use space when they come together. It shapes the hub's room mix; it does not change the verdict.</p>
+  <div class="fx">HWI (Hybrid Worktype Index) = collaboration seat-days ÷ all seat-days × 100
+    <span class="c">collaboration = bookings described as meeting, conference, training, event, team or boardroom</span>
+CPI (Co-Presence Index)     = venue-days with 2 or more of your employees ÷ all venue-days × 100</div>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Quadrant</th><th>HWI</th><th>CPI</th><th>Anchor-day capacity factor</th></tr></thead>
+    <tbody>
+      <tr><td>Full Collaboration</td><td>40 or above</td><td>40 or above</td><td>1.35×</td></tr>
+      <tr><td>Latent Collaboration</td><td>40 or above</td><td>Below 40</td><td>1.25×</td></tr>
+      <tr><td>Cultural Anchor</td><td>Below 40</td><td>40 or above</td><td>1.40×</td></tr>
+      <tr><td>Distributed Workforce</td><td>Below 40</td><td>Below 40</td><td>1.20×</td></tr>
+    </tbody>
+  </table></div>
+  <p>HWI labels: 70+ collaboration-dominant, 40–69 mixed, below 40 concentration-dominant. CPI labels: 70+ frequent, 40–69 moderate, below 40 mostly individual visits.</p>
+  <p>A low HWI means people book desks rather than meeting rooms, which is the profile of a market that needs a workplace hub. So Distributed Workforce no longer blocks a BUY; instead the narrative adds that the hub "should be programmed for focused work rather than meetings".</p>
+  <h3>Room mix</h3>
+  <p>A suggested configuration appears only for BUY or STRONG BUY, when hub purpose is known and the mid-point of the hub size range is at least 6 seats. The mid-point is split into private offices, dedicated desks and hot desks in proportions set by quadrant, with 4-person meeting rooms, 8-person rooms from 12 seats, 14-person rooms from 20 seats (Full Collaboration only), and phone booths.</p>
+  <p>Where booking-level records are not available, hub purpose shows "◆ Demo data" or "~ Modeled", or "No Data".</p>
+</div></div></section>
+
+<section class="band sec" id="stress-test"><div class="wrap"><div class="txt">
+  <h2>Stress test</h2>
+  <p>The stress test lets you change the four assumptions a hub depends on and see the scores and the saving respond. It is re-scored about half a second after a slider stops.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>Lever</th><th>Range and default</th><th>What it moves</th></tr></thead>
+    <tbody>
+      <tr><td>Hub capacity</td><td>2–200 seats; default required seats</td><td>Hub cost, ERI, the breakeven line ("✗ breakeven" below required seats)</td></tr>
+      <tr><td>Commute radius</td><td>10–100 miles in steps of 5; default 50</td><td>The catchment: DVI volume, DCI footprint fit, ERI spend. At 50 miles almost every urban venue is inside, so it matters most below about 20.</td></tr>
+      <tr><td>Demand uplift</td><td>0–100%; default +25%</td><td>ERI and the stress-test Net Saving only. Never the verdict or the card's Net Saving.</td></tr>
+      <tr><td>Cost per seat per month</td><td>Slider over the market's listing curve (P10, P25, median, P75, P90); "Modeled default" curve P25 $280 / median $420 / P75 $650 when no listings exist</td><td>Hub cost, ERI and the verdict's economics</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fx">Flex spend (shown)      = replaceable workplace spend
+Hub cost                = capacity × cost per seat × 12
+Stress-test Net Saving  = flex spend × (1 + uplift %) − hub cost
+<span class="c">Caption says "INCLUDING the +N% demand-uplift assumption" above 0%, "on observed demand only" at 0%.
+"uplift-dependent" appears when the saving is positive only because of the uplift.</span></div>
+  <p>Revert restores the market's defaults. Saved stress-test scenarios are named "{City} · N seats · $rate/seat".</p>
+
+  <div class="metric" id="peer">
+    <h3><span class="ab">PB</span>Activity-indexed peer benchmark</h3>
+    <p>The peer panel places your score among other LiquidSpace enterprises in the same metro, scaled by booking activity. It is not a set of independently calculated peer scores.</p>
+    <div class="fx">peer value = min(100, round(peer's bookings ÷ your bookings × your HVS))</div>
+    <p>From those values it shows your percentile, the median and the top-quartile line, anonymised. It needs at least 5 enterprises in the metro; otherwise "Insufficient peer data".</p>
+  </div>
+</div></div></section>
+
+<!-- ───────────────────────── 8. AI BRIEFS ───────────────────────── -->
+<section class="band sec" id="briefs"><div class="wrap"><div class="txt">
+  <h2>AI-written briefs</h2>
+  <p>AI is used to write and to read, never to calculate. Every number it mentions has already been calculated by the rules above and is passed to it with its provenance.</p>
+  <div class="tblwrap"><table class="cmp">
+    <thead><tr><th>AI does</th><th>AI does not</th></tr></thead>
+    <tbody>
+      <tr><td>Writes the Strategic Brief on lease and licence market pages, and the Portfolio Brief on on-demand market pages</td><td>Calculate, round, change or rank any score, cost, saving or verdict</td></tr>
+      <tr><td>Writes the right-sizing narrative from the demand-based seat range</td><td>Choose scenarios or decide which option is best</td></tr>
+      <tr><td>Writes the narrative sections of the Executive Brief and Portfolio Strategy exports</td><td>Invent a market rate where none exists</td></tr>
+      <tr><td>Suggests a column mapping when an uploaded spreadsheet's headers are unclear; you confirm every row before import</td><td>Write anything in Hub Locator or Scenario Modeler, whose text and Key Insights are fixed templates over calculated figures</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Hedging rules</h3>
+  <ul>
+    <li>A value may be called "verified" only if it is tagged Verified in the figures the AI is given.</li>
+    <li>Unverified values must be hedged ("estimated", "approximately") or left out.</li>
+    <li>When a city has no market data, the AI is told so and may not assert, estimate or imply a benchmark rate.</li>
+    <li>The overall tone follows data confidence: firm at high confidence, estimated at medium or estimated confidence, most cautious with significant data gaps.</li>
+    <li>Modeled scenarios are described as options to consider, not instructions. The 15% pricing scenario is never presented as an expected outcome.</li>
+  </ul>
+  <h3>When generation fails</h3>
+  <p>If a brief cannot be generated, a fixed template is shown instead and marked with a "Fallback" chip. The figures around it are unaffected, because they never depended on the AI.</p>
+</div></div></section>
+
+<!-- ───────────────────────── 9. WORKED EXAMPLES ───────────────────────── -->
+<section class="band sec" id="examples"><div class="wrap"><div class="txt">
+  <h2>Worked examples</h2>
+  <p>These walk through Northwind Analytics, the sample company in the user guide, using the inputs shown on its screens. Each result is what the formula produces from those inputs. The guide's screens show these same figures.</p>
+
+  <div class="ex" id="ex-phi">
+    <h4>A. Northwind's Portfolio Health Index</h4>
+    <p><b>Inputs.</b> Leases: Chicago 420 seats at $252,000/month (18 months left), Boston 260 at $171,600 (4 months), Seattle 180 at $117,000 (34 months). Flex agreements: Austin $22,000, London $21,000, Denver $13,200 a month, 94 seats in total (954 committed − 860 leased). Attendance 38%. Headcount 2,400; 720 invited; 410 active bookers; bookings in 7 markets, $150,100 a year of it in cities with no lease.</p>
+    <ol>
+      <li><b>Leased EC/WD</b> = $6,487,200 ÷ (860 × 220 × 0.38 = 71,896) = <b>$90.23</b> per occupied seat-day.</li>
+      <li><b>Flex benchmark</b> = $674,400 ÷ (94 × 220 × 0.80 = 16,544) = <b>$40.76</b> per seat-day (your contracts, Verified).</li>
+      <li><b>Gap</b> = 90.23 ÷ 40.76 = <b>2.2×</b>.</li>
+      <li><b>Leased share</b> = 6,487,200 ÷ (6,487,200 + 674,400 + 150,100) = 0.887.</li>
+      <li><b>PEI</b> = 88 − 0.887 × (2.21 − 1) × 14 = 88 − 15.1 = <b>73</b>.</li>
+      <li><b>PAI</b>: agility = (0.95 × 410 + 0.55 × 94 + 0.12 × 860) ÷ 1,364 = 0.399; average lease term = 17.1 months; term bonus = (48 − 17.1) ÷ 48 × 8 × 860 ÷ 1,364 = 3.2; PAI = round(39.9 + 3.2) = <b>43</b>.</li>
+      <li><b>WFI</b>: activation 410 ÷ 720 = 57% → 42.7; expected markets 2,400 ÷ 250 = 9.6, coverage 7 ÷ 9.6 → 14.6; plus 10; WFI = round(67.3) = <b>67</b>.</li>
+      <li><b>PHI</b> = 0.35 × 43 + 0.40 × 73 + 0.25 × 67 = 15.05 + 29.2 + 16.75 = <b>61</b>. Amber: "Room to optimize" at high confidence.</li>
+      <li><b>Data confidence</b>, if Seattle's cost is the only one not yet verified: total spend $7,348,400 (leases, flex and all on-demand); verified $7,348,400 − $1,404,000 = $5,944,400 → <b>81%</b>, High. No caps apply. Verifying Seattle takes it to 100% without changing PHI. Both 81% and 100% are High, so the qualifier reads "Room to optimize" either way.</li>
+      <li><b>Score range</b>. The attendance rate (38%) is self-reported, so it is varied in both states. Every cost verified: attendance 48% gives leased EC/WD $71.43, PEI 79, PHI 63; attendance 28% gives $122.46, PEI 63, PHI 57. Range 57–63, <b>±3</b>. Seattle also unverified: optimistic (Seattle × 0.80, attendance 48%) gives PEI 80, PHI 64; pessimistic (Seattle × 1.20, attendance 28%) gives PEI 61, PHI 56. Range 56–64, <b>±4</b>.</li>
+      <li><b>Potential values</b>. Total annual leased cost is $6,487,200, so 25–35% is $1.62M–$2.27M: <b>$1.6–2.3M</b> three-year headroom on the Boston, Chicago and Seattle lease-event considerations, and $1.6–2.3M run-rate on the 2.2× gap item (confidence is High). While Seattle's cost is unverified its item widens to ~20–42%: <b>~$1.3–2.7M</b> estimated. The Raleigh hub candidate is about 20% of $68,400: <b>~$14K</b> a year.</li>
+    </ol>
+  </div>
+
+  <div class="ex" id="ex-chicago">
+    <h4>B. The Chicago lease page</h4>
+    <p><b>Inputs.</b> $252,000 a month, 420 committed seats, 520 headcount assigned, 38% attendance, 18 months left. Local asking rate for comparable dedicated space: $610 per seat per month across 14 venues.</p>
+    <ol>
+      <li><b>Annual cost</b> = 252,000 × 12 = $3,024,000.</li>
+      <li><b>EC/WD</b> = 3,024,000 ÷ (420 × 220 × 0.38 = 35,112) = <b>$86/day</b>.</li>
+      <li><b>Implied daily demand</b> = 520 × 0.38 = 197.6 → <b>~198</b>.</li>
+      <li><b>Right-sized range</b> = 198 ÷ 0.80 = 247.5 → 248, to 198 ÷ 0.75 = <b>264</b> seats.</li>
+      <li><b>Right-size to demand (264 seats)</b>: 252,000 × 264 ÷ 420 = <b>$158,400/month</b>; EC/WD = 1,900,800 ÷ (264 × 220 × 0.38) = <b>$86/day</b> (unchanged); vs current = (158,400 − 252,000) × 12 = <b>−$1,123,200 (−$1.1M) a year</b>.</li>
+      <li><b>Convert to flex hub</b>: 420 × $610 = <b>$256,200/month</b>; EC/WD = 3,074,400 ÷ (420 × 220 × 0.80 = 73,920) = <b>$42/day</b>; vs current = (256,200 − 252,000) × 12 = <b>+$50,400 (+$50K) a year</b>.</li>
+    </ol>
+    <p>The flex hub's lower EC/WD comes partly from its assumed 80% utilisation against the lease's 38% attendance; at full size it still costs more per year. A hub sized to attendance is what the Scenario Modeler tests next.</p>
+  </div>
+
+  <div class="ex" id="ex-scenarios">
+    <h4>C. The Chicago scenario comparison</h4>
+    <p><b>Inputs.</b> Headcount 520, capacity 420, annual cost $3,024,000, average 190, peak 300, peak 1 day a week (assumed). Hub rate $610 (14 venues, sized to 190 seats); spoke rate $46/day (1,284 bookings).</p>
+    <ol>
+      <li><b>Demand</b>: s = 1 ÷ 5 = 0.2; peak days = 44; typical day B = (190 − 0.2 × 300) ÷ 0.8 = 162.5; annual demand = 220 × 190 = 41,800 person-days.</li>
+      <li><b>Status quo</b>: $3,024,000; all 41,800 served (300 ≤ 420); $3,024,000 ÷ 41,800 = <b>$72.34</b> per attended day. Utilisation 190 ÷ 420 = 45%.</li>
+      <li><b>Full flex</b>: 41,800 × $46 = <b>$1,922,800</b>; saves $1,101,200 (36%); <b>$46.00</b> per day.</li>
+      <li><b>Hub (190 seats)</b>: 190 × 610 × 12 = <b>$1,390,800</b>; served = 220 × (0.2 × 190 + 0.8 × 162.5) = 36,960; overflow 44 × 110 = 4,840 unserved; saves $1,633,200 (54%); 1,390,800 ÷ 36,960 = <b>$37.63</b>.</li>
+      <li><b>Hub &amp; Spoke</b>: 1,390,800 + 4,840 × 46 = <b>$1,613,440</b>; all 41,800 served; saves $1,410,560 (47%); <b>$38.60</b>.</li>
+      <li><b>Ranking</b>: served days differ by (41,800 − 36,960) ÷ 41,800 = 11.6%, more than 5%, so options rank by cost per attended day. <b>Hub (attendance-sized)</b> leads at $37.63 and saves money, so it takes the best-option ring. Its rates are market data, so Ready to act appears.</li>
+      <li><b>Editing the hub rate to $560</b>: Hub $1,276,800 ($34.55); Hub &amp; Spoke $1,499,440 ($35.87).</li>
+    </ol>
+  </div>
+
+  <div class="ex" id="ex-raleigh">
+    <h4>D. The Raleigh hub</h4>
+    <p><b>Inputs.</b> $68,400 a year of on-demand spend across 512 bookings and 12 venues, of which $54,200 is workplace spend. Required seats (90th-percentile day): 9. Local market rate: $395 per seat per month. Workplace demand is sustained (38% or more of weekdays).</p>
+    <ol>
+      <li><b>Hub Candidate</b>: $54,200 workplace spend ≥ $25,000, so Raleigh is routed for analysis.</li>
+      <li><b>Hub annual cost</b> = 9 × 395 × 12 = <b>$42,660</b>.</li>
+      <li><b>Ratio</b> = 42,660 ÷ 54,200 = <b>78.7%</b>: over 50% and within 80%, so <b>Favourable</b>.</li>
+      <li><b>Verdict</b>: Favourable + Sustained = <b>BUY</b>. "Sustained recurring demand and a modeled annual saving of $11,540."</li>
+      <li><b>Net saving</b> = 54,200 − 42,660 = <b>$11,540 a year</b>.</li>
+      <li><b>Payback</b> = 42,660 ÷ (11,540 ÷ 12 = 961.67) = 44.4 → <b>44 months</b>.</li>
+      <li><b>Hub size</b> = 9 to round up(13.5) = <b>9–14 seats</b>.</li>
+      <li><b>HVS</b> = 0.40 × 78 + 0.30 × 72 + 0.30 × 66 = 31.2 + 21.6 + 19.8 = 72.6 → <b>73</b>. Green bar; no sub-score below 40, so no safety cap; badge Hub Ready.</li>
+      <li><b>Stress test at defaults</b> (+25% uplift): Flex spend $54,200; Net Saving = 54,200 × 1.25 − 42,660 = <b>$25,090</b>, captioned as including the uplift.</li>
+      <li><b>Saved stress scenario</b> (10 seats, 25-mile radius, $370 per seat): hub cost 10 × 370 × 12 = $44,400; Flex Spend $54,200; Net Saving = 54,200 × 1.25 − 44,400 = $23,350. Shown as $54.2K / $44.4K / <b>$23.4K</b>.</li>
+      <li><b>How close to the line</b>: the 80% ceiling is 0.80 × 54,200 = $43,360, or $401.48 per seat for 9 seats. At $402 or more the economics turn Marginal and the verdict becomes MONITOR. STRONG BUY would need $250 or less.</li>
+    </ol>
+  </div>
+</div></div></section>
+
+<!-- ───────────────────────── 10. LIMITS ───────────────────────── -->
+<section class="band sec" id="limits"><div class="wrap"><div class="txt">
+  <h2>Limits and caveats</h2>
+  <p>Workplace Strategist models; it does not forecast. These are the main places where it relies on a proxy, an assumption or a simplification.</p>
+  <h3>Modeled, not forecast</h3>
+  <ul>
+    <li>Savings are annual run-rates. Transition costs (moves, fit-out, notice, dilapidations) are not modeled.</li>
+    <li>Right-sizing headroom and other potential values size an opportunity; they are not predictions.</li>
+    <li>The Review Pricing 15% is a sensitivity, not a negotiation outcome.</li>
+    <li>Demand uplift is an assumption with no measured basis. It is kept out of verdicts and headline savings.</li>
+    <li>Projections drop expiring leases; they do not model what replaces them.</li>
+  </ul>
+  <h3>Proxies and assumptions</h3>
+  <ul>
+    <li>Contracted flex seats assume 80% utilisation; leases use your attendance rate. Both are seat-days, but not the same kind.</li>
+    <li>Flex seats fall back to venues × 8 when no agreement is on file.</li>
+    <li>WFI's consistency component is a flat 10 until booking-cadence data feeds it.</li>
+    <li>Active members are counted per market, so someone who books in two cities counts twice.</li>
+    <li>Hub rates and the spoke rate are market benchmarks, not quotes, and are always Estimated. The $420 and $41 assumptions appear only when no market evidence exists, and are labelled.</li>
+    <li>Hub Locator recurrence assumes 261 weekdays, not your own calendar, so markets with regional holiday patterns read slightly low.</li>
+  </ul>
+  <h3>Hub Locator specifics</h3>
+  <ul>
+    <li>Sizing is by calendar day, not time of day, so it overstates concurrency where half-day use is common.</li>
+    <li>Attendee counts are rarely recorded, so seats are sized from quantity booked.</li>
+    <li>The comparison ignores meeting demand a hub might also absorb, which makes it conservative.</li>
+    <li>The hub point is where people already book, not where they live.</li>
+    <li>Your existing leases and licences do not affect a market's score.</li>
+    <li>Markets with fewer than 5 comparable local venues cannot be priced, and say so.</li>
+  </ul>
+  <h3>Data</h3>
+  <ul>
+    <li>Booking data may lag up to 24 hours; markets with fewer than 3 bookings in a year are not shown.</li>
+    <li>Scenario Modeler's prefilled baseline reflects your last compile, not unsaved edits.</li>
+    <li>Demonstration data never mixes with real data, but where it appears it is marked and no hub recommendation is made from it.</li>
+  </ul>
+</div></div></section>
+
+<!-- ───────────────────────── 11. GLOSSARY ───────────────────────── -->
+<section class="band sec" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <p>Every metric and abbreviation used in Workplace Strategist.</p>
+  <div class="gloss">
+    <div><b>PHI</b><span>Portfolio Health Index. 0–100; 0.35 × PAI + 0.40 × PEI + 0.25 × WFI.</span></div>
+    <div><b>PAI</b><span>Portfolio Agility Index. Share of capacity that can flex, plus a credit for leases nearing a decision.</span></div>
+    <div><b>PEI</b><span>Portfolio Economics Index. 88 less a penalty for the leased-versus-flex cost gap, weighted by leased share of spend.</span></div>
+    <div><b>WFI</b><span>Workforce Fit Index. Activation, market coverage and a flat consistency baseline.</span></div>
+    <div><b>EC/WD</b><span>Effective cost per work day. Annual cost ÷ occupied (or utilised) seat-days, using 220 days.</span></div>
+    <div><b>EC/WD gap</b><span>Leased EC/WD ÷ flex benchmark.</span></div>
+    <div><b>Flex benchmark</b><span>Cost per seat-day of flex space: your contracts, else realized marketplace cost.</span></div>
+    <div><b>Cost per attended employee-day</b><span>Scenario annual cost ÷ served person-days.</span></div>
+    <div><b>Data confidence</b><span>Verified share of spend, with caps for structural gaps.</span></div>
+    <div><b>± range</b><span>How far PHI moves if unverified costs and attendance shift.</span></div>
+    <div><b>Early read</b><span>The PHI label below high confidence.</span></div>
+    <div><b>Sharing ratio</b><span>Headcount ÷ committed seats.</span></div>
+    <div><b>Platform coverage</b><span>Invited members ÷ headcount.</span></div>
+    <div><b>Activation rate</b><span>Active members ÷ invited members.</span></div>
+    <div><b>Active member</b><span>Someone with at least one completed booking in the last 12 months.</span></div>
+    <div><b>Committed seats</b><span>Leased seats + licensed seats.</span></div>
+    <div><b>Implied daily demand</b><span>Headcount assigned × attendance rate.</span></div>
+    <div><b>Right-sized range</b><span>Demand ÷ 0.80 to demand ÷ 0.75.</span></div>
+    <div><b>Lease event</b><span>The decision point at the end of a lease.</span></div>
+    <div><b>Person-day / seat-day</b><span>One person, or one seat, for one day.</span></div>
+    <div><b>Peak frequency</b><span>Days a week at peak attendance, 0–5.</span></div>
+    <div><b>Served / overflow</b><span>Demand that fits the seats available / demand above them.</span></div>
+    <div><b>Hub</b><span>A dedicated, fixed workspace commitment, priced per seat per month.</span></div>
+    <div><b>Spoke</b><span>On-demand flex space, priced per person per day.</span></div>
+    <div><b>Restack</b><span>Keep part of the lease, sublease the rest, cover the gap with hub and spoke.</span></div>
+    <div><b>Venue-weighted median</b><span>A median in which each venue counts once.</span></div>
+    <div><b>HVS</b><span>Hub Viability Score. 0.40 × DVI + 0.30 × DCI + 0.30 × ERI.</span></div>
+    <div><b>DVI</b><span>Demand Viability. Workplace volume and steadiness.</span></div>
+    <div><b>DCI</b><span>Demand Concentration. How tight demand is geographically.</span></div>
+    <div><b>ERI</b><span>Economic Return. Hub cost against workplace spend at the stress-test settings.</span></div>
+    <div><b>CV</b><span>Coefficient of variation: standard deviation ÷ mean of daily bookings.</span></div>
+    <div><b>Spike day</b><span>A day with more than twice the average bookings.</span></div>
+    <div><b>Workplace cohort</b><span>Coworking, Open Desk, Dedicated Desk, Private Office, Team Office bookings.</span></div>
+    <div><b>Required seats</b><span>90th percentile of daily workplace seat-days.</span></div>
+    <div><b>Recurrence</b><span>Days with workplace demand ÷ 261: Sustained 38%+, Intermittent 17%+, Episodic below.</span></div>
+    <div><b>Economics ratio</b><span>Hub annual cost ÷ replaceable workplace spend: Strong ≤50%, Favourable ≤80%, Marginal ≤100%.</span></div>
+    <div><b>Replaceable workplace spend</b><span>The last 12 months of workplace booking spend a hub could absorb.</span></div>
+    <div><b>Hub Candidate</b><span>A market with $25K+ a year of workplace spend. A routing rule only.</span></div>
+    <div><b>Catchment</b><span>Venues and spend within the commute radius of the hub point.</span></div>
+    <div><b>Demand uplift</b><span>An assumed rise in demand once a hub exists. A sensitivity only.</span></div>
+    <div><b>Payback</b><span>Hub annual cost ÷ monthly net saving.</span></div>
+    <div><b>HWI</b><span>Hybrid Worktype Index. Collaboration share of seat-days.</span></div>
+    <div><b>CPI</b><span>Co-Presence Index. Share of venue-days with 2+ employees together.</span></div>
+    <div><b>Hub purpose</b><span>Quadrant from HWI and CPI at 40; guides room mix.</span></div>
+    <div><b>Verdicts</b><span>STRONG BUY, BUY, MONITOR, ALTERNATIVE INTERVENTION, INSUFFICIENT DATA; Not viable is reserved.</span></div>
+    <div><b>Governed on-demand programme</b><span>The alternative to a hub: preferred operators, spend caps, approvals.</span></div>
+    <div><b>Verified / Estimated / Unknown</b><span>Confirmed or transaction data / present but unconfirmed or market-derived / absent.</span></div>
+    <div><b>Provided / Assumed / Derived / Benchmark</b><span>You entered it / a default applied / calculated from other inputs / a labelled fallback.</span></div>
+    <div><b>Pulse</b><span>LiquidSpace's marketplace data: bookings, rates and venues.</span></div>
+    <div><b>Compile</b><span>A dated, scored snapshot of your portfolio.</span></div>
+    <div><b>Requirement</b><span>A hub sourcing need saved in Strategist and completed in Transaction Manager.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Workplace Strategist: Data and Methodology · companion to the <a href="workplace-strategist-user-guide.html">Workplace Strategist User Guide</a>. Sample figures use the fictional company Northwind Analytics. <a href="#top">Back to top</a></div></footer>
+</body>
+</html>
