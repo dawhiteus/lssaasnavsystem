@@ -4,16 +4,18 @@
     "collection": "Product Guides",
     "tagline": "Guides to the LiquidSpace workplace platform",
     "footer": "Screens and figures use sample data for fictional companies.",
-    "asOf": "December 2026"
+    "asOf": "December 2026",
+    "headline": "Learn the LiquidSpace workplace platform",
+    "intro": "Interactive guides to running your workplace program day to day, planning what should change and booking space to work. Every guide recreates the product screens, walks through real tasks step by step and explains the thinking behind the numbers."
   },
   "guides": [
     {
-      "key": "tm",
-      "file": "transaction-manager-user-guide.html",
-      "product": "Transaction Manager",
-      "title": "Transaction Manager User Guide",
+      "key": "wm",
+      "file": "workplace-manager-user-guide.html",
+      "product": "Workplace Manager",
+      "title": "Workplace Manager User Guide",
       "kind": "User guide",
-      "summary": "Requirements, workflow stages, collections, proposals and deals."
+      "summary": "Teams, budgets, locations, activity and the dashboard behind your flexible workspace program."
     },
     {
       "key": "la",
@@ -22,6 +24,14 @@
       "title": "License Administrator User Guide",
       "kind": "User guide",
       "summary": "Every license, payment record and renewal in one place."
+    },
+    {
+      "key": "tm",
+      "file": "transaction-manager-user-guide.html",
+      "product": "Transaction Manager",
+      "title": "Transaction Manager User Guide",
+      "kind": "User guide",
+      "summary": "Requirements, workflow stages, collections, proposals and deals."
     },
     {
       "key": "ws",
@@ -38,6 +48,287 @@
       "title": "Workplace Strategist: Data and Methodology",
       "kind": "Methodology",
       "summary": "Data sources, data model and how every score and figure is calculated."
+    },
+    {
+      "key": "mkt",
+      "file": "marketplace-user-guide.html",
+      "product": "Employee Portal & Marketplace",
+      "title": "Employee Portal & Marketplace User Guide",
+      "kind": "User guide",
+      "summary": "Join your company's portal, find and book space, work alongside colleagues with Team Connect, and manage your reservations."
+    }
+  ],
+  "sides": [
+    {
+      "name": "Workplace Operations",
+      "line": "Run and execute the portfolio you have.",
+      "products": [
+        "wm",
+        "la",
+        "tm"
+      ]
+    },
+    {
+      "name": "Workplace Strategy",
+      "line": "Decide what should change in it.",
+      "products": [
+        "ws"
+      ]
+    },
+    {
+      "name": "Marketplace",
+      "line": "Find, book and work together.",
+      "products": [
+        "mkt"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "key": "wm",
+      "name": "Workplace Manager",
+      "side": "Workplace Operations",
+      "headline": "Run your flexible workspace program and see how it's used.",
+      "summary": "Decide who can book, where and how much they can spend, team by team. Then see adoption, engagement, spend and reviews, with every figure explained and an AI assistant to answer questions.",
+      "highlights": [
+        [
+          "Dashboard, explained",
+          "Adoption, engagement, spend and reviews, with how each figure is calculated."
+        ],
+        [
+          "Teams and budgets",
+          "Invite members, set location permissions and daily, monthly and dedicated limits."
+        ],
+        [
+          "Offices and geofences",
+          "Steer people to your HQ and preferred spaces, and choose which brands they see."
+        ],
+        [
+          "Ask about your data",
+          "An AI assistant that sums up the program and answers questions in plain language."
+        ]
+      ],
+      "guides": [
+        "wm"
+      ],
+      "shots": [
+        {
+          "guide": "wm",
+          "stage": "heroStage",
+          "name": "wm-dashboard",
+          "label": "Dashboard"
+        },
+        {
+          "guide": "wm",
+          "stage": "actStage",
+          "name": "wm-activity",
+          "label": "Activity"
+        },
+        {
+          "guide": "wm",
+          "stage": "askStage",
+          "name": "wm-ask",
+          "label": "Ask about your data"
+        }
+      ],
+      "video": "https://claude.ai/artifact/LqVqQiwhSqjyS1J97dB5Mr"
+    },
+    {
+      "key": "la",
+      "name": "License Administrator",
+      "side": "Workplace Operations",
+      "headline": "Keep every workspace license in one place.",
+      "summary": "What you pay, when terms end, how each rate compares with the market, every payment due, and the tasks that keep renewals on time.",
+      "highlights": [
+        [
+          "License Tracker",
+          "Every agreement, with its terms, files and status."
+        ],
+        [
+          "Payments",
+          "Payments LiquidSpace makes on your behalf, due or paid, with invoices."
+        ],
+        [
+          "Rate vs market",
+          "How each rate compares with local market pricing."
+        ],
+        [
+          "Tasks and renewals",
+          "Reviews and renewals, assigned and on time."
+        ]
+      ],
+      "guides": [
+        "la"
+      ],
+      "video": "https://claude.ai/artifact/JvpMgL3bz2Xs7sjeyX5nDF",
+      "shots": [
+        {
+          "guide": "la",
+          "stage": "heroStage",
+          "name": "la-tracker",
+          "label": "License Tracker"
+        },
+        {
+          "guide": "la",
+          "stage": "payStage",
+          "name": "la-payments",
+          "label": "Payments"
+        },
+        {
+          "guide": "la",
+          "stage": "detStage",
+          "name": "la-details",
+          "label": "License details"
+        }
+      ]
+    },
+    {
+      "key": "tm",
+      "name": "Transaction Manager",
+      "side": "Workplace Operations",
+      "headline": "Run every dedicated office requirement in one place.",
+      "summary": "Capture what the customer needs, build a collection of candidate spaces, and move the deal through each stage with your team and tasks in view.",
+      "highlights": [
+        [
+          "Requirements",
+          "One record per customer need, with budget, size and timing."
+        ],
+        [
+          "Collections",
+          "Candidate spaces, built and refreshed by the Market Sourcing Agent."
+        ],
+        [
+          "Workflow",
+          "Stages and tasks: finish a stage's tasks to move to the next."
+        ],
+        [
+          "Team and timeline",
+          "People, documents and every change, in one place."
+        ]
+      ],
+      "guides": [
+        "tm"
+      ],
+      "video": "https://claude.ai/artifact/VPUPfTCnZBKKhfWsHL1efL",
+      "shots": [
+        {
+          "guide": "tm",
+          "stage": "heroStage",
+          "name": "tm-requirements",
+          "label": "Requirements"
+        },
+        {
+          "guide": "tm",
+          "stage": "colStage",
+          "name": "tm-collection",
+          "label": "Collection"
+        },
+        {
+          "guide": "tm",
+          "stage": "workflow",
+          "name": "tm-workflow",
+          "label": "Workflow"
+        }
+      ]
+    },
+    {
+      "key": "ws",
+      "name": "Workplace Strategist",
+      "side": "Workplace Strategy",
+      "headline": "Plan the portfolio.",
+      "summary": "Three independent ways to decide what should change in your workplace footprint: where the whole portfolio stands, the alternatives for one office, and where your people's own booking activity justifies a dedicated hub.",
+      "highlights": [
+        [
+          "Portfolio Compiler",
+          "A Portfolio Health score, ranked considerations and exports."
+        ],
+        [
+          "Scenario Modeler",
+          "Renew, flex, hub, hub and spoke, or restack, compared like for like."
+        ],
+        [
+          "Hub Locator",
+          "Where demonstrated demand warrants a hub, with a clear recommendation."
+        ],
+        [
+          "Data and Methodology",
+          "Where every number comes from and how it's calculated."
+        ]
+      ],
+      "guides": [
+        "ws",
+        "wsm"
+      ],
+      "video": "https://claude.ai/artifact/7aB1GNc6jcYxPf2fm3d8ZF",
+      "shots": [
+        {
+          "guide": "ws",
+          "stage": "heroStage",
+          "name": "ws-portfolio",
+          "label": "Portfolio Compiler"
+        },
+        {
+          "guide": "ws",
+          "stage": "smCompare",
+          "name": "ws-scenarios",
+          "label": "Scenario Modeler"
+        },
+        {
+          "guide": "ws",
+          "stage": "hdStage",
+          "name": "ws-hub",
+          "label": "Hub Locator"
+        }
+      ]
+    },
+    {
+      "key": "mkt",
+      "name": "Employee Portal & Marketplace",
+      "side": "Marketplace",
+      "headline": "Find space, book it and work together.",
+      "summary": "Employees join their company's LiquidSpace portal and book meeting rooms, desks, event space and monthly offices across the network, with company billing and policy built in. Team Connect shows where colleagues are working and helps plan a day together.",
+      "highlights": [
+        [
+          "Onboarding and Home Base",
+          "From a branded invitation to a first search in a couple of minutes."
+        ],
+        [
+          "Team Connect",
+          "See where colleagues are working, follow your team and plan a day together with Work Modes."
+        ],
+        [
+          "HQs, preferred places and geofences",
+          "Your company's offices and rules on the map, with a hand-off to HQ desk booking."
+        ],
+        [
+          "Book, share and manage",
+          "Book with company billing, share reservations, and keep history, favorites and settings in one dashboard."
+        ]
+      ],
+      "guides": [
+        "mkt"
+      ],
+      "shots": [
+        {
+          "guide": "mkt",
+          "stage": "heroStage",
+          "name": "mkt-search",
+          "label": "Search"
+        },
+        {
+          "guide": "mkt",
+          "stage": "tcStage",
+          "name": "mkt-teamconnect",
+          "label": "Team Connect"
+        },
+        {
+          "guide": "mkt",
+          "stage": "bookStage",
+          "name": "mkt-booking",
+          "label": "Booking"
+        }
+      ],
+      "video": "https://claude.ai/artifact/7fvshAL9M72GMH52ufhTbR"
     }
   ]
 }

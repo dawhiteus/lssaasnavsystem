@@ -7,58 +7,230 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<!-- Content on this page is rendered from guides.json (via assets/search-index.js). Edit the registry, not this file. -->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--acc:light-dark(#005b94,#6cb4e8)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--acc:light-dark(#005b94,#6cb4e8);--ops:light-dark(#0a7a5c,#4fd1a5);--str:light-dark(#6a3fb5,#b79cf0);--mkt:light-dark(#c2560c,#f5a66a)}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.hero{background:linear-gradient(135deg,#00385c,#005b94 60%,#0a76b8);color:#fff;padding:64px 0 56px}
-.hero small{letter-spacing:.12em;font-weight:700;font-size:12px;color:#bfe0f5}
-.hero h1{font-size:clamp(34px,5vw,50px);line-height:1.1;margin:8px 0 10px}
-.hero p{color:#dbeaf6;font-size:18px;max-width:640px;margin:0 0 26px}
-.big{display:flex;align-items:center;gap:12px;width:min(640px,100%);padding:15px 18px;border-radius:14px;border:0;background:#fff;color:#4b5b6b;font:500 17px/1.2 inherit;font-family:inherit;cursor:text;box-shadow:0 12px 30px rgba(0,25,45,.3);text-align:left}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% -10%,#1b8fd6 0,transparent 60%),linear-gradient(135deg,#00253f,#004a7a 55%,#0a6aa8);color:#fff;padding:72px 0 84px}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(0,20,35,.25))}
+.hero .grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .eyebrow{color:#9fd3f5}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.02em;margin:10px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7fd0ff,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.intro{color:#d6e8f5;font-size:18px;max-width:560px;margin:0 0 28px}
+.big{display:flex;align-items:center;gap:12px;width:min(560px,100%);padding:16px 18px;border-radius:14px;border:0;background:#fff;color:#4b5b6b;font:500 17px/1.2 "DM Sans",system-ui,sans-serif;cursor:text;box-shadow:0 14px 34px rgba(0,20,40,.35);text-align:left}
 .big span{flex:1}
 .big kbd{font:600 12px/1 ui-monospace,Menlo,monospace;border:1px solid #d6dee6;border-radius:6px;padding:4px 7px}
-main{padding:44px 0 56px}
-h2{font-size:24px;margin:0 0 4px}
-.lead{color:var(--soft);margin:0 0 18px}
-.grp{margin-bottom:34px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{display:block;border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:inherit;text-decoration:none;background:var(--bg);transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--acc);box-shadow:0 8px 24px rgba(0,60,100,.12)}
-.card .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.card b{display:block;font-size:19px;margin:4px 0 6px;line-height:1.25}
-.card p{margin:0;color:var(--soft);font-size:15px}
-.card .go{display:inline-block;margin-top:12px;font-weight:600;color:var(--acc)}
-.pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pop button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 13px;font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
+.pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:580px}
+.pop button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 13px;font:500 14px/1 "DM Sans",system-ui,sans-serif;cursor:pointer}
 .pop button:hover{background:rgba(255,255,255,.2)}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+.stats b{display:block;font-size:30px;line-height:1;font-weight:700}
+.stats span{font-size:13px;color:#b9d6ea}
+.collage{position:relative;aspect-ratio:1/.9;width:100%}
+.collage figure{position:absolute;margin:0;width:78%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,15,30,.5),0 0 0 1px rgba(255,255,255,.15);transition:transform .4s ease}
+.collage figure:nth-child(1){left:0;top:0;transform:rotate(-4deg);animation:fl 9s ease-in-out infinite}
+.collage figure:nth-child(2){right:0;top:15%;transform:rotate(3deg);animation:fl 11s ease-in-out -3s infinite;z-index:2}
+.collage figure:nth-child(3){left:10%;top:38%;transform:rotate(-1deg);animation:fl 10s ease-in-out -6s infinite;z-index:3}
+.collage figure:hover{z-index:5}
+.collage figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,30,50,.78);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px}
+.collage .chrome{height:18px;background:#eef2f6;display:flex;gap:5px;align-items:center;padding:0 8px}
+.collage .chrome i{width:7px;height:7px;border-radius:50%;background:#c9d3dc}
+.collage img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+@keyframes fl{50%{translate:0 -8px}}
+
+/* sides */
+.sides{position:relative;z-index:2;margin-top:-44px}
+.sides .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.side{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 14px 34px rgba(0,40,70,.10)}
+.side .eyebrow{color:var(--c)}
+.side h3{margin:4px 0 14px;font-size:21px}
+.side .chips{display:flex;flex-wrap:wrap;gap:8px}
+.side .chips a{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.side .chips a:hover{border-color:var(--c)}
+.side .chips a:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* products */
+.prod{padding:88px 0 20px}
+.prod .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.prod.flip .grid .txt{order:2}
+.prod .eyebrow{color:var(--c)}
+.prod h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;letter-spacing:-.015em;margin:8px 0 10px}
+.prod .hl{font-size:20px;font-weight:600;margin:0 0 10px}
+.prod .sum{color:var(--soft);margin:0 0 22px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin:0 0 26px;padding:0;list-style:none}
+.feats li{padding-left:14px;border-left:3px solid var(--c)}
+.feats b{display:block;font-size:15px}
+.feats span{font-size:14px;color:var(--soft);line-height:1.45;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:#004a7a}
+.btn.sec{border:1px solid var(--line);color:var(--ink);background:var(--bg)}
+.btn.sec:hover{border-color:var(--acc)}
+.btn.lnk{color:var(--acc);padding-left:4px}
+.shot{position:relative}
+.frame{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px rgba(0,40,70,.16);transition:transform .25s,box-shadow .25s}
+.frame:hover{transform:translateY(-3px);box-shadow:0 30px 60px rgba(0,40,70,.22)}
+.frame .chrome{height:28px;background:light-dark(#eef2f6,#1a2a39);display:flex;gap:6px;align-items:center;padding:0 12px}
+.frame .chrome i{width:9px;height:9px;border-radius:50%;background:light-dark(#cdd6de,#3a4d60)}
+.frame .chrome span{margin-left:10px;font-size:12px;color:var(--soft)}
+.frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;transition:opacity .25s}
+.frame .zoom{position:absolute;right:12px;bottom:12px;background:rgba(0,30,50,.78);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
+.frame:hover .zoom{opacity:1}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{flex:1;min-width:0;border:2px solid transparent;border-radius:10px;padding:0;background:var(--panel);cursor:pointer;overflow:hidden;text-align:left;font:inherit;color:inherit}
+.thumbs button[aria-pressed=true]{border-color:var(--c)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.thumbs span{display:block;padding:6px 9px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* every guide */
+.every{margin-top:90px;padding:70px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.every h2{font-size:32px;margin:6px 0 8px;letter-spacing:-.01em}
+.every .eyebrow{color:var(--acc)}
+.every>.wrap>p{color:var(--soft);margin:0 0 30px;max-width:640px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:light-dark(#e6f1f8,#16324a);color:var(--acc);margin-bottom:12px}
+.tile b{display:block;font-size:17px;margin-bottom:4px}
+.tile p{margin:0;color:var(--soft);font-size:15px}
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:34px}
+.gcard{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);color:inherit;text-decoration:none}
+.gcard:hover{border-color:var(--acc)}
+.gcard .eyebrow{color:var(--acc);font-size:11px}
+.gcard b{display:block;margin:3px 0 4px;line-height:1.3}
+.gcard span{font-size:14px;color:var(--soft)}
+
+/* closing */
+.close{padding:80px 0;text-align:center}
+.close h2{font-size:34px;margin:0 0 8px;letter-spacing:-.01em}
+.close p{color:var(--soft);margin:0 auto 24px;max-width:560px}
+.close .big{margin:0 auto;background:var(--panel);border:1px solid var(--line);box-shadow:none;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--soft);font-size:14px}
+
+@media (max-width:980px){
+  .hero .grid,.prod .grid{grid-template-columns:minmax(0,1fr)}
+  .prod.flip .grid .txt{order:0}
+  .collage{max-width:560px;margin:0 auto}
+  .tiles{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hero{padding:48px 0 70px}
+  .collage{display:none}
+  .sides .row,.feats,.tiles,.guides{grid-template-columns:1fr}
+  .prod{padding-top:60px}
+  .thumbs span{font-size:12px}
+}
+@media print{.collage,.close,.thumbs{display:none}}
 </style>
 <link rel="stylesheet" href="assets/ls-brand.css">
 </head>
 <body>
-<section class="hero"><div class="wrap">
-  <small>LIQUIDSPACE PRODUCT GUIDES</small>
-  <h1>How to use the LiquidSpace workplace platform</h1>
-  <p id="tagline">Step-by-step guides, interactive walkthroughs and the methodology behind the numbers.</p>
-  <button type="button" class="big" id="bigSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search every guide…</span><kbd>/</kbd></button>
-  <div class="pop" id="pop"></div>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow" id="eb"></div>
+    <h1 id="h1"></h1>
+    <p class="intro" id="intro"></p>
+    <button type="button" class="big" id="bigSearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search every guide…</span><kbd>/</kbd></button>
+    <div class="pop" id="pop" aria-label="Popular searches"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="collage" id="collage" aria-hidden="true"></div>
 </div></section>
-<main><div class="wrap" id="groups"></div></main>
+
+<section class="sides"><div class="wrap row" id="sides"></div></section>
+
+<div id="products"></div>
+
+<section class="every"><div class="wrap">
+  <div class="eyebrow">In every guide</div>
+  <h2>Learn by doing, not by reading.</h2>
+  <p>Each guide recreates the product with sample data, so you can see exactly what you'll see, then follow the steps.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="guides" id="guides"></div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2>Looking for something specific?</h2>
+  <p>One search covers every guide: features, how-tos, FAQs, glossary terms and the math behind the scores.</p>
+  <button type="button" class="big" id="bigSearch2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search every guide…</span><kbd>/</kbd></button>
+</div></section>
+
 <footer><div class="wrap">Each guide reflects the product as of the date shown in its footer.</div></footer>
 <script src="assets/search-index.js"></script>
 <script src="assets/ls-brand.js"></script>
 <script>
 (function(){
-  const G=window.LS_GUIDES||[],B=window.LS_BRAND||{},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  if(B.tagline)document.getElementById('tagline').textContent=B.tagline+'. Step-by-step guides, interactive walkthroughs and the methodology behind the numbers.';
-  const byP={};G.forEach(g=>(byP[g.product]=byP[g.product]||[]).push(g));
-  document.getElementById('groups').innerHTML=Object.entries(byP).map(([p,gs])=>`<section class="grp"><h2>${esc(p)}</h2><div class="cards">${gs.map(g=>`<a class="card" href="${esc(g.file)}"><span class="k">${esc(g.kind)}</span><b>${esc(g.title)}</b><p>${esc(g.summary)}</p><span class="go">Open →</span></a>`).join('')}</div></section>`).join('');
-  document.getElementById('bigSearch').addEventListener('click',()=>LSSearch.open());
-  const pop=['Workflow stage','Record a payment','Renewal','Portfolio Health','Hub viability','EC/WD'];
-  document.getElementById('pop').innerHTML=pop.map(t=>`<button type="button">${esc(t)}</button>`).join('');
-  document.getElementById('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(b)LSSearch.open(b.textContent)});
+  const B=window.LS_BRAND||{},G=window.LS_GUIDES||[],P=window.LS_PRODUCTS||[],SD=window.LS_SIDES||[],S=window.LS_SEARCH||[];
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const $=id=>document.getElementById(id);
+  const gOf=k=>G.find(g=>g.key===k)||{};
+  const img=n=>'assets/shots/'+n+'.jpg';
+  const color=side=>/strategy/i.test(side||'')?'var(--str)':/market/i.test(side||'')?'var(--mkt)':'var(--ops)';
+
+  /* hero */
+  $('eb').textContent=(B.name||'LiquidSpace')+' '+(B.collection||'Product Guides');
+  const h=B.headline||'Learn the LiquidSpace workplace platform';
+  const cut=h.lastIndexOf(' ',h.length-12);
+  $('h1').innerHTML=cut>0?esc(h.slice(0,cut))+' <em>'+esc(h.slice(cut+1))+'</em>':esc(h);
+  $('intro').textContent=B.intro||B.tagline||'';
+  const pop=['Adoption rate','Team budget','Workflow stage','Record a payment','Team Connect','Portfolio Health','Hub viability','Book a meeting room'];
+  $('pop').innerHTML=pop.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+  $('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(b)LSSearch.open(b.textContent)});
+  ['bigSearch','bigSearch2'].forEach(id=>$(id).addEventListener('click',()=>LSSearch.open()));
+  const faqs=S.filter(e=>e.k==='question').length,films=P.filter(p=>p.video).length;
+  $('stats').innerHTML=[[P.length,'products'],[G.length,'guides'],[films,'walkthrough films'],[S.length,'searchable topics'],[faqs,'FAQs answered']]
+    .filter(s=>s[0]).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  const lead=SD.length?SD.map(s=>P.find(p=>p.key===s.products[0])).filter(Boolean):P;
+  $('collage').innerHTML=lead.concat(P.filter(p=>!lead.includes(p))).slice(0,3).map(p=>p.shots&&p.shots[0]?`<figure><div class="chrome"><i></i><i></i><i></i></div><img src="${img(p.shots[0].name)}" alt=""><figcaption>${esc(p.name)}</figcaption></figure>`:'').join('');
+
+  /* two sides */
+  $('sides').innerHTML=SD.map(s=>`<div class="side" style="--c:${color(s.name)}"><div class="eyebrow">${esc(s.name)}</div><h3>${esc(s.line)}</h3><div class="chips">${s.products.map(k=>{const p=P.find(x=>x.key===k)||{};return `<a href="#${esc(k)}">${esc(p.name||k)}</a>`}).join('')}</div></div>`).join('');
+
+  /* products */
+  $('products').innerHTML=P.map((p,i)=>{
+    const main=gOf(p.guides[0]), extra=p.guides.slice(1).map(gOf);
+    const sh=p.shots||[];
+    return `<section class="prod${i%2?' flip':''}" id="${esc(p.key)}" style="--c:${color(p.side)}"><div class="wrap grid">
+      <div class="txt">
+        <div class="eyebrow">${esc(p.side)}</div>
+        <h2>${esc(p.name)}</h2>
+        <p class="hl">${esc(p.headline)}</p>
+        <p class="sum">${esc(p.summary)}</p>
+        <ul class="feats">${(p.highlights||[]).map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
+        <div class="cta">
+          <a class="btn pri" href="${esc(main.file)}">Open the guide →</a>
+          ${p.video?`<a class="btn sec" href="${esc(p.video)}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the walkthrough</a>`:''}
+          ${extra.map(g=>`<a class="btn lnk" href="${esc(g.file)}">${esc(String(g.title||g.kind).split(': ').pop())} →</a>`).join('')}
+        </div>
+      </div>
+      ${sh.length?`<div class="shot">
+        <a class="frame" href="${esc(main.file)}" aria-label="Open the ${esc(p.name)} guide"><div class="chrome"><i></i><i></i><i></i><span data-cap>${esc(p.name)} · ${esc(sh[0].label)}</span></div><img data-main src="${img(sh[0].name)}" alt="${esc(p.name)}: ${esc(sh[0].label)} screen" loading="lazy"><span class="zoom">Open the guide</span></a>
+        ${sh.length>1?`<div class="thumbs" role="group" aria-label="${esc(p.name)} screens">${sh.map((s,j)=>`<button type="button" aria-pressed="${j===0}" data-i="${j}"><img src="${img(s.name)}" alt="" loading="lazy"><span>${esc(s.label)}</span></button>`).join('')}</div>`:''}
+      </div>`:''}
+    </div></section>`;
+  }).join('');
+  document.querySelectorAll('.prod').forEach(sec=>{
+    const p=P.find(x=>x.key===sec.id); if(!p) return;
+    const im=sec.querySelector('[data-main]'),cap=sec.querySelector('[data-cap]');
+    const show=j=>{const s=p.shots[j];im.style.opacity=0;setTimeout(()=>{im.src=img(s.name);im.alt=p.name+': '+s.label+' screen';cap.textContent=p.name+' · '+s.label;im.style.opacity=1},150);
+      sec.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===j))};
+    sec.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.i)));
+  });
+
+  /* every guide */
+  const I={screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',steps:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="19" cy="6" r="2"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'};
+  const tiles=[['screen','Recreated screens','Every screen rebuilt with sample data, labeled so you know what each part does.'],['steps','Step-by-step demos','Press play on a task and the guide walks through it on the screen, one step at a time.'],['play','Walkthrough films','A short narrated tour of each product, for a first look or to share with a colleague.'],['q','FAQs and glossary','Straight answers to common questions, and every term defined.'],['calc','The math, explained','How each score and figure is calculated, with worked examples.'],['search','One search for everything','Press / on any page to search across all guides at once.']];
+  $('tiles').innerHTML=tiles.map(([k,t,d])=>`<div class="tile"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></div><b>${t}</b><p>${d}</p></div>`).join('');
+  $('guides').innerHTML=G.map(g=>`<a class="gcard" href="${esc(g.file)}"><div class="eyebrow">${esc(g.product)} · ${esc(g.kind)}</div><b>${esc(g.title)}</b><span>${esc(g.summary)}</span></a>`).join('');
 })();
 </script>
 </body>

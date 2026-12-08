@@ -4,7 +4,7 @@
   const B = window.LS_BRAND || { name: 'LiquidSpace', collection: 'Product Guides' };
   const G = window.LS_GUIDES || [];
   const S = window.LS_SEARCH || [];
-  const LOGO = window.LS_LOGO || '<b>LiquidSpace</b>';
+  const LOGO = (window.LS_LOGO || '<b>LiquidSpace</b>').replace(/\s(id|data-name)="[^"]*"/g, '');
   const base = (f) => (f || 'index').replace(/\.html$/, '');
   const here = base(decodeURIComponent(location.pathname.split('/').pop()));
   const meta = document.querySelector('meta[name="ls-guide"]');
@@ -12,6 +12,21 @@
   const isHome = !me;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+
+  /* ---- screenshot mode, used by capture.cjs: page.html#ls-shot=<stage id or data-scr> ---- */
+  const shotM = location.hash.match(/^#ls-shot=([\w-]+)/);
+  if (shotM) {
+    const el = document.querySelector(`.stage#${shotM[1]}, .stage[data-scr="${shotM[1]}"]`);
+    if (el) {
+      const st = document.createElement('style'); st.textContent = '.hot,.tt{display:none!important}'; document.head.appendChild(st);
+      document.body.replaceChildren(el);
+      document.documentElement.style.cssText = 'margin:0;background:#fff';
+      document.body.style.cssText = 'margin:0;padding:0;background:#fff;overflow:hidden';
+      el.style.cssText += ';width:100vw;max-width:none;margin:0;border-radius:0;box-shadow:none;border:0';
+      window.dispatchEvent(new Event('resize'));
+    }
+    return;
+  }
 
   /* ---- brand bar ---- */
   const bar = document.createElement('header');

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Manager User Guide</title>
+<meta name="claude:search" content="A user guide for LiquidSpace Workplace Manager. It explains the dashboard and how every figure is calculated, teams, invites, permissions and budgets, HQ and preferred locations, reservations, searches and reviews, setup, SSO, branding and asking questions of your data, with recreated product screens, a clickable tour and animated walkthroughs. Also known as a help center, product manual or how-to guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--deep:light-dark(#004a7c,#06263f);--acc:light-dark(#005b94,#6cb4e8);--ok:#2e9d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#004a7c,#005b94 55%,#0a6fae);color:#fff}
+.hero p{color:#dbeaf6;font-size:17px}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:#dbeaf6}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:#bcd6ea}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.split.wide{grid-template-columns:minmax(0,1fr)}
+.split.wide>.txt{columns:2 24em;column-gap:clamp(24px,4vw,56px)}
+.split.wide>.txt>h2{column-span:all}
+.split.wide>.txt>*{break-inside:avoid}
+.split.wide>.txt h3{break-after:avoid}
+.split.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
+.split.flip>.txt{order:2}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--panel)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 14px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0;color:var(--soft)}
+dl.defs.stack{grid-template-columns:minmax(0,1fr);gap:2px}
+dl.defs.stack dd{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.sec:nth-of-type(even) .chip{background:var(--bg)}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--soft);margin:14px 0}
+.scope{border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--bg)}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 1px 2px rgba(15,42,61,.08),0 12px 32px rgba(15,42,61,.12)}
+.hero .stage{box-shadow:0 18px 50px rgba(0,20,40,.35)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pbtn{height:40px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.pbtn:focus-visible,.hot:focus-visible,nav.toc a:focus-visible,.tabsel button:focus-visible{outline:3px solid #6cb4e8;outline-offset:2px}
+.pbtn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.cap{flex:1 1 220px;font-size:15px;font-weight:600}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:4px;width:0;background:var(--acc);transition:width .3s}
+.dots{display:flex;gap:4px}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--acc)}
+.tabsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabsel button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.tabsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:#f59e0b;color:#0f2a3d;font:700 14px "DM Sans",sans-serif;cursor:pointer;z-index:5;box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+.hot[aria-pressed=true]{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45)}
+.tourtxt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;min-height:76px}
+.tourtxt b{font-size:17px}
+.tourtxt .n{width:30px;height:30px;border-radius:50%;background:#f59e0b;color:#0f2a3d;display:grid;place-items:center;font-weight:700;grid-row:span 2}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;transition:transform .7s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #f59e0b;z-index:49;pointer-events:none;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{margin-top:8px;color:var(--soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.gloss div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gloss b{display:block}
+.gloss span{color:var(--soft);font-size:15px}
+.calc{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
+.calc th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:8px 10px;border-bottom:1px solid var(--line)}
+.calc td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.calc td:first-child{font-weight:700;white-space:nowrap}
+.calc td:last-child{color:var(--soft)}
+.tblwrap{overflow-x:auto}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.links div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.links b{display:block;font-size:17px;margin-bottom:4px}
+.intg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px;margin:16px 0}
+.intg>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.intg h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.intg h3 i{flex:none;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font:700 13px "DM Sans",sans-serif;font-style:normal;display:grid;place-items:center}
+.intg p{color:var(--soft);font-size:15px}
+.intg .chips{margin-bottom:0}
+.sec:nth-of-type(odd) .intg>div{background:var(--panel)}
+.links p{color:var(--soft);font-size:15px;margin-bottom:8px}
+.sec:nth-of-type(odd) .links div{background:var(--panel)}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}.ripple{animation:none;display:none}}
+@media(max-width:1024px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .lead,.split,.split.flip{grid-template-columns:minmax(0,1fr)}.split.flip>.txt{order:0}.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}.hot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}}
+/* ── Product replica: always light ── */
+.ui{font-family:"DM Sans",sans-serif;color:#0f2a3d;background:#f5f7fa;color-scheme:light;font-size:14px;line-height:1.4;position:relative;overflow:hidden}
+.ui *{box-sizing:border-box}
+.ui .top{height:56px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.ui .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;color:#0f2a3d;letter-spacing:-.02em}
+.ui .logo i{width:28px;height:28px;border-radius:8px;background:#0f2a3d;display:inline-block;position:relative}
+.ui .logo i::after{content:"N";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.ui .pw{font-size:11px;color:#9ca3af;font-weight:600;border-left:1px solid #e5e7eb;padding-left:12px}
+.ui .icons{display:flex;gap:16px;align-items:center;color:#0f2a3d}
+.ui .usr{width:56px;height:32px;border:2px solid #0f2a3d;border-radius:999px}
+.ui .body{display:grid;grid-template-columns:190px minmax(0,1fr);height:calc(100% - 56px)}
+.ui .side{background:#fff;border-right:1px solid #e5e7eb;padding:10px 8px}
+.ui .prod{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#0f2a3d;padding:9px 6px;display:flex;align-items:center;gap:8px}
+.ui .prod i{width:18px;height:18px;border-radius:5px;background:#005b94;display:inline-block}
+.ui .prod.t i{background:#00b8c4}.ui .prod.m i{background:#0f2a3d}
+.ui .grp{font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#6b7280;padding:10px 8px 4px;display:flex;justify-content:space-between}
+.ui .nav{font-size:12.5px;padding:7px 10px;border-radius:8px;color:#374151;margin:1px 0}
+.ui .nav.sub{padding-left:26px}
+.ui .nav.on{background:#005b94;color:#fff;font-weight:600}
+.ui .main{position:relative;background:#f5f7fa;overflow:hidden}
+.ui .ph{background:#fff;border-bottom:1px solid #e5e7eb;padding:18px 28px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ui .bc{font-size:10px;font-weight:700;letter-spacing:.06em;color:#005b94;text-transform:uppercase}
+.ui .ph h4{margin:2px 0 0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.ui .ph p{margin:3px 0 0;font-size:12.5px;color:#6b7280}
+.ui .fb{display:inline-flex;align-items:center;gap:4px;border:1px solid #d1d5db;border-radius:10px;padding:6px 10px;font-size:12px;color:#6b7280;background:#fff;margin-left:6px;white-space:nowrap}
+.ui .fb b{color:#0f2a3d;font-weight:600}
+.ui .pg{padding:18px 28px}
+.ui .sl{font-size:10px;font-weight:700;letter-spacing:.07em;color:#6b7280;text-transform:uppercase;margin:4px 0 8px}
+.ui .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(15,42,61,.04)}
+.ui .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ui .ch b{font-size:15px;display:block}
+.ui .ch small{font-size:12px;color:#6b7280}
+.ui .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ui .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ui .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ui .kc small{font-size:10px;font-weight:700;letter-spacing:.06em;color:#6b7280;text-transform:uppercase}
+.ui .kc b{display:block;font-size:27px;letter-spacing:-.02em;margin:2px 0}
+.ui .kc span{font-size:11.5px;color:#6b7280}
+.ui .mc{display:flex;flex-direction:column;gap:9px}
+.ui .mc.on{border:1.5px solid #005b94}
+.ui .mc .r1{display:flex;justify-content:space-between;align-items:center}
+.ui .mc .r1 small{font-size:10px;font-weight:700;letter-spacing:.06em;color:#6b7280;text-transform:uppercase}
+.ui .mc.on .r1 small{color:#005b94}
+.ui .bd{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:#ecfdf3;color:#15803d;border:1px solid #bbf7d0}
+.ui .bd.b{background:#eaf3fb;color:#005b94;border-color:#cce3f1}
+.ui .bd.s{background:#f3f4f6;color:#374151;border-color:#e5e7eb}
+.ui .mc .v{font-size:23px;font-weight:700;letter-spacing:-.02em}
+.ui .mc .v span{font-size:12px;color:#6b7280;font-weight:400;margin-left:4px}
+.ui .mc .sb{display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280}
+.ui .mc .sb b{color:#0f2a3d}
+.ui .mc em{font-style:normal;font-size:11.5px;color:#9ca3af}
+.ui .pb{height:6px;border-radius:9px;background:#e8eef4;overflow:hidden}
+.ui .pb i{display:block;height:6px;border-radius:9px;background:#005b94}
+.ui table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ui th{text-align:left;font-size:10px;letter-spacing:.05em;color:#6b7280;background:#f8fafc;padding:9px 12px;font-weight:700;text-transform:uppercase;border-bottom:1px solid #eef0f3}
+.ui td{padding:9px 12px;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+.ui td.r,.ui th.r{text-align:right}
+.ui tr.tot td{background:#f8fafc;font-weight:600;border-bottom:0}
+.ui .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+.ui .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid}
+.ui .dots3{color:#9ca3af;font-weight:700;letter-spacing:1px}
+.ui .btn{background:#005b94;color:#fff;border-radius:8px;padding:7px 13px;font-weight:600;font-size:12px;display:inline-block;white-space:nowrap}
+.ui .btn.ghost{background:#fff;color:#374151;border:1px solid #d1d5db}
+.ui .srch{border:1px solid #d1d5db;border-radius:8px;padding:6px 10px;font-size:12px;color:#9ca3af;background:#fff;display:inline-block;min-width:170px}
+.ui .tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid #e5e7eb;font-size:13px}
+.ui .tabs span{padding:12px 10px 10px;color:#6b7280}
+.ui .tabs span.on{color:#005b94;font-weight:600;border-bottom:2px solid #005b94}
+.ui .stl{font-size:13.5px;font-weight:600;color:#005b94;margin:0 0 6px}
+.ui .muted{color:#6b7280;font-size:12px}
+.ui .lbl{font-size:12px;font-weight:600;margin:9px 0 4px;color:#374151}
+.ui .inp{border:1px solid #d1d5db;border-radius:8px;padding:7px 10px;min-height:33px;font-size:12.5px;background:#fff;color:#374151}
+.ui .inp.ph{color:#9ca3af}
+.ui .inp.focus{border-color:#005b94;box-shadow:0 0 0 3px rgba(0,91,148,.15)}
+.ui .inp.ro{background:#f3f4f6}
+.ui .fr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
+.ui .fr>span{font-size:12.5px;font-weight:600;color:#374151}
+.ui .tgr{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.ui .tg{width:38px;height:21px;border-radius:11px;background:#d1d5db;position:relative;flex:none}
+.ui .tg::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ui .tg.on{background:#005b94}
+.ui .tg.on::after{left:19px}
+.ui .seg{display:inline-flex;border:1px solid #d1d5db;border-radius:8px;overflow:hidden}
+.ui .seg span{padding:6px 18px;font-size:12.5px;font-weight:500;border-right:1px solid #d1d5db;background:#fff}
+.ui .seg span:last-child{border-right:0}
+.ui .seg span.on{background:#005b94;color:#fff}
+.ui .seg2{display:inline-flex;padding:3px;gap:2px;border-radius:11px;background:#f5f7fa;border:1px solid #e5e7eb}
+.ui .seg2 span{padding:4px 11px;border-radius:8px;font-size:11.5px;color:#6b7280}
+.ui .seg2 span.on{background:#fff;border:1px solid #e5e7eb;color:#0f2a3d;font-weight:600}
+.ui .cbx{width:16px;height:16px;border-radius:4px;border:2px solid #d1d5db;display:inline-block;vertical-align:middle;position:relative}
+.ui .cbx.on{background:#005b94;border-color:#005b94}
+.ui .cbx.on::after{content:"";position:absolute;left:4px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui .veil{position:absolute;inset:0;background:rgba(15,42,61,.45);z-index:8}
+.ui .modal{position:absolute;z-index:9;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(15,42,61,.3);overflow:hidden}
+.ui .mh{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.ui .mh b{font-size:17px;display:block}
+.ui .mh small{font-size:12px;color:#6b7280}
+.ui .mb{padding:4px 20px 14px}
+.ui .mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e5e7eb;background:#f9fafb}
+.ui .menu{position:absolute;z-index:7;width:150px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:4px;font-size:12.5px}
+.ui .menu div{padding:6px 8px;border-radius:5px}
+.ui .menu div.on{background:#eef4fa}
+.ui .menu div.dg{color:#dc2626}
+.ui .bsec{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px}
+.ui .bsec>b{display:block;padding:9px 12px;font-size:12.5px;font-weight:600}
+.ui .bsec>div{padding:0 12px 6px;border-top:1px solid #f0f2f5}
+.ui .bf{display:grid;grid-template-columns:230px 160px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px}
+.ui .bf .inp{padding-left:22px;position:relative}
+.ui .bf .inp::before{content:"$";position:absolute;left:9px;color:#9ca3af}
+.ui .stars{color:#f59e0b;letter-spacing:1px}
+.ui .stars s{color:#d1d5db;text-decoration:none}
+.ui .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:#374151}
+.ui .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ui .kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:6px 12px;font-size:12.5px}
+.ui .kv span:nth-child(odd){color:#6b7280}
+.ui .ask{position:absolute;right:22px;bottom:18px;z-index:6;background:#005b94;color:#fff;border-radius:999px;padding:9px 15px;font-weight:600;font-size:12.5px;box-shadow:0 6px 18px rgba(0,91,148,.35)}
+.ui .da{position:absolute;z-index:9;width:340px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 14px 40px rgba(15,42,61,.25);overflow:hidden}
+.ui .da .dh{background:#005b94;color:#fff;padding:9px 12px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between}
+.ui .da .msg{margin:10px 12px;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.45}
+.ui .da .msg.a{background:#f3f6f9;margin-right:30px}
+.ui .da .msg.u{background:#005b94;color:#fff;margin-left:70px}
+.ui .da .sug{margin:4px 12px;border:1px solid #e5e7eb;border-radius:9px;padding:6px 10px;font-size:11.5px;color:#374151}
+.ui .da .sug.on{border-color:#005b94;background:#eaf3fb}
+.ui .da .in{margin:10px 12px 12px;border:1px solid #d1d5db;border-radius:9px;padding:7px 10px;font-size:12px;color:#9ca3af}
+.ui .rel{display:flex;justify-content:space-between;gap:10px}
+.ui .rel b{font-size:13.5px;display:block}
+.ui .rel span{font-size:12px;color:#6b7280}
+.ui .img{border-radius:10px;background:linear-gradient(135deg,#cfe0ee,#9fc3df 55%,#7aa9cf);position:relative}
+</style>
+<meta name="ls-guide" content="wm">
+<link rel="stylesheet" href="assets/ls-brand.css">
+</head>
+<body>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h1>Workplace Manager User Guide</h1>
+        <p>Run your company's flexible workspace program: who can book, where they can book and how much they can spend, then see adoption, engagement, spend and reviews for every team.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Teams</b><span>Invites, permissions and budgets</span></div>
+        <div class="fact"><b>Locations</b><span>Offices, preferred spaces and brands</span></div>
+        <div class="fact"><b>Activity</b><span>Every reservation, search and review</span></div>
+      </div>
+    </div>
+    <div class="stage" id="heroStage" data-w="1240" data-h="900"></div>
+    <div class="tourtxt" id="tourTxt" aria-live="polite"><span class="n">?</span><b>Take the tour</b><span>Select a numbered marker on the screen to see what that part of the Workplace Manager dashboard does.</span></div>
+    <p class="note" style="margin-top:10px">Screens in this guide are recreated from the product and show sample data for a fictional company, Northwind Analytics. People, venues and amounts are made up.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#start">Getting started</a><a href="#dashboard">Dashboard</a><a href="#figures">How figures work</a><a href="#teams">Teams</a><a href="#permissions">Permissions and budgets</a><a href="#locations">Locations</a><a href="#activity">Activity</a><a href="#setup">Setup</a><a href="#branding">Branding</a><a href="#integrations">Integrations</a><a href="#ask">Ask about your data</a><a href="#connections">Other products</a><a href="#watch">Watch</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band sec" id="start"><div class="wrap split">
+  <div class="txt">
+    <h2>Getting started</h2>
+    <p>Workplace Manager is where your company runs its LiquidSpace workspace program. Your employees (members) search and book space on the LiquidSpace Marketplace; you decide which teams they belong to, what they can see and book, what they can spend, and how the program looks to them. Then you watch how it's used.</p>
+    <h3 id="who">Who it's for</h3>
+    <p>This guide is written for your company's workplace administrator: the person who invites employees, sets policies and reports on the program.</p>
+    <h3 id="account">How your account is set up</h3>
+    <p>LiquidSpace sets up your enterprise account first: your company record and address, your contacts, and whether you use on-demand space, dedicated space or both. LiquidSpace then turns on Workplace Manager and adds your first admins. From there you run it yourself.</p>
+    <h3 id="getting-around">Getting around</h3>
+    <ol class="steps">
+      <li>Sign in to LiquidSpace and open your company's workplace management area.</li>
+      <li>In the left menu, open <b>Workplace Operations</b>, then <b>Workplace Manager</b>.</li>
+      <li>Choose a page. <b>Activity</b> opens to <b>Reservations</b>, <b>Searches</b> and <b>Reviews</b>.</li>
+    </ol>
+    <dl class="defs">
+      <dt>Dashboard</dt><dd>Adoption, engagement, spend and reviews at a glance.</dd>
+      <dt>Teams</dt><dd>Members, invites, permissions, budgets and payment methods.</dd>
+      <dt>Locations</dt><dd>Your offices, preferred spaces and the brands members can see.</dd>
+      <dt>Activity</dt><dd>Every reservation, search and review, with exports.</dd>
+      <dt>Setup</dt><dd>Account details, admins, enrollment, single sign-on and integrations.</dd>
+      <dt>Branding</dt><dd>Your logo, onboarding, member portal and emails.</dd>
+    </dl>
+    <div class="tip">License Administrator and Transaction Manager sit in the same menu. See <a href="#connections">how the products fit together</a>.</div>
+  </div>
+  <div class="stage" data-scr="nav" data-w="560" data-h="520"></div>
+</div></section>
+
+<section class="band sec" id="dashboard"><div class="wrap split wide">
+  <div class="txt">
+    <h2>The Dashboard</h2>
+    <p>The Dashboard sums up the whole program. Use the filters at the top right to change what it covers: <b>Region</b>, <b>Team</b> and <b>Period</b> (for example, the last 12 months). Every card and table uses the same filters, so the figures agree with each other.</p>
+    <h3 id="portfolio-overview">Portfolio overview</h3>
+    <p>Four headline figures: <b>Active team members</b>, <b>Total reservations</b>, <b>Cost per reservation</b> and <b>Active venues</b>. <a href="#figures">How each one is calculated</a>.</p>
+    <h3 id="performance">Performance</h3>
+    <p>Four cards: <b>Adoption</b>, <b>Engagement</b>, <b>Spend</b> and <b>Reviews</b>. Each shows its main figure, a progress bar and a trend badge. Select a card to drill in: the table below switches to that measure, broken down team by team with counts and percentages:</p>
+    <dl class="defs">
+      <dt>Adoption</dt><dd>Team adoption: invited, joined and the adoption rate.</dd>
+      <dt>Engagement</dt><dd>Team engagement: joined, booked and the engagement rate.</dd>
+      <dt>Spend</dt><dd>Team spend: count and spend for on-demand, dedicated and total.</dd>
+      <dt>Reviews</dt><dd>The latest five ratings: who, team, date, stars and comments.</dd>
+    </dl>
+    <p>Type in <b>Filter teams</b> to find a team, and choose <b>5</b> or <b>10 per page</b>.</p>
+    <h3 id="metric-tooltips">Metric explainers</h3>
+    <p>Not sure what a figure counts? Hover over the <b>ⓘ</b> next to a card's title. A tooltip explains the metric in a sentence, for example that Adoption is people who joined out of everyone invited. The full calculations are in <a href="#figures">How the figures are calculated</a>.</p>
+    <h3 id="multi-currency">Spend in more than one currency</h3>
+    <p>If your members book in more than one currency (for example, dollars in the US and euros in Lisbon), the Spend table shows a <b>+</b> next to each team with spend in several currencies. Select it to list that team's reservations and spend in each currency.</p>
+    <h3 id="trends">Trends</h3>
+    <p><b>Trends over time</b> charts adoption, engagement or spend by month. Choose the measure and <b>12</b>, <b>6</b> or <b>3 months</b>. Underneath: the <b>Period average</b>, the <b>Peak</b> and <b>Total growth</b> from the first month to the last.</p>
+    <h3 id="footprint">Footprint and people</h3>
+    <p>At the bottom of the Dashboard, the <b>Activity Map</b> shows where people have worked, with bigger dots for more spend. Alongside it, <b>Top Locations</b> lists the venues members visit most, with their reservations and spend: a quick read on which spaces people prefer. <b>Top markets</b> ranks the five metros with the most spend, with reservations and the average cost per reservation. <b>Most engaged employees</b> ranks people by bookings and spend.</p>
+    <h3 id="usage-patterns">Usage patterns</h3>
+    <p><b>Bookings by status</b> and <b>Weekly usage</b> cover the last 30 days. <b>Space type usage</b> and <b>Gathering type</b> (how many people each booking was for) cover the past 90 days.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Dashboard views" id="dashTabs"></div>
+    <div class="stage" id="dashStage" data-w="1240" data-h="960"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="figures"><div class="wrap">
+  <h2>How the figures are calculated</h2>
+  <p>Every figure comes from your members' activity on LiquidSpace in the period you've chosen. The worked examples use the sample figures on this page's screens (Northwind Analytics, last 12 months).</p>
+  <div class="tblwrap"><table class="calc">
+    <thead><tr><th>Figure</th><th>How it's calculated</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Adoption rate</td><td>Members who have joined ÷ members invited.</td><td>1,160 ÷ 1,380 = 84%</td></tr>
+      <tr><td>Engagement rate</td><td>Members who booked at least once in the last 12 months ÷ members who have joined.</td><td>867 ÷ 1,160 = 75%</td></tr>
+      <tr><td>Active team members</td><td>Members who have joined and booked in the period. The same number as Engagement's <b>Active</b>.</td><td>867</td></tr>
+      <tr><td>Total reservations</td><td>Every reservation in the period: on-demand and dedicated, all space types.</td><td>2,631 on-demand + 9 dedicated = 2,640</td></tr>
+      <tr><td>Spend</td><td>On-demand reservation costs plus dedicated reservation costs.</td><td>$395,248 + $112,400 = $507,648 (shown as $508K)</td></tr>
+      <tr><td>Cost per reservation</td><td>Total spend ÷ total reservations.</td><td>$507,648 ÷ 2,640 = $192</td></tr>
+      <tr><td>Share of spend</td><td>The top market's spend ÷ total spend.</td><td>Chicago $71,070 ÷ $507,648 = 14%</td></tr>
+      <tr><td>Active venues</td><td>Venues with at least one reservation, and the number of metro areas they're in.</td><td>286 venues in 24 metros</td></tr>
+      <tr><td>Reviews</td><td>The average star rating of members' reviews. The coloured bar shows the split of positive, neutral and negative reviews.</td><td>4.5 from 212 reviews</td></tr>
+      <tr><td>Trend badge</td><td>How the figure changed compared with the previous period of the same length.</td><td>Spend +18.4%</td></tr>
+      <tr><td>Market average</td><td>A market's spend ÷ its reservations.</td><td>Chicago $71,070 ÷ 352 = $202</td></tr>
+      <tr><td>Total growth</td><td>(Last month − first month) ÷ first month, for the chart's measure and period.</td><td>Adoption 70% → 84% = +20%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip">Adoption tells you whether people have accepted their invitation. Engagement tells you whether the people who joined actually book. A team with high adoption and low engagement has signed up but isn't using the program yet.</div>
+</div></section>
+
+<section class="band sec" id="teams"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Teams</h2>
+    <p>Members belong to teams, and teams carry the rules: who owns them, where their members can book and what they can spend. The left column lists every team with its member count; select one to work on it. Its settings sit in five tabs: <b>Members</b>, <b>General</b>, <b>Permissions</b>, <b>Communications</b> and <b>Reports</b>.</p>
+    <h3 id="add-members">Add members</h3>
+    <ol class="steps">
+      <li>Select the team, then <b>Add Member</b>.</li>
+      <li>Enter the <b>Full Name</b> and <b>Email</b> (both required). Add the title, company, <b>Geo-City</b> and <b>Geo-Country</b> (their home base), phone, account ID, <b>Cost Center</b> and notes if you use them.</li>
+      <li>Choose <b>Send Invite</b>. The member receives your branded invitation email and shows as <b>Pending</b> until they join.</li>
+    </ol>
+    <p><b>Resend Invites</b> nudges everyone who hasn't joined.</p>
+    <h3 id="import-members">Import Members in bulk</h3>
+    <p>To manage many people at once, choose <b>Import</b>. <b>Import Members</b> takes a CSV or Excel file with one row per person and an action for each: <b>Invite</b>, <b>Update</b> (change their details or team), <b>Suspend</b> or <b>Remove</b>.</p>
+    <ol class="steps">
+      <li>Choose <b>Import</b>, then <b>Download template</b> if you need the column layout.</li>
+      <li>Fill in a row per person: name, email, home base, cost center and the action.</li>
+      <li>Upload the file, check the preview and choose <b>Import</b>. People already on the team with nothing to change are skipped.</li>
+    </ol>
+    <h3 id="member-list">The member list</h3>
+    <p>The <b>Members</b> tab lists each member's <b>Name</b>, <b>Email</b>, join date (shown as <b>Created</b>), <b>Home Base</b> and <b>Status</b>. Use <b>Search members</b> at the top to find someone by any of them. <b>Download CSV</b> exports the whole member list, with each member's team, as CSV or Excel (from the arrow). The file is prepared on the team's <b>Reports</b> tab; download it there when it's ready.</p>
+    <h3 id="member-status">Member status</h3>
+    <dl class="defs">
+      <dt>Active</dt><dd>Has joined and can book.</dd>
+      <dt>Pending</dt><dd>Invited but hasn't joined yet. Counts toward invited, not joined.</dd>
+      <dt>Suspended</dt><dd>Can't book. Use the row's <b>⋯</b> menu to <b>Remove</b> someone who has left.</dd>
+    </dl>
+    <h3 id="new-team">Create a team</h3>
+    <p>Choose <b>New Team</b> under the team list, enter a <b>Team Name</b> and an <b>Owner</b> email, and choose <b>Create Team</b>. Teams usually follow how you fund space: by department, region or program.</p>
+    <p><b>Domain Unassigned</b> holds people who enrolled with your company email domain but haven't been placed on a team yet. Move them onto a team so the right rules apply.</p>
+    <h3 id="team-general">General</h3>
+    <p>The team's <b>Name</b>, its <b>Owner</b>, extra <b>Admins</b> who can manage it, and <b>Notification Emails</b> that receive the team's booking notifications. Choose <b>Save</b>.</p>
+    <h3 id="communications">Communications and Reports</h3>
+    <p><b>Communications</b> lets a team override your default banner and popup (set in <a href="#branding">Branding</a>). <b>Reports</b> lists the exports created for the team, including member list downloads.</p>
+    <h3 id="member-detail">A member's detail page</h3>
+    <p>Select a member's name, on Teams or in <a href="#activity">Activity</a>, to open their detail page. It has four tabs:</p>
+    <dl class="defs stack">
+      <dt>Profile</dt><dd>When their profile was created, when they joined the team and when they were last active, their <b>Spend this month</b> against their budget, and their details (title, email, location, cost center, notes).</dd>
+      <dt>Permissions</dt><dd>Their <b>Team</b> (choose <b>Edit</b> to move them), the booking permissions that come with it, and their personal budget. <b>Enable Payment Type</b> shows the team's payment card. Turn it off for this person when they need to pay with a personal card, then choose <b>Add Payment Method</b> to add one for them.</dd>
+      <dt>Activity</dt><dd>Current, future and past reservations, plus the <b>Event Log</b>: the things they did besides booking, such as favoriting a space, requesting dedicated space, leaving a review or accepting their invitation.</dd>
+      <dt>Insights</dt><dd>Active reservations against their total, their average review, total spend and where they book.</dd>
+    </dl>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Teams screens" id="teamsTabs"></div>
+    <div class="stage" id="teamsStage" data-w="1240" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="permissions"><div class="wrap split">
+  <div class="txt">
+    <h2>Permissions and budgets</h2>
+    <p>The <b>Permissions</b> tab sets the team's rules. Each block has its own <b>Save</b>.</p>
+    <h3 id="location-permissions">Location Permissions</h3>
+    <dl class="defs">
+      <dt>Open</dt><dd>Every space on the LiquidSpace Marketplace is discoverable and bookable. The Booking Type and Space Type switches are hidden.</dd>
+      <dt>Limited</dt><dd>Restrict what members can find. Choose the <b>Booking Type</b> (hourly and/or monthly spaces), the <b>Space Type</b> (meeting spaces, offices, desks, event spaces) and whether to show only <b>LiquidSpace PRO</b> locations.</dd>
+      <dt>None</dt><dd>No Marketplace spaces. Members see only your HQ and preferred locations, if you have any (<b>Display only preferred venues</b>: <b>Default</b>, <b>HQ Only</b> or <b>Preferred Only</b>). Rarely used; it's also how you give someone a LiquidSpace account without booking rights.</dd>
+    </dl>
+    <h3 id="budgets">Budget Limits</h3>
+    <dl class="defs stack">
+      <dt>Hourly / Daily Budget Settings</dt><dd><b>Team Budget (per month)</b>, <b>Member Limit (per day)</b> and <b>Member Limit (per month)</b>.</dd>
+      <dt>Dedicated Budget Settings</dt><dd><b>Team Dedicated Budget</b> and <b>Member Dedicated Budget</b>, both per month.</dd>
+      <dt>Enhanced Budget Settings</dt><dd>A cap per reservation for coworking desks, meeting rooms, office space and event space, and <b>Disable credit card entry by team member</b>.</dd>
+    </dl>
+    <p>Members see a warning when a booking would go over their limit. Whether they can go ahead is set per member (<b>Allow member to exceed budget limits</b>: inherit from the team, allow or disallow).</p>
+    <h3 id="budget-alerts">Team budget alerts</h3>
+    <p>The <b>Team Budget (per month)</b> is the total for everyone on the team combined. LiquidSpace sends a notification when the month's spend reaches <b>50%</b>, <b>75%</b> and <b>100%</b> of it. With the Engineering team's $12,000 budget, that's at $6,000, $9,000 and $12,000.</p>
+    <h3 id="limits-together">How the limits work together</h3>
+    <p>Team, daily and monthly limits all apply at once, and a booking has to fit inside every one. For example, a member with a <b>$100</b> daily limit and a <b>$500</b> monthly limit can book up to $100 in a day and up to $500 in the month: five $100 days use up the month. Their bookings also count toward the team budget.</p>
+    <h3 id="booking-details">Booking Details and Payment Methods</h3>
+    <p>Turn on <b>Require Reason for Booking</b> to ask members why they're booking. Under <b>Payment Methods</b>, choose <b>Add Payment Method</b> to pay centrally for the team's bookings:</p>
+    <dl class="defs">
+      <dt>Credit Card</dt><dd>A corporate card or purchasing card (P-card).</dd>
+      <dt>Bank Account</dt><dd>ACH payment from your bank account, connected securely through Plaid.</dd>
+    </dl>
+    <p>Members book on the team's payment method without entering a card. To let one person pay with their own card instead, use <b>Enable Payment Type</b> on their <a href="#member-detail">detail page</a>.</p>
+    <h3 id="marketplace-account">Marketplace accounts</h3>
+    <p>Some companies pre-fund the bookings they expect for a period, such as a quarter or a year. LiquidSpace then sets up a <b>Marketplace account</b> once the pre-funding is received, and bookings draw down from it. It shows as <b>Marketplace Account</b> in the payment method column of your reservations. Ask your account manager if you'd like to pay this way.</p>
+    <div class="tip">Leave a budget field blank for no limit. Set member limits first; a team budget alone doesn't stop one person using it all.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Permission screens" id="permTabs"></div>
+    <div class="stage" id="permStage" data-w="820" data-h="840"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="locations"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Locations</h2>
+    <p>Locations controls which places your members are pointed to. It has two tabs: <b>HQ &amp; Preferred Locations</b> and <b>Brands</b>.</p>
+    <h3 id="hq-preferred">HQ and preferred locations</h3>
+    <dl class="defs">
+      <dt>HQ</dt><dd>Your own offices, owned or leased. They appear on the member map with your company logo pin, and you can steer people to them first. An HQ is private to your company: only your members see it.</dd>
+      <dt>Preferred</dt><dd>Flex spaces you want people to use: usually dedicated space you already pay for, or venues you've agreed rates with. They're kept as a venue group and marked with a star pin on the member map.</dd>
+    </dl>
+    <p>The table shows the type, venue, description, city, state, <b>Geofence</b> and <b>Radius (mi)</b>. Use the row's <b>⋯</b> menu to <b>Edit</b> or <b>Remove</b>.</p>
+    <h3 id="add-hq">Add an HQ</h3>
+    <ol class="steps">
+      <li>Choose <b>Add HQ</b>, then enter the <b>Name</b> and the <b>Venue</b>.</li>
+      <li>Turn on <b>Geofence</b>, set the <b>Radius (miles)</b> and write the <b>Message</b> members see when they search inside it.</li>
+      <li>Optionally turn on <b>Custom CTA</b> and add the button text and link (for example, to your desk booking tool). Choose <b>Save</b>.</li>
+    </ol>
+    <p><b>Add Preferred Location</b> asks for a <b>Name</b> and a <b>Venue Group</b>.</p>
+    <h3 id="geofence">What a geofence does</h3>
+    <p>When a member searches within the radius of an office, they see your message and button, pointing them to the space you already have, and flex spaces inside the radius are restricted. Companies use it to stop people paying for flex space next door to an office.</p>
+    <h3 id="member-map">What members see</h3>
+    <p>On the member search map, each HQ shows with your company logo pin (set its label and colours in <a href="#branding">Branding</a>) and each preferred location with a star pin. Members can turn on the <b>Preferred only</b> filter to see just your preferred locations.</p>
+    <h3 id="custom-cta">Hand off to your own booking system</h3>
+    <p>LiquidSpace can make HQ desks and meeting rooms bookable itself, but many companies manage their own offices in a separate system, such as an IWMS or desk booking tool. A <b>Custom CTA</b> (call to action) on the HQ connects the two: when a member wants a desk or room at that office, the button sends them straight to your system to book it. LiquidSpace shows a short confirmation that they're leaving for your booking system. See <a href="#int-iwms">workplace systems</a> under Integrations.</p>
+    <h3 id="brands">Brands</h3>
+    <p>Choose which coworking brands members can discover: <b>Open</b> (all), <b>Limited</b> (tick the brands you allow, with the number of locations each has) or <b>None</b>. Use <b>Preview</b> in a brand's menu to see its locations, then choose <b>Save</b>.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Location screens" id="locTabs"></div>
+    <div class="stage" id="locStage" data-w="1240" data-h="880"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="activity"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Activity</h2>
+    <p>Activity holds the detail behind the Dashboard. Each page has a chart and a detailed table underneath. The chart starts on the last 12 months; the table starts on the current month (the screens here are set to the last 12 months).</p>
+    <h3 id="activity-filters">Filters, search and downloads</h3>
+    <dl class="defs stack">
+      <dt>Date filter</dt><dd>At the top right: this month, last month, last quarter or the last 12 months. It sets the period for the detailed table.</dd>
+      <dt>Team filter</dt><dd>Also at the top right. It narrows both the chart and the table to one team.</dd>
+      <dt>Search and sort</dt><dd>Type in <b>Search</b> to find rows by any field (member, venue, city and so on). Select a column heading to sort by it.</dd>
+      <dt>Download CSV</dt><dd>Exports the table, or choose Excel from the arrow. The file is prepared on the <b>Reports</b> tab; download it there when processing is complete.</dd>
+    </dl>
+    <h3 id="reservations">Reservations</h3>
+    <p><b>Reservations and spend</b> charts monthly on-demand and dedicated reservations as bars, with total, on-demand and dedicated spend as lines. Below it, three tabs:</p>
+    <dl class="defs">
+      <dt>On-Demand</dt><dd>Date, member, team, location, venue, space, cost and status (<b>Future</b>, <b>Active</b>, <b>Completed</b>, <b>Cancelled</b>). The footer totals reservations, bookers, teams, cities, venues and spend.</dd>
+      <dt>Dedicated</dt><dd>Start and end dates, venue, workspace, booker, total cost, setup fee, deposit, incidentals and payment method.</dd>
+      <dt>Reports</dt><dd>Exports you've run, with their parameters and status. <b>Download</b> or <b>Delete</b> each one.</dd>
+    </dl>
+    <p>A row's <b>⋯</b> menu opens <b>View Details</b>, <b>View Receipt</b> and <b>View Summary</b>, and <b>Cancel</b> for future on-demand bookings.</p>
+    <h3 id="member-profile">Member profile</h3>
+    <p>Select a member's name to open their profile. <b>Profile</b> shows when they were created and joined, their spend this month against budget, and their details. <b>Permissions</b> lets you change their team, Marketplace access, personal budget and payment type. <b>Activity</b> lists current and past reservations and the Event Log; <b>Insights</b> sums up reservations, reviews, spend and where they book. More in <a href="#member-detail">A member's detail page</a>.</p>
+    <h3 id="searches">Searches</h3>
+    <p><b>Searches over time</b>, then every search: member, team, what they searched for, hourly or monthly, capacity, space type and the number of results. Use it to see where members look for space, spot gaps where searches return little, and troubleshoot when someone can't find a space they expect. <b>View Details</b> shows the filters used and the first page of results. Tick <b>Show System Searches</b> to include automatic ones.</p>
+    <div class="tip">Searches with few or no results in a city are a signal: either a geofence or permission is working as intended, or there's demand you don't yet serve.</div>
+    <h3 id="reviews">Reviews</h3>
+    <p><b>Reviews over time</b>, then each review: date, member, team, venue, stars and comment. <b>View Details</b> adds the reservation date and venue address.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Activity screens" id="actTabs"></div>
+    <div class="stage" id="actStage" data-w="1240" data-h="960"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="setup"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Setup</h2>
+    <p>Account-wide settings, in four tabs.</p>
+    <h3 id="setup-general">General</h3>
+    <p>Your program's <b>Name</b> and <b>Description</b>, the <b>Contact Name</b> and <b>Contact Email</b> members see for help, and your address. Your LiquidSpace contacts (<b>Primary Sales Rep</b>, <b>Account Manager</b>) and <b>Account Status</b> are set by LiquidSpace.</p>
+    <h3 id="admins">Admins</h3>
+    <p>Admin permissions: everyone listed here has admin-level access to all of Workplace Manager. Choose <b>Add Admin</b> and enter an email to invite one; they show <b>Invited</b> until they accept. Use <b>⋯</b> to <b>Remove</b> one. To let someone look after a single team instead, add them as an admin on that team's <a href="#team-general">General</a> tab.</p>
+    <h3 id="enrollment">Enrollment and single sign-on</h3>
+    <p>Decide how people get in. <b>Invitation required</b> means only people you invite (or import) can join. <b>Open sign-up</b> lets people join from your portal's sign-up screen without an invite.</p>
+    <dl class="defs stack">
+      <dt>Enrollment Configuration</dt><dd><b>Enable Automatic Enrollment</b>: anyone with a verified email on an approved domain can sign up through your portal URL, without an invite. Automatic Enrollment needs a <b>Default Team</b>: everyone who enrolls this way joins that team, and gets its permissions and budgets, until you move them.</dd>
+      <dt>SSO: Basic Info</dt><dd><b>Enable SSO</b> (SAML 2.0), your <b>Email Domains</b>, and the <b>Assertion Consumer Endpoint</b> and <b>Federation Metadata</b> your identity team needs.</dd>
+      <dt>SSO: Advanced</dt><dd>Your identity provider's sign-in and logout URLs, session length, certificate and authentication options.</dd>
+      <dt>SCIM Provisioning</dt><dd>Keep members in step with your directory: provision people, sync profile changes and group membership, and deactivate people you remove.</dd>
+    </dl>
+    <h3 id="setup-integrations">Integrations tab</h3>
+    <p><b>API Clients</b> lets your systems read reservations, members and reports. LiquidSpace creates the client; you assign it, edit its scopes or revoke it. <b>Slack</b> sends booking notifications to your workspace. For everything LiquidSpace connects to, see <a href="#integrations">Integrations</a>.</p>
+    <div class="tip">Set up SSO and automatic enrollment with your identity team before inviting a large population. People then join by signing in, and adoption takes care of itself.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Setup screens" id="setupTabs"></div>
+    <div class="stage" id="setupStage" data-w="1240" data-h="900"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="branding"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Branding</h2>
+    <p>Make the program look like yours, on the web, in the member portal and in email. Four tabs:</p>
+    <dl class="defs stack">
+      <dt id="brand-general">General</dt><dd>The <b>Header Preview</b> and <b>Header Image</b> (your header logo, JPG or PNG up to 5 MB) and the <b>HQ Pin</b> that marks your offices on the member search map: its label, <b>Color</b> (the pin's background), <b>Color hover</b> (the background when a member points at it) and logo.</dd>
+      <dt id="onboarding">Onboarding</dt><dd>Your portal's landing page: the images and <b>Welcome</b> message, title and content new members see, plus a <b>Get Started Video</b>.</dd>
+      <dt id="portal">Portal</dt><dd><b>Enable Portal</b>, its <b>URL</b> and <b>Type</b> (Marketplace, Curated or Private). The <b>FAQ Editor</b> holds the questions and answers members see; tick <b>Visible</b> to publish one. The <b>Banner</b> and <b>Popup</b> explain your program's rules; <b>Force Popup</b> shows the popup until members acknowledge it.</dd>
+      <dt id="email">Email</dt><dd><b>Enable Branded Email</b>, the <b>From</b> name, <b>Program Name</b> and the <b>Custom Invite Message</b> new members receive.</dd>
+    </dl>
+    <h3 id="first-time">Pop-up banners and the first-time experience</h3>
+    <p>Together these make up what a new member sees: your branded invitation email, the Onboarding landing page, then your banner and popup. Turn on <b>Force Popup</b> so everyone reads your rules once before booking. Teams can override the banner and popup on their own <a href="#communications">Communications</a> tab, and the custom FAQ stays available whenever members need it.</p>
+    <div class="tip">Put your rules in the FAQ and popup in plain words: the daily and monthly budget, the geofence around offices, and who to contact for exceptions. Most questions to admins are answered there.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Branding screens" id="brandTabs"></div>
+    <div class="stage" id="brandStage" data-w="1240" data-h="900"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="integrations"><div class="wrap">
+  <h2>Integrations</h2>
+  <p>LiquidSpace connects to the systems your company and your members already use: your workplace and HR systems, your identity provider, the tools people talk in, and your reporting. Most of these are set up by LiquidSpace working with your IT team, so you rarely configure them yourself. Talk to your account manager to start one. The <a href="#setup-integrations">Integrations tab</a> in Setup is where you see API clients and connect Slack.</p>
+  <div class="intg">
+    <div>
+      <h3 id="int-iwms"><i>WS</i>Workplace systems (IWMS)</h3>
+      <p>Book desks and rooms in your owned or leased offices through LiquidSpace, or hand members off to the system you already use. LiquidSpace can integrate with any IWMS. A <a href="#custom-cta">Custom CTA</a> on an HQ sends members booking there straight to your system.</p>
+      <div class="chips"><span class="chip">Kadence</span><span class="chip">Eptura</span><span class="chip">Envoy</span><span class="chip">Robin</span><span class="chip">IBM Tririga</span><span class="chip">SpaceIQ</span><span class="chip">Condeco</span><span class="chip">iOffice</span></div>
+    </div>
+    <div>
+      <h3 id="int-hris"><i>HR</i>HR systems (HRIS)</h3>
+      <p>Keep membership in step with your HR records. New starters are provisioned and leavers de-provisioned automatically, so only current employees can book. LiquidSpace can integrate with any HRIS.</p>
+      <div class="chips"><span class="chip">Workday</span><span class="chip">UKG</span><span class="chip">SAP</span><span class="chip">BambooHR</span></div>
+    </div>
+    <div>
+      <h3 id="int-sso"><i>ID</i>Single sign-on and SCIM</h3>
+      <p>Members sign in with their company account through your identity provider, using SAML 2.0. Add SCIM provisioning to create, update and deactivate members from your directory. Both are configured under <a href="#enrollment">Setup, Enrollment &amp; SSO</a>.</p>
+      <div class="chips"><span class="chip">Okta</span><span class="chip">Google Workspace</span><span class="chip">OneLogin</span><span class="chip">ADFS</span><span class="chip">OpenID</span><span class="chip">Ping Identity</span></div>
+    </div>
+    <div>
+      <h3 id="int-comms"><i>✉</i>Communication and productivity</h3>
+      <p>Meet members where they already work: booking notifications and reminders in chat and email, and reservations that are easy to share with colleagues. Connect Slack from the Setup Integrations tab.</p>
+      <div class="chips"><span class="chip">Slack</span><span class="chip">Microsoft Teams</span><span class="chip">Gmail</span><span class="chip">Outlook</span></div>
+    </div>
+    <div>
+      <h3 id="int-data"><i>BI</i>Data API and business intelligence</h3>
+      <p>The LiquidSpace <b>Data API</b> gives your systems the raw reservation, member and reporting data, so your analysts can combine it with other workplace data. LiquidSpace creates an <b>API client</b> with read-only scopes; you see and manage it under Setup, Integrations.</p>
+      <div class="chips"><span class="chip">Domo</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Looker</span><span class="chip">Oracle Cloud</span><span class="chip">Qlik Sense</span></div>
+    </div>
+  </div>
+  <div class="tip">The integrations listed are the most common ones, not the only ones. If your company uses a different system in any of these categories, ask LiquidSpace: most can be connected.</div>
+</div></section>
+
+<section class="band sec" id="ask"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Ask about your data</h2>
+    <p>Choose <b>Ask about this data</b> at the bottom right of the Dashboard. An AI assistant opens with a short summary of the program, then answers questions in plain language, using the same figures as the Dashboard.</p>
+    <ol class="steps">
+      <li>Read the summary: adoption, the biggest markets, cost per reservation and which teams lead or lag.</li>
+      <li>Choose a suggested question, or type your own in <b>Ask a question…</b>.</li>
+      <li>Drag the panel by its header to move it, or minimise it to keep working.</li>
+    </ol>
+    <h3 id="ask-examples">Good questions to ask</h3>
+    <div class="chips"><span class="chip">Which market has the highest spend?</span><span class="chip">Which team has the lowest adoption?</span><span class="chip">What is the peak booking day?</span><span class="chip">Why is cost per reservation going up?</span><span class="chip">Which space types are booked most?</span></div>
+    <div class="tip">Answers are drawn from your data for the filters you've set. Check any figure you plan to quote against the card or table it comes from.</div>
+  </div>
+  <div class="stage" id="askStage" data-scr="ask" data-w="1240" data-h="900"></div>
+</div></section>
+
+<section class="band sec" id="connections"><div class="wrap">
+  <h2>How it fits with the other products</h2>
+  <p>Workplace Manager runs the program day to day. The other LiquidSpace products cover the agreements behind it, the deals that change it and the place members book.</p>
+  <div class="links">
+    <div><b>License Administrator</b><p>Tracks every dedicated license and lease: cost, terms and payments. The dedicated spaces you hold licenses for are usually your <b>Preferred</b> locations here, and their reservations make up the dedicated part of Spend.</p><a href="license-administrator-user-guide.html#tracker">License Administrator guide</a></div>
+    <div><b>Transaction Manager</b><p>When Activity shows steady demand in a city you don't serve well (busy searches, few results, high cost per reservation), raise a requirement for new dedicated space and track it through to a deal.</p><a href="transaction-manager-user-guide.html#requirements">Transaction Manager guide</a></div>
+    <div><b>Marketplace</b><p>Where your members search and book. Your location permissions, brands, HQ and preferred locations, geofences, budgets and branding all shape what they see there.</p><a href="marketplace-user-guide.html">Marketplace guide</a></div>
+    <div><b>Workplace Strategist</b><p>Plans what your portfolio should become. Where people book, and how often, is evidence for which offices to keep and where a hub would help.</p><a href="workplace-strategist-user-guide.html#hub">Workplace Strategist guide</a></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="watch"><div class="wrap">
+  <h2>Watch it work</h2>
+  <p>Short animated walkthroughs of the most common jobs. Press play, or step through at your own pace. Prefer a video? <a href="https://claude.ai/artifact/LqVqQiwhSqjyS1J97dB5Mr">Watch the full walkthrough as one video</a>, which you can also download as an MP4.</p>
+  <div class="tabsel" role="group" aria-label="Walkthroughs" id="demoTabs"></div>
+  <div class="player">
+    <div class="stage" id="demoStage" data-w="1240" data-h="960" style="border-radius:0;box-shadow:none"></div>
+    <div class="prog"><i id="demoProg"></i></div>
+    <div class="pbar">
+      <button class="pbtn main" id="demoPlay" type="button">Play</button>
+      <button class="pbtn" id="demoPrev" type="button" aria-label="Previous step">‹</button>
+      <button class="pbtn" id="demoNext" type="button" aria-label="Next step">›</button>
+      <span class="cap" id="demoCap" aria-live="polite"></span>
+      <span class="dots" id="demoDots"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>What's the difference between adoption and engagement?</summary><p>Adoption is the share of invited people who have joined. Engagement is the share of joined people who have booked in the last 12 months. You raise adoption with invites, reminders and single sign-on; you raise engagement with clear rules, good locations and communication.</p></details>
+  <details><summary>Someone says they never got their invite.</summary><p>Find them on their team's Members tab. If they show Pending, choose Resend Invites, and check the address. If you use single sign-on with automatic enrollment, they can simply sign in with their work email.</p></details>
+  <details><summary>Can I stop people booking near our offices?</summary><p>Yes. Add the office as an HQ location with a geofence and a radius. Members searching inside it see your message and button pointing them to the office. For teams that should only use your own space, set Location Permissions to None.</p></details>
+  <details><summary>What happens when a member goes over budget?</summary><p>They see a warning when booking. Whether they can continue depends on the member's setting: inherit from the team, allow or disallow. Change it on the member's profile, under Permissions.</p></details>
+  <details><summary>Will I know when a team is close to its budget?</summary><p>Yes. When a team's spend for the month reaches 50%, 75% and 100% of its Team Budget (per month), LiquidSpace sends a notification. Member daily and monthly limits apply at the same time, so a single person can't use the whole team budget.</p></details>
+  <details><summary>Can a member pay with their own card?</summary><p>Yes. Open their detail page, go to Permissions and turn off Enable Payment Type, so they no longer book on the team's payment method. Then choose Add Payment Method to add their personal card. Everyone else on the team keeps paying centrally.</p></details>
+  <details><summary>Why can't a member book a space near one of our offices?</summary><p>The office is probably an HQ with a geofence. Flex spaces inside its radius are restricted, and members see your message and button pointing them to the office instead (or to your own booking system, if the HQ has a Custom CTA). Check the radius under Locations. The member's team permissions can also hide spaces: look at Location Permissions and Brands for their team.</p></details>
+  <details><summary>Can people join without an invitation?</summary><p>Yes, with open sign-up or Automatic Enrollment under Setup, Enrollment &amp; SSO. Automatic Enrollment needs a Default Team, and everyone who signs up that way lands on it with its permissions and budgets. Move people to the right team afterwards, or import them in bulk.</p></details>
+  <details><summary>How do I suspend or remove a lot of people at once?</summary><p>Use Import Members on the Teams page. Upload a file with a row per person and the action (Invite, Update, Suspend or Remove). If you use SCIM or an HR system integration, leavers are de-provisioned automatically.</p></details>
+  <details><summary>Can LiquidSpace connect to our desk booking or HR system?</summary><p>Usually, yes. LiquidSpace integrates with common workplace systems, HR systems, identity providers, chat tools and BI platforms, and sets most of them up with your IT team. See <a href="#integrations">Integrations</a>.</p></details>
+  <details><summary>Who can see and change these settings?</summary><p>Admins listed under Setup, Admins can manage everything. A team's own admins and owner, set on the team's General tab, look after that team.</p></details>
+  <details><summary>Why don't the team counts on Teams match Adoption?</summary><p>Teams counts everyone on the team, including people who haven't joined. Adoption shows joined against invited for the period and filters you've chosen, and leaves out admin-only teams and Domain Unassigned.</p></details>
+  <details><summary>How do I get the data into our own reports?</summary><p>Use Download CSV or Excel on any Activity page. Large exports appear on the Reports tab when they're ready. For an automatic feed, ask LiquidSpace for an API client and assign it under Setup, Integrations.</p></details>
+  <details><summary>Can I trust the AI's answers?</summary><p>It answers from the same data as the Dashboard, for the filters you've set. It can still misread a question, so check any figure you plan to share against the Dashboard.</p></details>
+  <details><summary>Who changes our account details or LiquidSpace contacts?</summary><p>LiquidSpace. Your account team set up the enterprise account and can update it. Contact your account manager.</p></details>
+</div></section>
+
+<section class="band sec" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div><b>Member</b><span>An employee invited to book through your program.</span></div>
+    <div><b>Team</b><span>A group of members who share an owner, permissions and budgets.</span></div>
+    <div><b>Invited / Joined</b><span>Sent an invitation / accepted it and set up their account.</span></div>
+    <div><b>Adoption</b><span>Joined ÷ invited.</span></div>
+    <div><b>Engagement</b><span>Booked in the last 12 months ÷ joined.</span></div>
+    <div><b>On-demand</b><span>Space booked by the hour or day: desks, meeting rooms, day offices.</span></div>
+    <div><b>Dedicated</b><span>Space booked by the month for a person or team.</span></div>
+    <div><b>Cost per reservation</b><span>Total spend ÷ total reservations.</span></div>
+    <div><b>Active venue</b><span>A venue with at least one reservation in the period.</span></div>
+    <div><b>HQ location</b><span>One of your own offices, shown with your HQ pin.</span></div>
+    <div><b>Preferred location</b><span>A flex space you want members to use first.</span></div>
+    <div><b>Geofence</b><span>A radius around an office where members see your message.</span></div>
+    <div><b>Location Permissions</b><span>Open, Limited or None: what a team can see and book.</span></div>
+    <div><b>LiquidSpace PRO</b><span>Locations that meet LiquidSpace's professional standard.</span></div>
+    <div><b>Home base</b><span>Where a member usually works from.</span></div>
+    <div><b>Domain Unassigned</b><span>People who enrolled by email domain but aren't on a team.</span></div>
+    <div><b>Portal</b><span>Your branded entry point to LiquidSpace for members.</span></div>
+    <div><b>SSO</b><span>Single sign-on: members sign in with their company account, using SAML 2.0.</span></div>
+    <div><b>SCIM</b><span>A standard that creates, updates and deactivates members automatically from your directory.</span></div>
+    <div><b>Event Log</b><span>A member's actions besides booking: favorites, dedicated space requests, reviews and more.</span></div>
+    <div><b>Default Team</b><span>The team people join when they enroll automatically. Required for Automatic Enrollment.</span></div>
+    <div><b>Import Members</b><span>Invite, update, suspend or remove many members at once from a file.</span></div>
+    <div><b>P-card</b><span>A company purchasing card, used as a team's central payment method.</span></div>
+    <div><b>Marketplace account</b><span>A pre-funded account LiquidSpace sets up for expected bookings over a period.</span></div>
+    <div><b>Custom CTA</b><span>A button on an HQ that sends members to your own booking system.</span></div>
+    <div><b>IWMS</b><span>Integrated workplace management system: the software that runs your own offices and their bookings.</span></div>
+    <div><b>HRIS</b><span>Human resource information system: your HR records, used to add and remove members automatically.</span></div>
+    <div><b>Data API</b><span>LiquidSpace's interface for sending your program's raw data to your own systems and BI tools.</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Workplace Manager User Guide · Reflects the product as of December 2026. Screens show sample data.</div></footer>
+
+<script>
+{
+/* ───── sample data (Northwind Analytics, last 12 months) ───── */
+const fmt=n=>n.toLocaleString('en-US'),usd=n=>'$'+fmt(Math.round(n));
+const MON=['Dec ’25','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const TEAMS=[['Northwind General',640,532,371],['Engineering',312,276,231],['Finance & Risk',128,94,61],['Legal & Compliance',44,41,34],['People & Culture',96,79,58],['Sales',160,138,112]];
+const INV=TEAMS.reduce((s,t)=>s+t[1],0),JOIN=TEAMS.reduce((s,t)=>s+t[2],0),ACT=TEAMS.reduce((s,t)=>s+t[3],0);
+const SPEND=[['Northwind General',1020,142800,6,78000],['Engineering',560,86240,2,24600],['Finance & Risk',210,36750,0,0],['Legal & Compliance',150,25500,0,0],['People & Culture',290,40600,0,0],['Sales',401,63358,1,9800]];
+const ODC=SPEND.reduce((s,r)=>s+r[1],0),ODS=SPEND.reduce((s,r)=>s+r[2],0),DC=SPEND.reduce((s,r)=>s+r[3],0),DS=SPEND.reduce((s,r)=>s+r[4],0);
+const RES=ODC+DC,TOT=ODS+DS,CPR=Math.round(TOT/RES);
+const MARKETS=[['Chicago, IL','Midwest',352,71070],['New York, NY','Northeast',290,60918],['Austin, TX','South',248,45688],['Seattle, WA','West',221,40612],['Denver, CO','Mountain',168,30459]];
+const MRES=[198,200,206,212,219,224,227,231,233,226,228,236];
+const MDED=[1,0,1,1,0,1,1,0,1,1,1,1];
+const ADOP=[70,71,72,73,74,75,77,78,79,81,83,84],ENG=[62,63,64,65,66,67,68,69,71,72,74,75];
+const MSPEND=MRES.map((r,i)=>(r-MDED[i])*ODS/ODC+DS/12);
+const REVM=[14,16,19,15,17,18,16,17,19,18,20,23],SEAM=[1180,1240,1310,1290,1350,1420,1390,1460,1510,1480,1530,1610];
+const STATUS=[['Completed',222,'#004a7c'],['Active',4,'#338fc7'],['Scheduled',7,'#99c7e3'],['Cancelled',3,'#94a3b8']];
+const WEEK=[['Mon',44],['Tue',62],['Wed',55],['Thu',51],['Fri',24]];
+const STYPES=[['Meeting Room',38,262],['Private Office',28,193],['Hot Desk',18,124],['Focus Room',12,83],['Conference Room',4,28]];
+const GATHER=[['Individual Work',58,'#004a7c'],['Small Group (2–4)',27,'#338fc7'],['Team Meeting (5–10)',14,'#99c7e3'],['Large Event (11+)',1,'#7c3aed']];
+const PEOPLE=[['Marcus Bell','Sales',34,6880],['Alex Morgan','Engineering',31,6020],['Elena Ruiz','Sales',28,5410],['Dev Kapoor','Engineering',25,4760],['Priya Raman','Legal & Compliance',22,4190]];
+const DREV=[['Hana Okoye','People & Culture','12/06/2026',5,'Easy to find, great light.'],['Tom Reyes','Finance & Risk','12/04/2026',4,''],['Priya Raman','Legal & Compliance','12/03/2026',5,'Exactly what I needed.'],['Grace Lin','Northwind General','11/29/2026',3,''],['Dev Kapoor','Engineering','11/27/2026',5,'Would book again.']];
+const dom=n=>n.toLowerCase().replace(/[^a-z ]/g,'').replace(' ','.')+'@northwind.example';
+
+/* ───── small builders ───── */
+const pb=(p,c='#005b94')=>`<div class="pb"><i style="width:${Math.min(p,100)}%;background:${c}"></i></div>`;
+const PC={Active:['#ecfdf3','#bbf7d0','#15803d'],Pending:['#fff7e6','#fde5b3','#b45309'],Invited:['#fff7e6','#fde5b3','#b45309'],Suspended:['#f3f4f6','#e5e7eb','#6b7280'],Future:['#e6f1f8','#cce3f1','#004d7d'],Completed:['#f0fdf4','#bbf7d0','#15803d'],Cancelled:['#f8fafc','#e2e8f0','#475569'],HQ:['#eff6ff','#dbeafe','#1d4ed8'],Preferred:['#f0fdf4','#dcfce7','#15803d']};
+const pill=(t,d)=>{const c=PC[t]||PC.Suspended;return `<span class="pill" style="background:${c[0]};border-color:${c[1]};color:${c[2]}" ${d?`data-t="${d}"`:''}>${t}</span>`};
+const stars=n=>`<span class="stars">${'★'.repeat(n)}<s>${'★'.repeat(5-n)}</s></span>`;
+const tg=(on,l,t='')=>`<div class="tgr" ${t?`data-t="${t}"`:''}><span class="tg ${on?'on':''}"></span>${l}</div>`;
+const seg=(opts,on,t='',cls='seg')=>`<span class="${cls}">${opts.map(o=>`<span class="${o===on?'on':''}" data-t="${t}${o.replace(/\W/g,'')}">${o}</span>`).join('')}</span>`;
+const inp=(v,o={})=>`<div class="inp ${v?'':'ph'} ${o.f?'focus':''} ${o.ro?'ro':''}" ${o.t?`data-t="${o.t}"`:''} style="${o.h?`min-height:${o.h}px;`:''}${o.w?`width:${o.w}px;`:''}">${v||o.ph||''}</div>`;
+const fr=(l,c)=>`<div class="fr"><span>${l}</span><div>${c}</div></div>`;
+const fld=(l,v,o={})=>`<div><div class="lbl">${l}</div>${inp(v,o)}</div>`;
+const modal=(x,y,w,inner)=>`<div class="veil"></div><div class="modal" style="left:${x}px;top:${y}px;width:${w}px">${inner}</div>`;
+const mhead=(t,s)=>`<div class="mh"><div><b>${t}</b><small>${s||''}</small></div><span style="color:#9ca3af">✕</span></div>`;
+const menu=(x,y,items,hi)=>`<div class="menu" style="left:${x}px;top:${y}px">${items.map(i=>`<div class="${i===hi?'on':''} ${/Remove|Cancel|Delete|Revoke/.test(i)?'dg':''}" data-t="m-${i.replace(/\W/g,'')}">${i}</div>`).join('')}</div>`;
+const card=(inner,st='')=>`<div class="card" style="${st}">${inner}</div>`;
+const chead=(t,s,r='')=>`<div class="ch"><div><b>${t}</b><small>${s}</small></div><div>${r}</div></div>`;
+
+/* ───── charts (inline SVG) ───── */
+const area=(vals,o)=>{const W=o.w,H=o.h,L=46,R=10,T=8,B=22,x=i=>L+(W-L-R)*i/(vals.length-1),y=v=>T+(H-T-B)*(1-(v-o.min)/(o.max-o.min));const pts=vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">${o.ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#eef0f3"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#9ca3af">${o.f(t)}</text>`).join('')}<polygon points="${x(0)},${y(o.min)} ${pts} ${x(vals.length-1)},${y(o.min)}" fill="#005b94" fill-opacity=".09"/><polyline points="${pts}" fill="none" stroke="#005b94" stroke-width="2.2"/>${vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="#005b94"/>`).join('')}${(o.labs||MON).slice(-vals.length).map((l,i)=>`<text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="11" fill="#9ca3af">${l}</text>`).join('')}</svg>`};
+const combo=(W,H)=>{const L=40,R=52,T=8,B=22,n=12,bw=(W-L-R)/n,yl=v=>T+(H-T-B)*(1-v/300),yr=v=>T+(H-T-B)*(1-v/60000),cx=i=>L+bw*i+bw/2;
+ const line=(vals,c)=>`<polyline points="${vals.map((v,i)=>`${cx(i).toFixed(1)},${yr(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>${vals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yr(v)}" r="3" fill="${c}"/>`).join('')}`;
+ const od=MRES.map((r,i)=>(r-MDED[i])*ODS/ODC);
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">${[0,100,200,300].map(t=>`<line x1="${L}" x2="${W-R}" y1="${yl(t)}" y2="${yl(t)}" stroke="#f0f2f5"/><text x="${L-8}" y="${yl(t)+4}" text-anchor="end" font-size="11" fill="#9ca3af">${t}</text><text x="${W-R+8}" y="${yl(t)+4}" font-size="11" fill="#9ca3af">$${t/5}k</text>`).join('')}
+ ${MRES.map((r,i)=>`<rect x="${cx(i)-bw*.3}" y="${yl(r-MDED[i])}" width="${bw*.6}" height="${yl(0)-yl(r-MDED[i])}" fill="#005b94"/><rect x="${cx(i)-bw*.3}" y="${yl(r)-3}" width="${bw*.6}" height="${3+yl(0)-yl(MDED[i])}" fill="#99c7e3" rx="2"/>`).join('')}
+ ${line(MSPEND,'#7c3aed')}${line(od,'#002238')}${line(MSPEND.map(()=>DS/12),'#338fc7')}${MON.map((l,i)=>`<text x="${cx(i)}" y="${H-5}" text-anchor="middle" font-size="11" fill="#9ca3af">${l}</text>`).join('')}</svg>`};
+const weekBars=(W,H)=>{const L=34,T=6,B=22,bw=(W-L-8)/5,y=v=>T+(H-T-B)*(1-v/80),avg=WEEK.reduce((s,d)=>s+d[1],0)/5;
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">${[0,20,40,60,80].map(t=>`<line x1="${L}" x2="${W-8}" y1="${y(t)}" y2="${y(t)}" stroke="#f0f2f5"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#9ca3af">${t}</text>`).join('')}${WEEK.map((d,i)=>`<rect x="${L+bw*i+bw*.2}" y="${y(d[1])}" width="${bw*.6}" height="${y(0)-y(d[1])}" rx="5" fill="${d[0]==='Tue'?'#005b94':'#99c7e3'}"/><text x="${L+bw*i+bw/2}" y="${H-5}" text-anchor="middle" font-size="11" fill="#9ca3af">${d[0]}</text>`).join('')}<line x1="${L}" x2="${W-8}" y1="${y(avg)}" y2="${y(avg)}" stroke="#9ca3af" stroke-dasharray="4 3"/></svg>`};
+const CITIES=[[-87.6,41.9,71],[-74,40.7,61],[-97.7,30.3,46],[-122.3,47.6,41],[-105,39.7,30],[-71.1,42.4,27],[-122.4,37.8,24],[-118.2,34.1,22],[-84.4,33.7,18],[-77,38.9,17],[-80.2,25.8,12],[-96.8,32.8,15],[-112.1,33.4,10],[-93.3,45,9],[-122.7,45.5,11],[-111.9,40.8,7],[-90.2,38.6,6],[-86.8,36.2,8],[-78.6,35.8,9],[-83,42.3,6],[-81.7,41.5,5],[-75.2,40,10],[-117.2,32.7,8],[-95.4,29.8,13]];
+const usMap=(W,H)=>{const px=l=>16+(l+125)/58*(W-32),py=l=>12+(50-l)/26*(H-24);
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;background:#f3f7fb;border-radius:10px"><path d="M${px(-124.5)} ${py(48.5)} L${px(-95)} ${py(49)} L${px(-83)} ${py(46)} L${px(-69)} ${py(47.3)} L${px(-70)} ${py(43.5)} L${px(-76)} ${py(38.5)} L${px(-75.5)} ${py(35.2)} L${px(-81)} ${py(31.5)} L${px(-80.1)} ${py(25.3)} L${px(-82.7)} ${py(28)} L${px(-84.5)} ${py(30)} L${px(-89.5)} ${py(30.2)} L${px(-94)} ${py(29.5)} L${px(-97.3)} ${py(26)} L${px(-103)} ${py(29)} L${px(-106.5)} ${py(31.8)} L${px(-111)} ${py(31.3)} L${px(-117.1)} ${py(32.5)} L${px(-120.6)} ${py(34.6)} L${px(-123.8)} ${py(39.8)} L${px(-124.2)} ${py(43)} Z" fill="#e3ecf4" stroke="#cbd9e6"/>
+ ${CITIES.map(c=>`<circle cx="${px(c[0])}" cy="${py(c[1])}" r="${4+c[2]/6}" fill="${c[2]>=60?'#004a7c':c[2]>=30?'#005b94':c[2]>=15?'#338fc7':'#99c7e3'}" fill-opacity=".8" stroke="#fff"/>`).join('')}
+ ${MARKETS.map((m,i)=>`<text x="${px(CITIES[i][0])+12}" y="${py(CITIES[i][1])-10}" font-size="11" font-weight="600" fill="#0f2a3d">${m[0].split(',')[0]}</text>`).join('')}</svg>`};
+
+/* ───── shell ───── */
+const NAVS=[['dash','Dashboard'],['teams','Teams'],['loc','Locations'],['act','Activity ˄'],['res','Reservations',1],['sea','Searches',1],['rev','Reviews',1],['setup','Setup'],['brand','Branding']];
+const sideNav=page=>`<div class="prod"><i></i>WORKPLACE OPERATIONS</div><div class="grp">WORKPLACE MANAGER <span>˄</span></div>
+ ${NAVS.map(n=>`<div class="nav ${n[2]?'sub':''} ${page===n[0]?'on':''}" data-t="nav-${n[0]}">${n[1]}</div>`).join('')}
+ <div class="grp" data-t="nav-la">LICENSE ADMINISTRATOR <span>˅</span></div><div class="grp" data-t="nav-tm">TRANSACTION MANAGER <span>˅</span></div>
+ <div class="prod t" style="margin-top:8px"><i></i>WORKPLACE STRATEGIST</div><div class="prod m" data-t="nav-mkt"><i></i>MARKETPLACE</div>`;
+const shell=(page,inner,over='')=>`<div class="ui" style="width:1240px;height:100%">
+ <div class="top"><div class="logo"><i></i>Northwind <span class="pw">powered by LiquidSpace</span></div><div class="icons">⌕ ⚙ <span class="usr"></span></div></div>
+ <div class="body"><div class="side">${sideNav(page)}</div><div class="main">${inner}</div></div>${over}</div>`;
+const ph=(bc,t,s,r='')=>`<div class="ph"><div><div class="bc">${bc}</div><h4>${t}</h4><p>${s}</p></div><div data-t="flt">${r}</div></div>`;
+const fb=(l,v)=>`<span class="fb">${l?l+': ':''}<b>${v}</b> ˅</span>`;
+
+/* ───── dashboard ───── */
+const dashHead=()=>ph('Workplace Manager','Dashboard','Adoption, engagement and spend across your flex workplace portfolio.',fb('Region','All')+fb('Team','All')+fb('Period','Last 12 months'));
+const ovCards=()=>`<div class="sl">Portfolio overview</div><div class="g4" data-t="ov">${[['Active team members',fmt(ACT),'Joined and booking'],['Total reservations',fmt(RES),'All space types'],['Cost per reservation','$'+CPR,usd(TOT)+' total spend'],['Active venues','286','24 metros']].map(k=>card(`<div class="kc"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`,'padding:16px 18px')).join('')}</div>`;
+const MC=[['adoption','Adoption','+2.4%',fmt(JOIN),'Joined','Adoption rate',Math.round(JOIN/INV*100),`${fmt(JOIN)} of ${fmt(INV)} invited`],['engagement','Engagement','+3.1%',fmt(ACT),'Active','Booked in the last 12 months',Math.round(ACT/JOIN*100),`${fmt(ACT)} of ${fmt(JOIN)} joined`],['spend','Spend','+18.4%','$'+Math.round(TOT/1000)+'K','Total','Chicago share of spend',Math.round(MARKETS[0][3]/TOT*100),`$${CPR} per reservation`],['reviews','Reviews','+2.3%','4.5','Rating','Sentiment breakdown',null,'212 reviews']];
+const perfCards=(on,tips)=>`<div class="sl" style="margin-top:18px">Performance</div><div class="g4">${MC.map(m=>`<div class="card mc ${m[0]===on?'on':''}" data-t="mc-${m[0]}" style="padding:15px 16px"><div class="r1"><small>${m[1]}${tips?` <span style="display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1.5px solid #9ca3af;color:#6b7280;font-size:9px;font-weight:700;vertical-align:-3px;margin-left:3px;letter-spacing:0" data-t="tip-${m[0]}">i</span>`:''}</small><span class="bd">↗ ${m[2]}</span></div><div class="v">${m[3]}<span>${m[4]}</span></div>${m[6]!==null?`<div><div class="sb" style="margin-bottom:5px"><span>${m[5]}</span><b>${m[6]}%</b></div>${pb(m[6],m[0]==='engagement'?'#6d5bd0':'#005b94')}</div>`:`<div><div class="sb" style="margin-bottom:5px"><span>${m[5]}</span></div><div style="display:flex;gap:2px;height:6px"><i style="flex:3;background:#2e9d4a;border-radius:3px"></i><i style="flex:1;background:#f0ad1c;border-radius:3px"></i><i style="flex:.4;background:#dc3545;border-radius:3px"></i></div></div>`}<em>${m[7]}</em></div>`).join('')}</div>`;
+const tblTools=`<span class="srch" data-t="filterTeams">⌕ Filter teams</span> <span class="fb" style="margin-left:6px">5 per page ˅</span>`;
+const CUR=[['USD',532,81040,2,24600,'$'],['EUR',28,4800,0,0,'€']];
+const perfTable=(m,o={})=>{const T={adoption:['Team adoption','Invitations accepted, by team'],engagement:['Team engagement','Booking activity relative to team size'],spend:['Team spend','OnDemand and Dedicated reservation costs, by team'],reviews:['Recent reviews','Member ratings and comments']}[m];
+ let tb='';
+ if(m==='adoption')tb=`<thead><tr><th style="padding-left:20px">Team</th><th class="r">Invited</th><th class="r">Joined</th><th style="width:40%">Adoption</th></tr></thead><tbody>${TEAMS.map(t=>{const r=t[2]/t[1]*100;return `<tr><td style="padding-left:20px;font-weight:600">${t[0]}</td><td class="r">${fmt(t[1])}</td><td class="r">${fmt(t[2])}</td><td><div style="display:flex;gap:10px;align-items:center"><div style="flex:1">${pb(r)}</div><b style="width:46px;text-align:right;font-weight:500">${r.toFixed(1)}%</b></div></td></tr>`}).join('')}<tr class="tot"><td style="padding-left:20px">Total</td><td class="r">${fmt(INV)}</td><td class="r">${fmt(JOIN)}</td><td style="text-align:right">${(JOIN/INV*100).toFixed(1)}%</td></tr></tbody>`;
+ if(m==='engagement')tb=`<thead><tr><th style="padding-left:20px">Team</th><th class="r">Employees joined</th><th class="r">Employees booked</th><th style="width:40%">Engagement</th></tr></thead><tbody>${TEAMS.map(t=>{const r=Math.round(t[3]/t[2]*100);return `<tr><td style="padding-left:20px;font-weight:600">${t[0]}</td><td class="r">${fmt(t[2])}</td><td class="r">${fmt(t[3])}</td><td><div style="display:flex;gap:10px;align-items:center"><div style="flex:1">${pb(r,'#6d5bd0')}</div><b style="width:46px;text-align:right;font-weight:500">${r}%</b></div></td></tr>`}).join('')}<tr class="tot"><td style="padding-left:20px">Total</td><td class="r">${fmt(JOIN)}</td><td class="r">${fmt(ACT)}</td><td style="text-align:right">${Math.round(ACT/JOIN*100)}%</td></tr></tbody>`;
+ if(m==='spend')tb=`<thead><tr><th style="padding-left:20px" rowspan="2">Team</th><th colspan="2" style="text-align:center;border-left:1px solid #eef0f3">OnDemand</th><th colspan="2" style="text-align:center;border-left:1px solid #eef0f3">Dedicated</th><th colspan="2" style="text-align:center;border-left:1px solid #eef0f3">Total</th></tr><tr>${['Count','Spend','Count','Spend','Count','Spend'].map((h,i)=>`<th style="${i%2?'':'border-left:1px solid #eef0f3'}">${h}</th>`).join('')}</tr></thead><tbody>${SPEND.map(r=>`<tr><td style="padding-left:20px;font-weight:600">${o.cur&&r[0]==='Engineering'?'<span style="display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;border:1px solid #005b94;color:#005b94;font-size:12px;line-height:1;margin:0 6px 0 -22px;background:#eaf3fb" data-t="curPlus">'+(o.cur===2?'−':'+')+'</span>':''}${r[0]}</td><td style="border-left:1px solid #f0f2f5">${fmt(r[1])}</td><td>${usd(r[2])}</td><td style="border-left:1px solid #f0f2f5">${r[3]}</td><td>${usd(r[4])}</td><td style="border-left:1px solid #f0f2f5">${fmt(r[1]+r[3])}</td><td style="font-weight:600">${usd(r[2]+r[4])}</td></tr>${o.cur===2&&r[0]==='Engineering'?CUR.map(c=>{const f=v=>c[5]+fmt(v);return `<tr style="background:#f8fbfe;font-size:12px;color:#4b5b6b"><td style="padding-left:36px">${c[0]}${c[0]==='EUR'?' <span class="muted" style="font-size:11px">(≈ $5,200)</span>':''}</td><td style="border-left:1px solid #f0f2f5">${fmt(c[1])}</td><td>${f(c[2])}</td><td style="border-left:1px solid #f0f2f5">${c[3]}</td><td>${f(c[4])}</td><td style="border-left:1px solid #f0f2f5">${fmt(c[1]+c[3])}</td><td>${f(c[2]+c[4])}</td></tr>`}).join(''):''}`).join('')}<tr class="tot"><td style="padding-left:20px">Total</td><td>${fmt(ODC)}</td><td>${usd(ODS)}</td><td>${DC}</td><td>${usd(DS)}</td><td>${fmt(RES)}</td><td>${usd(TOT)}</td></tr></tbody>`;
+ if(m==='reviews')tb=`<thead><tr><th style="padding-left:20px">Name</th><th>Team</th><th>Date</th><th>Rating</th><th>Comments</th></tr></thead><tbody>${DREV.map(r=>`<tr><td style="padding-left:20px;font-weight:600">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${stars(r[3])}</td><td style="color:${r[4]?'#374151':'#9ca3af'}">${r[4]||'—'}</td></tr>`).join('')}</tbody>`;
+ return `<div class="card" style="padding:0;margin-top:14px;overflow:hidden" data-t="perfTable"><div style="padding:16px 20px 4px">${chead(T[0],T[1],tblTools)}</div><table>${tb}</table></div>`};
+const askBtn=`<div class="ask" data-t="askBtn">✦ Ask about this data</div>`;
+const dashTop=(m='adoption',over='')=>shell('dash',`${dashHead()}<div class="pg">${ovCards()}${perfCards(m)}${perfTable(m)}</div>`,askBtn+over);
+const trendsCard=(k='adoption')=>{const v=k==='adoption'?ADOP:k==='engagement'?ENG:MSPEND.map(s=>+(s/1000).toFixed(1));const sp=k==='spend',u=sp?'K':'%',p=sp?'$':'';const avg=(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1),pk=Math.max(...v).toFixed(1),gr=((v[11]-v[0])/v[0]*100).toFixed(1),ld=(v[11]-v[10]).toFixed(1);
+ return card(`${chead('Trends over time',`Historical performance across key KPIs · <b style="display:inline;font-size:12px;color:#15803d">+${p}${ld}${u} latest month</b>`,`<span data-t="trendSeg">${seg(['Adoption','Engagement','Spend'],k[0].toUpperCase()+k.slice(1),'tr-','seg2')}</span> ${seg(['12 months','6 months','3 months'],'12 months','tp-','seg2')}`)}
+ ${area(v,{w:960,h:200,min:sp?30:50,max:sp?50:100,ticks:sp?[30,35,40,45,50]:[50,60,70,80,90,100],f:t=>sp?`$${t}K`:`${t}%`})}
+ <div class="g3" style="margin-top:12px">${[['Period average',p+avg+u],['Peak',p+pk+u],['Total growth','+'+gr+'%']].map((s,i)=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px"><div class="sl" style="margin:0">${s[0]}</div><b style="font-size:19px;color:${i===2?'#15803d':'#0f2a3d'}">${s[1]}</b></div>`).join('')}</div>`)};
+const TOPLOC=[['Meridian Offices – Wacker Drive','Chicago, IL',96,17280],['Lakeview Workhouse – Midtown','New York, NY',84,16380],['Atlas Hall – West Loop','Chicago, IL',71,14910],['Harbor Works – Congress Ave','Austin, TX',66,11880],['Copperline Coworking – Pioneer Sq','Seattle, WA',58,9860]];
+const topLocations=()=>card(`${chead('Top locations','Most visited venues, last 12 months')}${TOPLOC.map((l,i)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;${i?'border-top:1px solid #f0f2f5':''}" ${i?'':'data-t="topLoc"'}><span class="muted" style="width:12px">${i+1}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l[0]}</div><div class="muted">${l[1]} · ${l[2]} reservations</div></div><b style="font-size:13px">${usd(l[3])}</b></div>`).join('')}`);
+const topMarkets=()=>{const mx=MARKETS[0][3];return card(`${chead('Top markets','Top 5 of 24 metros by spend')}${MARKETS.map((m,i)=>`<div style="display:flex;gap:10px;padding:8px 0;${i?'border-top:1px solid #f0f2f5':''}"><span class="muted" style="width:12px">${i+1}</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:600;font-size:13px"><span>${m[0]}</span><span>${usd(m[3])}</span></div><div class="muted" style="margin:1px 0 5px">${m[1]} · ${m[2]} reservations · $${Math.round(m[3]/m[2])} avg</div>${pb(m[3]/mx*100)}</div></div>`).join('')}<div style="display:flex;justify-content:space-between;border-top:1px solid #f0f2f5;padding-top:9px;font-size:12px"><b style="color:#005b94">See all markets →</b><span class="muted">${usd(MARKETS.reduce((s,m)=>s+m[3],0))} top 5</span></div>`,'display:flex;flex-direction:column')};
+const footprint=()=>`<div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px">${card(`${chead('Activity map','Spend by metro, last 12 months',`<span class="lg"><span><i style="background:#004a7c"></i>Very high</span><span><i style="background:#005b94"></i>High</span><span><i style="background:#338fc7"></i>Moderate</span><span><i style="background:#99c7e3"></i>Low</span></span>`)}${usMap(560,280)}`,'')}${topLocations()}</div>`;
+const people=()=>`<div class="card" style="padding:0;overflow:hidden" data-t="people"><div style="padding:16px 20px 4px">${chead('Most engaged employees','Ranked by bookings and spend',`<div style="text-align:right"><b style="font-size:19px">${fmt(ACT)}</b><small>Total users</small></div>`)}</div><table><thead><tr><th style="padding-left:20px">#</th><th>Employee</th><th>Team</th><th class="r">Bookings</th><th class="r" style="padding-right:20px">Spend</th></tr></thead><tbody>${PEOPLE.map((p,i)=>`<tr><td style="padding-left:20px;color:#9ca3af">${i+1}</td><td><span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e6f1f8;color:#004a7c;font-size:10px;font-weight:700;margin-right:8px">${p[0].split(' ').map(w=>w[0]).join('')}</span><b style="font-weight:600">${p[0]}</b></td><td><span class="tag">${p[1]}</span></td><td class="r">${p[2]}</td><td class="r" style="padding-right:20px;font-weight:600">${usd(p[3])}</td></tr>`).join('')}</tbody></table><div style="padding:10px 20px;font-size:12px;font-weight:600;color:#005b94">View all employees →</div></div>`;
+const statusCard=()=>{const t=STATUS.reduce((s,b)=>s+b[1],0);return card(`${chead('Bookings by status',`${t} bookings · Last 30 days`,fb('','Last 30 days'))}<div style="display:flex;height:11px;gap:2px;border-radius:9px;overflow:hidden;margin:2px 0 12px">${STATUS.map(b=>`<i style="flex:${b[1]} 0 0;min-width:6px;background:${b[2]}"></i>`).join('')}</div>${STATUS.map((b,i)=>`<div style="display:grid;grid-template-columns:1fr 60px 60px;padding:7px 0;${i?'border-top:1px solid #f0f2f5':''};font-size:12.5px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${b[2]};margin-right:7px"></i>${b[0]}</span><span class="r muted" style="text-align:right">${b[1]}</span><b style="text-align:right">${(b[1]/t*100).toFixed(1)}%</b></div>`).join('')}`)};
+const weekCard=()=>card(`${chead('Weekly usage','Peak day Tuesday (62) · Last 30 days',fb('','Last 30 days'))}${weekBars(440,170)}`);
+const spaceCard=()=>card(`${chead('Space type usage','Reservations by space type · Past 90 days')}${STYPES.map(s=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><b style="font-weight:500">${s[0]}</b><span class="muted">${s[2]} bookings · <b style="color:#0f2a3d">${s[1]}%</b></span></div>${pb(s[1]/.38)}</div>`).join('')}`);
+const gatherCard=()=>{let a=0;const g=GATHER.map(x=>{const s=`${x[2]} ${a}% ${a+x[1]}%`;a+=x[1];return s}).join(',');return card(`${chead('Gathering type','Share of reservations by group size · Past 90 days','<span class="bd b">Avg 2.8 people</span>')}<div style="display:flex;gap:22px;align-items:center"><div style="width:150px;height:150px;border-radius:50%;background:conic-gradient(${g});display:grid;place-items:center;flex:none"><div style="width:100px;height:100px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center"><div><b style="font-size:20px">58%</b><div class="muted">Individual</div></div></div></div><div style="flex:1">${GATHER.map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12.5px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${x[2]};margin-right:7px"></i>${x[0]}</span><b>${x[1]}%</b></div>`).join('')}</div></div>`)};
+const related=()=>`<div class="sl" style="margin-top:18px">Related tools</div><div class="g3">${[['Scenario Modeler','Model future portfolio configurations by business unit.'],['License Tracker','Every lease and license, and every decision date, in one place.'],['Data API','Export workplace usage and spend data into your own systems.']].map(r=>card(`<div class="rel"><div><b>${r[0]}</b><span>${r[1]}</span></div><span style="color:#9ca3af">→</span></div>`,'padding:14px 16px')).join('')}</div>`;
+const dashScroll=(inner,over='')=>shell('dash',`<div class="pg">${inner}</div>`,askBtn+over);
+const DASH={
+ 'Adoption':()=>dashScroll(perfCards('adoption',1)+perfTable('adoption')),
+ 'Engagement':()=>dashScroll(perfCards('engagement',1)+perfTable('engagement')),
+ 'Spend':()=>dashScroll(perfCards('spend',1)+perfTable('spend',{cur:1})),
+ 'Spend by currency':()=>dashScroll(perfCards('spend',1)+perfTable('spend',{cur:2})),
+ 'Reviews':()=>dashScroll(perfCards('reviews',1)+perfTable('reviews')),
+ 'Metric explainers':()=>dashScroll(perfCards('adoption',1)+perfTable('adoption'),`<div style="position:absolute;left:236px;top:76px;z-index:7;width:270px;background:#0f2a3d;color:#fff;border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.45;box-shadow:0 10px 26px rgba(15,42,61,.3)" data-t="tipBox"><b style="display:block;font-size:12.5px;margin-bottom:3px">Adoption</b>Employees who have joined, out of everyone invited. Pending and invited people count toward invited but not joined.<span style="position:absolute;left:70px;top:-6px;width:12px;height:12px;background:#0f2a3d;transform:rotate(45deg)"></span></div>`),
+ 'Trends':()=>dashScroll(`<div class="sl">Trends</div>${trendsCard('adoption')}<div style="height:14px"></div>${trendsCard('spend')}`),
+ 'Footprint and people':()=>dashScroll(`<div class="sl">Footprint</div>${footprint()}<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-top:14px">${topMarkets()}${people()}</div>`),
+ 'Usage patterns':()=>dashScroll(`<div class="sl">Usage patterns</div><div class="g2">${statusCard()}${weekCard()}</div><div class="g2" style="margin-top:14px">${spaceCard()}${gatherCard()}</div>`)
+};
+
+/* ───── Ask about this data ───── */
+const SUMMARY=`Adoption reached 84% across ${fmt(INV)} invited employees, up from 70% a year ago. Total spend of $508K is led by Chicago ($71K, 14%) and New York ($61K, 12%). Average cost per reservation is $${CPR}. Tuesday is the busiest day. Legal &amp; Compliance leads adoption at 93.2%; Finance &amp; Risk trails at 73.4%.`;
+const ANSWER='Finance &amp; Risk has the lowest adoption at 73.4%: 94 of 128 invited people have joined. Legal &amp; Compliance is highest at 93.2%. Resending invites to Finance &amp; Risk is the quickest way to close the gap.';
+const QS=['Which market has the highest spend?','Which team has the lowest adoption?','What is the peak booking day?'];
+const daPanel=(o={})=>`<div class="da" style="right:22px;bottom:18px" data-t="daPanel"><div class="dh"><span>✦ Data Assistant</span><span>˅ ✕</span></div><div class="msg a">${SUMMARY}</div>${o.q?`<div class="msg u" data-t="daQ">${QS[1]}</div>${o.a?`<div class="msg a" data-t="daA">${ANSWER}</div>`:'<div class="msg a" style="width:60px">•••</div>'}`:QS.map((q,i)=>`<div class="sug ${o.hi===i?'on':''}" data-t="sug${i}">${q}</div>`).join('')}<div class="in" data-t="daIn">Ask a question…</div></div>`;
+
+/* ───── teams ───── */
+const TLIST=[['Workplace Admins',4],['Northwind General',640],['Engineering',312],['Finance & Risk',128],['Legal & Compliance',44],['People & Culture',96],['Sales',160],['Domain Unassigned',0]];
+const MEMBERS=[['Dev Kapoor','02/14/2020','Austin, TX','Active'],['Alex Morgan','04/30/2022','Seattle, WA','Active'],['Nadia Haddad','11/01/2023','San Francisco, CA','Active'],['Owen Park','06/12/2024','Denver, CO','Active'],['Ben Carter','03/22/2021','Chicago, IL','Suspended'],['Lucía Ortega','10/02/2026','Lisbon, PT','Pending']];
+const NEWM=['Rosa Lindgren','12/08/2026','Boston, US','Pending'];
+const teamList=(sel,extra)=>`<div class="card" style="padding:10px 0;width:220px;flex:none;align-self:flex-start"><div style="padding:0 10px 8px"><span class="srch" style="min-width:0;display:block">⌕ Search teams...</span></div>${[...TLIST,...(extra?[[extra,0]]:[])].map(t=>`<div style="display:flex;justify-content:space-between;padding:8px 14px;font-size:12.5px;${t[0]===sel?'background:#eff6ff;border-left:3px solid #005b94;font-weight:600;color:#005b94':'border-left:3px solid transparent'}" data-t="team-${t[0].replace(/\W/g,'')}"><span>⚇ ${t[0]}</span><span class="muted">${fmt(t[1])}</span></div>`).join('')}<div style="padding:10px 14px 2px;font-size:12.5px;font-weight:600;color:#005b94" data-t="newTeam">+ New Team</div></div>`;
+const teamTabs=on=>`<div class="tabs">${['Members','General','Permissions','Communications','Reports'].map(t=>`<span class="${t===on?'on':''}" data-t="tt-${t}">${t}</span>`).join('')}</div>`;
+const SALESM=[['Marcus Bell','01/11/2021','New York, NY','Active'],['Elena Ruiz','03/02/2024','Chicago, IL','Active'],['Jamal Price','08/19/2022','Atlanta, GA','Active'],['Sofia Brandt','05/06/2023','Denver, CO','Active'],['Ken Mori','09/14/2025','San Diego, CA','Active'],['Ava Collins','11/30/2026','Boston, MA','Pending']];
+const membersTab=(rows,total=312)=>`<div style="padding:14px 16px"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="srch">⌕ Search members...</span><span><span class="btn ghost" data-t="import">⇪ Import</span> <span class="btn" data-t="addMember">+ Add Member</span> <span class="btn ghost" data-t="resend">Resend Invites</span> <span class="btn ghost" data-t="dlMembers">⇩ Download CSV ▾</span></span></div>
+ <table><thead><tr><th>Name</th><th>Email</th><th>Created</th><th>Home Base</th><th>Status</th><th></th></tr></thead><tbody>${rows.map((m,i)=>`<tr><td style="font-weight:600">${m[0]}</td><td>${dom(m[0].normalize('NFD').replace(/[̀-ͯ]/g,''))}</td><td>${m[1]}</td><td>${m[2]}</td><td>${pill(m[3],'mst'+i)}</td><td><span class="dots3" data-t="mm${i}">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:10px 0 0">Showing ${rows.length} of ${fmt(total+rows.length-6)} members</p></div>`;
+const TREPS=[['12/08/2026','Members, Team: Engineering, CSV','Completed (100%)'],['11/03/2026','Members, Team: Engineering, XLSX','Completed (100%)'],['09/02/2026','Members, Team: Engineering, CSV','Completed (100%)']];
+const teamReports=()=>`<div style="padding:14px 16px"><p class="muted" style="margin:0 0 10px">Member list downloads for this team. Large files can take a minute to prepare.</p><table><thead><tr><th>Created</th><th>Parameters</th><th>Status</th><th></th></tr></thead><tbody>${TREPS.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right"><span class="btn ghost">Delete</span> <span class="btn" ${i?'':'data-t="trDl"'}>Download</span></td></tr>`).join('')}</tbody></table></div>`;
+const generalTab=()=>`<div style="padding:18px 20px;max-width:640px"><p class="stl">General</p>${fr('Name',inp('Engineering'))}${fr('Owner',inp('dev.kapoor@northwind.example'))}${fr('Admins',`<div style="display:flex;gap:6px">${inp('',{ph:'email@company.com',w:300})}<span class="btn ghost">Add</span></div><div style="margin-top:6px"><span class="tag">alex.morgan@northwind.example ×</span></div>`)}${fr('Notification Emails',`<div style="display:flex;gap:6px">${inp('',{ph:'email@company.com',w:300})}<span class="btn ghost">Add</span></div><div style="margin-top:6px"><span class="tag">eng-ops@northwind.example ×</span></div>`)}<span class="btn" style="margin-top:10px">Save</span></div>`;
+const locPerm=(mode='Limited',o={})=>`<p class="stl">Location Permissions</p><p class="muted" style="margin:0 0 10px;max-width:560px">Give your team access to workspace locations in the LiquidSpace Marketplace. Choose Limited to curate by space type, or choose None to only make HQ and Preferred Locations visible.</p><div data-t="permSeg">${seg(['Open','Limited','None'],mode,'pm-')}</div>
+ ${mode==='Limited'?`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px"><div><div class="lbl">Booking Type</div>${tg(1,'Hourly spaces')}${tg(o.monthly!==0,'Monthly spaces','tgMonthly')}</div><div><div class="lbl">Space Type</div>${tg(1,'Meeting Spaces')}${tg(1,'Offices')}${tg(1,'Desks')}${tg(o.events!==0,'Event Spaces','tgEvents')}</div><div><div class="lbl">LiquidSpace PRO</div>${tg(0,'Only display LiquidSpace PRO locations')}</div></div>`:mode==='None'?`<div style="margin-top:10px;width:280px"><div class="lbl">Display only preferred venues</div>${inp('Default ˅')}</div>`:''}<span class="btn" style="margin-top:10px" data-t="savePerm">Save</span>`;
+const bf=(l,v,t,f)=>`<div class="bf"><span>${l}</span>${inp(v,{t,f})}</div>`;
+const budgets=(b={})=>`<p class="stl">Budget Limits</p><div class="bsec"><b>˅ Hourly / Daily Budget Settings</b><div>${bf('Team Budget (per month)',b.team??'12,000','bTeam',b.f==='team')}${bf('Member Limit (per day)',b.day??'150','bDay',b.f==='day')}${bf('Member Limit (per month)',b.month??'800','bMonth',b.f==='month')}</div></div><div class="bsec"><b>˅ Dedicated Budget Settings</b><div>${bf('Team Dedicated Budget (per month)','15,000')}${bf('Member Dedicated Budget (per month)','1,500')}</div></div><div class="bsec"><b>› Enhanced Budget Settings</b></div><span class="btn" data-t="saveBudget">Save</span>`;
+const permTab=(mode,o={})=>`<div style="padding:16px 20px">${locPerm(mode,o)}<div style="border-top:1px solid #e5e7eb;margin:16px 0 12px"></div>${budgets(o.b)}</div>`;
+const teamsPage=(o={})=>{const tab=o.tab||'Members';const body=tab==='Members'?membersTab(o.rows||MEMBERS,o.total):tab==='General'?generalTab():tab==='Reports'?teamReports():permTab(o.mode||'Limited',o);
+ return shell('teams',`${tab==='Permissions'?'':ph('Workplace Manager','Teams','Manage team membership, permissions, budgets, and communication settings.')}<div class="pg" style="display:flex;gap:16px">${teamList(o.sel||'Engineering',o.extra)}<div class="card" style="padding:0;flex:1;align-self:flex-start">${teamTabs(tab)}${body}</div></div>`,o.over||'')};
+const addMember=(v={})=>`${mhead('Add Member','Invite a new member to this team')}<div class="mb"><p class="muted" style="margin:0">* Indicates required field</p><div class="g2" style="gap:4px 14px">${fld('Full Name *',v.name,{t:'am-name',f:v.f==='name'})}${fld('Email *',v.email,{t:'am-email',f:v.f==='email'})}${fld('Title',v.title)}${fld('Company',v.co||'Northwind Analytics')}${fld('Geo-City',v.city,{t:'am-city',f:v.f==='city'})}${fld('Geo-Country',v.country,{t:'am-country'})}${fld('Phone','')}${fld('Account ID','')}</div>${fld('Cost Center',v.cc,{t:'am-cc'})}${fld('Notes','',{h:52})}</div><div class="mf"><span class="btn ghost">Cancel</span><span class="btn" data-t="sendInvite">Send Invite</span></div>`;
+const IMP=[['Kofi Mensah','Austin, TX','Invite'],['Rosa Lindgren','Boston, US','Invite'],['Owen Park','Boulder, CO','Update'],['Nadia Haddad','San Francisco, CA','Suspend'],['Ben Carter','Chicago, IL','Remove']];
+const ACTC={Invite:['#e6f1f8','#cce3f1','#004d7d'],Update:['#f5f3ff','#e9e5ff','#6d28d9'],Suspend:['#fff7e6','#fde5b3','#b45309'],Remove:['#fef2f2','#fecaca','#b91c1c']};
+const importM=`${mhead('Import Members','Invite, update, suspend or remove members in bulk')}<div class="mb"><div style="border:2px dashed #cbd5e1;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:#f8fafc"><div><b style="font-size:13px">engineering-members-dec.csv</b><div class="muted">5 rows · uploaded just now</div></div><span style="font-size:12px;font-weight:600;color:#005b94">⇩ Download template</span></div><div class="lbl" style="margin-top:14px">Preview</div><table><thead><tr><th>Name</th><th>Email</th><th>Home Base</th><th>Action</th></tr></thead><tbody>${IMP.map((r,i)=>{const c=ACTC[r[2]];return `<tr><td style="font-weight:600">${r[0]}</td><td>${dom(r[0])}</td><td>${r[1]}</td><td><span class="pill" style="background:${c[0]};border-color:${c[1]};color:${c[2]}" ${i?'':'data-t="impAct"'}>${r[2]}</span></td></tr>`}).join('')}</tbody></table><p class="muted" style="margin:10px 0 0">2 to invite · 1 to update · 1 to suspend · 1 to remove</p></div><div class="mf"><span class="btn ghost">Cancel</span><span class="btn" data-t="impGo">Import</span></div>`;
+const MD=t=>teamsPage({sel:'Sales',rows:SALESM,total:160,over:modal(380,36,660,profile(t))});
+const AM_FULL={name:'Rosa Lindgren',email:'rosa.lindgren@northwind.example',title:'Data Engineer',city:'Boston',country:'US',cc:'ENG-210'};
+const newTeam=`${mhead('New Team','Create a team to group members, permissions, and budgets')}<div class="mb">${fld('Team Name','West Coast Sales')}${fld('Owner','marcus.bell@northwind.example')}</div><div class="mf"><span class="btn ghost">Cancel</span><span class="btn">Create Team</span></div>`;
+const payChoose=`${mhead('Add Payment Method','Choose a payment type')}<div class="mb" style="display:flex;gap:12px;padding-bottom:20px">${[['▭ Credit Card','Corporate card or P-card'],['⌂ Bank Account','ACH, connected through Plaid']].map(t=>`<div style="flex:1;border:1px solid #e5e7eb;border-radius:12px;padding:18px;text-align:center;font-weight:600"><div style="font-size:22px;color:#005b94">${t[0][0]}</div>${t[0].slice(2)}<div class="muted" style="font-weight:400;margin-top:3px">${t[1]}</div></div>`).join('')}</div>`;
+const TEAMS_G={
+ 'Members':()=>teamsPage(),
+ 'Add Member':()=>teamsPage({over:modal(400,70,560,addMember(AM_FULL))}),
+ 'General':()=>teamsPage({tab:'General'}),
+ 'New Team':()=>teamsPage({over:modal(440,180,460,newTeam)}),
+ 'Import Members':()=>teamsPage({over:modal(340,80,640,importM)}),
+ 'Reports':()=>teamsPage({tab:'Reports'}),
+ 'Member profile':()=>MD('Profile'),
+ 'Member permissions':()=>MD('Permissions'),
+ 'Member activity':()=>MD('Activity'),
+ 'Member insights':()=>MD('Insights')
+};
+const permScr=(mode,o={})=>`<div class="ui" style="width:820px;height:100%;background:#fff">${teamTabs('Permissions')}${permTab(mode,o)}</div>`;
+const PERM_G={
+ 'Limited':()=>permScr('Limited'),
+ 'None':()=>permScr('None'),
+ 'Booking and payment':()=>`<div class="ui" style="width:820px;height:100%;background:#fff">${teamTabs('Permissions')}<div style="padding:16px 20px"><p class="stl">Booking Details</p>${tg(1,'Require Reason for Booking')}<span class="btn" style="margin-top:6px">Save</span><div style="border-top:1px solid #e5e7eb;margin:16px 0 12px"></div><div style="display:flex;justify-content:space-between;align-items:center"><p class="stl" style="margin:0">Payment Methods</p><span class="btn">+ Add Payment Method</span></div><div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;margin-top:10px;display:flex;justify-content:space-between;font-size:12.5px"><span>▭ Engineering corporate card ending 1881</span><span style="color:#9ca3af">✕</span></div></div>${modal(150,300,520,payChoose).replace('<div class="veil"></div>','<div class="veil" style="background:rgba(15,42,61,.25)"></div>')}</div>`
+};
+
+/* ───── locations ───── */
+const LOCS=[['HQ','Northwind – Chicago HQ','200 West Lake Street','Chicago','IL',1,'25'],['HQ','Northwind – Seattle Office','Pine Street lease','Seattle','WA',1,'25'],['Preferred','Harbor Works – Congress Ave','Dedicated space · license NWA-2026-001','Austin','TX',1,'10'],['Preferred','Summit Coworking – LoDo','Dedicated space · license NWA-2025-004','Denver','CO',1,'10'],['Preferred','Meridian Offices – Wacker Drive','Dedicated space · license NWA-2024-002','Chicago','IL',0,''],['Preferred','Atlântico Work – Lisbon','Dedicated space · license NWA-2026-003','Lisbon','PT',1,'10'],['Preferred','Seaport Studios','Dedicated space · license NWA-2026-009','Boston','MA',1,'10'],['Preferred','Lakeview Workhouse – Midtown','Preferred on-demand venue','New York','NY',0,'']];
+const NEWHQ=['HQ','Northwind – New York Office','Northwind New York, 5th Floor','New York','NY',1,'15'];
+const locTabs=on=>`<div class="tabs">${['HQ & Preferred Locations','Brands'].map(t=>`<span class="${t===on?'on':''}" data-t="lt-${t[0]}">${t.replace('&','&amp;')}</span>`).join('')}</div>`;
+const locTable=rows=>`<div style="padding:14px 16px"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="srch">⌕ Search locations...</span><span><span class="btn ghost" data-t="addPref">+ Add Preferred Location</span> <span class="btn" data-t="addHQ">+ Add HQ</span></span></div><table><thead><tr><th>Type</th><th>Venue</th><th>Description</th><th>City</th><th>State</th><th>Geofence</th><th>Radius (mi)</th><th></th></tr></thead><tbody>${rows.map((l,i)=>`<tr><td>${pill(l[0])}</td><td style="font-weight:600">${l[1]}</td><td class="muted" style="font-size:12px">${l[2]}</td><td>${l[3]}</td><td>${l[4]}</td><td><span class="cbx ${l[5]?'on':''}" data-t="gf${i}"></span></td><td>${l[6]}</td><td><span class="dots3" data-t="lm${i}">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:10px 0 0">Showing ${rows.length} of ${rows.length} entries</p></div>`;
+const BRANDS=[['Atlas Hall',12,1],['Brightdesk',31,1],['Copperline Coworking',8,1],['Foundry Desk Co.',5,1],['Harbor Works',14,1],['Lakeview Workhouse',3,1],['Meridian Offices',19,1],['Northgate Suites',6,0],['Summit Coworking',11,1],['Union Loft',2,0]];
+const brandsTab=(mode='Limited')=>`<div style="padding:16px 20px"><p class="muted" style="margin:0 0 10px">Manage the coworking brands that are discoverable by your team members.</p><div data-t="brandSeg">${seg(['Open','Limited','None'],mode,'bm-')}</div>${mode==='Limited'?`<div style="margin:12px 0 8px"><span class="srch">⌕ Search brands...</span></div><table><thead><tr><th style="width:40px"><span class="cbx" style="background:#fff;border-color:#005b94"></span></th><th>Name</th><th># Locations</th><th></th></tr></thead><tbody>${BRANDS.map((b,i)=>`<tr><td><span class="cbx ${b[2]?'on':''}" data-t="br${i}"></span></td><td style="font-weight:600">${b[0]}</td><td>${b[1]} locations</td><td><span class="dots3">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:8px 0">Showing 10 of 10 entries</p>`:''}<span class="btn" data-t="saveBrands" style="margin-top:8px">Save</span></div>`;
+const locPage=(o={})=>shell('loc',`${ph('Workplace Manager','Locations','Manage the locations your members can access. Curate brands, set preferred locations, and add HQ and Hub locations.')}<div class="pg"><div class="card" style="padding:0">${locTabs(o.tab||'HQ & Preferred Locations')}${o.tab==='Brands'?brandsTab(o.mode):locTable(o.rows||LOCS)}</div></div>`,o.over||'');
+const addHQ=(v={})=>`${mhead(v.edit?'Edit HQ':'Add HQ',v.edit?'Edit location details':'Add an HQ location')}<div class="mb">${fr('Name',inp(v.name,{t:'hq-name',f:v.f==='name'}))}${fr('Venue',inp(v.venue,{t:'hq-venue',f:v.f==='venue'}))}${tg(v.gf,'Geofence','hq-gf')}${v.gf?fr('Radius (miles)',inp(v.r,{ph:'50',t:'hq-r',f:v.f==='r'}))+fr('Message',inp(v.msg,{t:'hq-msg',f:v.f==='msg',h:52})):''}${tg(v.cta,'Custom CTA','hq-cta')}${v.cta?fr('CTA Text',inp(v.ctaT,{t:'hq-ctat'}))+fr('CTA URL',inp(v.ctaU)):''}</div><div class="mf" style="justify-content:flex-start"><span class="btn" data-t="hqSave">Save</span><span class="btn ghost">Cancel</span></div>`;
+const HQ_FULL={name:'Northwind – New York Office',venue:'Northwind New York, 5th Floor',gf:1,r:'15',msg:"You're near a Northwind office. Book a desk there first.",cta:1,ctaT:'Book a Northwind desk',ctaU:'https://desks.northwind.example'};
+const nwPin=(x,y,t)=>`<span style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-100%);background:#1d4ed8;color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.25);white-space:nowrap;display:flex;align-items:center;gap:6px" data-t="${t||''}"><i style="width:16px;height:16px;border-radius:4px;background:#fff;color:#1d4ed8;font-style:normal;display:inline-grid;place-items:center;font-size:10px">N</i>Northwind Office</span>`;
+const starPin=(x,y,t)=>`<span style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #f59e0b;color:#f59e0b;display:grid;place-items:center;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.2)" data-t="${t||''}">★</span>`;
+const mres=(img,name,sub,tag,btn,t)=>`<div style="display:flex;gap:12px;padding:12px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;margin-bottom:10px" ${t?`data-t="${t}"`:''}><div class="img" style="width:96px;height:80px;flex:none;${img}"></div><div style="flex:1;min-width:0"><div style="margin-bottom:3px">${tag}</div><b style="display:block;font-size:13.5px">${name}</b><div class="muted">${sub}</div>${btn}</div></div>`;
+const memberMap=(over='')=>`<div class="ui" style="width:1240px;height:100%;background:#fff"><div class="top"><div class="logo"><i></i>Northwind <span class="pw">powered by LiquidSpace</span></div><div class="icons">♡ <span class="usr"></span></div></div>
+ <div style="display:flex;gap:10px;align-items:center;padding:12px 22px;border-bottom:1px solid #e5e7eb"><span class="srch" style="min-width:300px;color:#0f2a3d">⌕ Chicago, IL</span>${fb('','Desk')}${fb('','Today')}${fb('','1 person')}<span style="margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600" data-t="prefOnly"><span class="tg on"></span>Preferred only</span></div>
+ <div style="display:grid;grid-template-columns:440px minmax(0,1fr);height:calc(100% - 56px - 58px)"><div style="padding:16px 18px;background:#f5f7fa;overflow:hidden"><p class="muted" style="margin:0 0 10px">2 places · showing your offices and preferred locations</p>
+ ${mres('background:linear-gradient(135deg,#c7d7f5,#1d4ed8)','Northwind – Chicago HQ','200 West Lake Street · Northwind employees only',`<span class="pill" style="background:#eff6ff;border-color:#dbeafe;color:#1d4ed8">HQ</span>`,`<span class="btn" style="margin-top:8px" data-t="ctaBtn">Book a Northwind desk ↗</span>`,'hqCard')}
+ ${mres('','Meridian Offices – Wacker Drive','Desk for 1 · from $35 a day',`<span class="pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309">★ Preferred</span>`,`<span class="btn ghost" style="margin-top:8px">View space</span>`,'prefCard')}
+ <div style="border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:12px 14px;font-size:12px;color:#4b5b6b">Turn off <b>Preferred only</b> to see other spaces your program allows.</div></div>
+ <div style="position:relative;background:#e8eef3;overflow:hidden"><svg width="100%" height="100%" style="position:absolute;inset:0"><path d="M0 120 L800 260 M0 430 L800 300 M190 0 L260 760 M540 0 L470 760 M0 640 L800 560" stroke="#fff" stroke-width="12"/><path d="M640 0 Q600 300 700 760" stroke="#bfd6ea" stroke-width="40" fill="none"/></svg>
+ ${nwPin(330,300,'hqPin')}${starPin(420,380,'starPin')}
+ <div style="position:absolute;left:16px;bottom:16px;background:#fff;border-radius:10px;padding:10px 12px;font-size:11.5px;box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;gap:6px"><span><b style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#1d4ed8;vertical-align:-2px;margin-right:6px"></b>Your offices (HQ)</span><span><b style="color:#f59e0b;margin-right:6px">★</b>Preferred locations</span></div></div></div>${over}</div>`;
+const handoff=`<div class="veil"></div><div class="modal" style="left:400px;top:230px;width:460px" data-t="handoff"><div class="mh"><div><b>You're leaving LiquidSpace</b><small>Northwind books desks at its Chicago HQ in its own system.</small></div><span style="color:#9ca3af">✕</span></div><div class="mb"><p style="font-size:12.5px;color:#374151;margin:6px 0 0">You'll be taken to <b>desks.northwind.example</b> to book a desk at Northwind – Chicago HQ.</p></div><div class="mf"><span class="btn ghost">Stay here</span><span class="btn">Continue ↗</span></div></div>`;
+const LOC_G={
+ 'HQ & Preferred':()=>locPage(),
+ 'Add HQ':()=>locPage({over:modal(400,70,580,addHQ(HQ_FULL))}),
+ 'Brands (Limited)':()=>locPage({tab:'Brands'}),
+ 'Member map':()=>memberMap(),
+ 'Booking system hand-off':()=>memberMap(handoff)
+};
+
+/* ───── activity ───── */
+const actHead=(t,s)=>ph('Workplace Manager · Activity',t,s,fb('','All Teams')+fb('','Last 12 months'));
+const OD=[['12/18/2026','Elena Ruiz','Sales','Chicago, IL','Meridian Offices – Wacker Drive','Desk','$35','Future'],['12/15/2026','Dev Kapoor','Engineering','Austin, TX','Harbor Works – Congress Ave','Meeting Room','$120','Future'],['12/09/2026','Marcus Bell','Sales','New York, NY','Lakeview Workhouse – Midtown','Office','$180','Future'],['12/08/2026','Alex Morgan','Engineering','Seattle, WA','Copperline Coworking – Pioneer Sq','Desk','$40','Active'],['12/05/2026','Hana Okoye','People & Culture','Denver, CO','Summit Coworking – LoDo','Meeting Room','$95','Completed'],['12/04/2026','Tom Reyes','Finance & Risk','Chicago, IL','Atlas Hall – West Loop','Office','$210','Completed'],['12/02/2026','Grace Lin','Northwind General','Portland, OR','Foundry Desk Co. – Pearl','Desk','$32','Cancelled']];
+const DED=[['12/01/2026','12/31/2026','Harbor Works – Congress Ave','Team Office for 12','Dev Kapoor','$14,200','$0','$0','$0','Marketplace Account','Active'],['12/01/2026','12/31/2026','Summit Coworking – LoDo','Private Office for 8','Hana Okoye','$7,850','$0','$0','$0','Marketplace Account','Active'],['11/01/2026','11/30/2026','Seaport Studios','Private Office for 10','Priya Raman','$9,800','$250','$9,800','$0','Marketplace Account','Completed']];
+const resTabs=on=>`<div class="tabs">${['On-Demand','Dedicated','Reports'].map(t=>`<span class="${t===on?'on':''}" data-t="rt-${t}">${t}</span>`).join('')}</div>`;
+const tblBar=(dl=1)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="muted">Show <span class="fb" style="margin:0 4px">10 ˅</span> entries &nbsp; <span class="srch">⌕ Search</span></span>${dl?'<span class="btn" data-t="dl">Download CSV ▾</span>':''}</div>`;
+const resChart=()=>card(`${chead('Reservations and spend','Monthly reservations by booking type, with spend')}${combo(970,170)}<div class="lg" style="margin-top:8px;justify-content:center">${[['Total Spend','#7c3aed'],['On-Demand Spend','#002238'],['Dedicated Spend','#338fc7'],['On-Demand Reservations','#005b94'],['Dedicated Reservations','#99c7e3']].map(l=>`<span><i style="background:${l[1]}"></i>${l[0]}</span>`).join('')}</div>`,'padding:16px 20px');
+const odTable=()=>`${tblBar()}<table><thead><tr><th>Date</th><th>Member</th><th>Team</th><th>Location</th><th>Venue</th><th>Space</th><th>Cost</th><th>Status</th><th></th></tr></thead><tbody>${OD.map((r,i)=>`<tr><td>${r[0]}</td><td><b style="color:#005b94;font-weight:600" data-t="mem${i}">${r[1]}</b></td><td><span class="tag">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${pill(r[7])}</td><td><span class="dots3" data-t="rm${i}">•••</span></td></tr>`).join('')}</tbody></table><div style="display:flex;gap:18px;font-size:12px;font-weight:600;padding:10px 4px 2px;border-top:1px solid #e5e7eb;margin-top:4px" data-t="resFoot"><span>${fmt(RES)} Reservations</span><span>${fmt(ACT)} Bookers</span><span>6 Teams</span><span>24 Cities</span><span>286 Venues</span><span>${usd(TOT)} Spend</span></div><p class="muted" style="margin:6px 4px 0">Showing 1 to 7 of ${fmt(RES)} entries</p>`;
+const dedTable=()=>`${tblBar()}<table style="font-size:11.5px"><thead><tr>${['Start Date','End Date','Venue','Workspace','Booker','Total Cost','Setup Fee','Deposit','Incidentals','Payment Method','Status'].map(h=>`<th style="padding:9px 7px">${h}</th>`).join('')}</tr></thead><tbody>${DED.map(r=>`<tr>${r.slice(0,10).map((c,k)=>`<td style="padding:9px 7px;${k===2||k===3||k===9?'white-space:normal':''}">${c}</td>`).join('')}<td>${pill(r[10])}</td></tr>`).join('')}</tbody></table><p class="muted" style="margin:10px 4px 0">Showing 1 to 3 of 3 entries</p>`;
+const REPORTS=[['12/02/2026','Hourly, StartDate: 11/1/2026, EndDate: 11/30/2026, CSV'],['11/03/2026','Hourly, StartDate: 10/1/2026, EndDate: 10/31/2026, CSV'],['10/01/2026','Monthly, StartDate: 1/1/2026, EndDate: 9/30/2026, XLSX']];
+const repTable=()=>`${tblBar(0)}<table><thead><tr><th>Created</th><th>Parameters</th><th>Status</th><th></th></tr></thead><tbody>${REPORTS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>Completed (100%)</td><td style="text-align:right"><span class="btn ghost">Delete</span> <span class="btn">Download</span></td></tr>`).join('')}</tbody></table>`;
+const resPage=(o={})=>{const tab=o.tab||'On-Demand';return shell('res',`${actHead('Reservations','Track and report on reservation activity across your teams.')}<div class="pg">${resChart()}<div class="card" style="padding:0;margin-top:14px">${resTabs(tab)}<div style="padding:12px 16px">${tab==='On-Demand'?odTable():tab==='Dedicated'?dedTable():repTable()}</div></div></div>`,o.over||'')};
+const profTabs=on=>`<div class="tabs" style="padding:0 20px">${['Profile','Permissions','Activity','Insights'].map(t=>`<span class="${t===on?'on':''}" data-t="pt-${t}">${t}</span>`).join('')}</div>`;
+const profile=(tab='Profile')=>{let b='';
+ if(tab==='Profile')b=`<div class="g2"><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px"><span class="pill" style="background:#ecfdf3;border-color:#bbf7d0;color:#15803d">Active</span><ul style="font-size:12.5px;padding-left:18px;margin:10px 0 0;line-height:1.8"><li>Created Mar 2, 2024</li><li>Joined Mar 4, 2024</li><li>Last Active 2 days ago</li></ul></div><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-align:center" data-t="profBudget"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>Spend this month</b><span style="color:#005b94;font-weight:600">Manage</span></div><div style="width:150px;height:75px;margin:10px auto 0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#22c55e 0 23.4deg,#e5e7eb 23.4deg 180deg,transparent 180deg);position:relative"><div style="position:absolute;left:22px;right:22px;bottom:0;height:53px;border-radius:53px 53px 0 0;background:#fff"></div></div><b style="font-size:18px">$105</b> <span class="muted">of $800 · 13% of budget</span></div></div><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-top:12px"><div class="kv">${[['Name','Elena Ruiz'],['Title','Account Executive'],['Email','elena.ruiz@northwind.example'],['Location','Chicago, IL'],['Cost Center','SAL-114'],['Notes','']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div></div>`;
+ if(tab==='Permissions')b=`<div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px"><div style="display:flex;justify-content:space-between"><span>Team: <b>Sales</b></span><span class="btn ghost">Edit</span></div><div class="lbl">Access to Marketplace</div>${seg(['Open','Limited','None'],'Limited')}<div class="muted" style="margin-top:8px">Booking Type: Hourly · Space Type: Meeting Space, Office, Desk</div></div><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-top:12px"><b>Configure Budget</b>${bf('Member Limit (per day)','150')}${bf('Member Limit (per month)','800')}<div class="fr"><span>Allow member to exceed budget limits</span>${inp('Inherit from team config (Disallow) ˅')}</div><span class="btn">Save</span></div><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-top:12px" data-t="payType"><b>Enable Payment Type</b>${tg(1,'Sales corporate card ending 4417 (team payment method)')}<span style="font-size:12.5px;font-weight:600;color:#005b94" data-t="addPersonal">+ Add Payment Method</span></div>`;
+ if(tab==='Activity')b=`<b>Current Reservations</b>${[['12/18/2026','9:00 AM','Future','Desk for 1','Meridian Offices – Wacker…','$35'],['12/22/2026','9:00 AM','Future','Desk for 1','Meridian Offices – Wacker…','$35']].map(r=>`<div style="display:grid;grid-template-columns:90px 70px 80px 90px 1fr 50px;gap:8px;padding:9px 0;border-bottom:1px solid #f0f2f5;font-size:12.5px;align-items:center"><span>${r[0]}</span><span>${r[1]}</span>${pill(r[2])}<span>${r[3]}</span><span>${r[4]}</span><b>${r[5]}</b></div>`).join('')}<b style="display:block;margin-top:14px" data-t="eventLog">Event Log</b>${[['12/03/2026','Favorited Meridian Offices – Wacker Drive'],['12/01/2026','Booked Desk for 1 at Meridian Offices – Wacker Drive'],['11/20/2026','Reviewed Atlas Hall – West Loop (5 stars)'],['11/12/2026','Requested dedicated space: Private Office for 4, Chicago'],['03/04/2024','Accepted'],['03/02/2024','Created']].map(e=>`<div style="display:flex;gap:14px;padding:7px 0;font-size:12.5px"><span class="muted" style="width:80px">${e[0]}</span><span>${e[1]}</span></div>`).join('')}`;
+ if(tab==='Insights')b=`<div class="g3">${[['Reservations','2','2 active · 28 total'],['Average review','4.8','★★★★★ · 5 reviews'],['Total spend','$5,410','Last 12 months']].map(k=>`<div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-align:center"><div class="muted">${k[0]}</div><b style="display:block;font-size:26px;margin:4px 0">${k[1]}</b><span class="muted" style="${k[0]==='Average review'?'color:#f59e0b':''}">${k[2]}</span></div>`).join('')}</div><div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-top:12px" data-t="bookLocs"><b>Booking locations</b>${[['Chicago, IL',22],['New York, NY',4],['Austin, TX',2]].map(l=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span>${l[0]}</span><span class="muted">${l[1]} reservations</span></div>${pb(l[1]/22*100)}</div>`).join('')}</div>`;
+ return `${mhead('Elena Ruiz','Sales')}${profTabs(tab)}<div class="mb" style="padding-top:14px">${b}</div>`};
+const resDetail=()=>`${mhead('Tom Reyes','Atlas Hall – West Loop · Fri, Dec 4, 2026 9:00 am – 5:00 pm')}<div class="mb"><div class="g2"><div class="img" style="height:120px"></div><div class="img" style="height:120px;background:#e3ecf4"></div></div><div class="kv" style="margin-top:14px">${[['Location','Atlas Hall – West Loop · Private Office for 4'],['Date','Fri, Dec 4, 2026 from 9:00 am to 5:00 pm'],['Total Cost','$210'],['Amenities','Wi-Fi, Monitor, Whiteboard, Coffee/Tea, Hosted Reception'],['Venue Host','Front desk, West Loop']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div><div style="border-top:1px solid #e5e7eb;margin:12px 0"></div><div class="kv">${[['Sales Price','$210'],['Sales Tax','$0'],['Total','$210'],['Payment Method','Marketplace Account']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div></div>`;
+const SEARCHES=[['12/08/2026','Hana Okoye','People & Culture','Denver, CO','Hourly','','Space',412],['12/08/2026','Marcus Bell','Sales','Midtown Manhattan, NY','Hourly','4','Meeting Room',238],['12/07/2026','Lucía Ortega','Engineering','Lisbon, Portugal','Monthly','6','Office',57],['12/07/2026','Tom Reyes','Finance & Risk','Chicago, IL 60606','Hourly','','Desk',0],['12/06/2026','Grace Lin','Northwind General','Portland, OR','Hourly','','Space',186],['12/06/2026','Elena Ruiz','Sales','Chicago, IL','Hourly','','Desk',0],['12/05/2026','Owen Park','Engineering','Boulder, CO','Hourly','','Space',64]];
+const seaPage=(over='')=>shell('sea',`${actHead('Searches','Track and report on search activity across your teams.')}<div class="pg">${card(chead('Searches over time','Monthly searches by your members')+area(SEAM,{w:970,h:180,min:0,max:2000,ticks:[0,500,1000,1500,2000],f:t=>fmt(t)}),'padding:16px 20px')}<div class="card" style="margin-top:14px;padding:14px 16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="muted">Show <span class="fb" style="margin:0 4px">10 ˅</span> entries &nbsp; <span class="cbx"></span> Show System Searches &nbsp; <span class="srch">⌕ Search</span></span><span class="btn">Download CSV ▾</span></div><table><thead><tr>${['Date','Member','Team','Search','Type','Capacity','Space Type','Results',''].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${SEARCHES.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td style="${r[7]===0?'color:#dc2626;font-weight:600':''}">${fmt(r[7])}</td><td><span class="dots3" data-t="sm${i}">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:8px 0 0">Showing 1 to 7 of ${fmt(SEAM.reduce((a,b)=>a+b,0))} entries</p></div></div>`,over);
+const seaDetail=()=>`${mhead('Search details','')}<div class="mb"><div class="kv">${[['Date','Mon, Dec 7, 2026 8:41 AM'],['Member Email','tom.reyes@northwind.example'],['Member Name','Tom Reyes'],['Team','Finance &amp; Risk']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div><div class="lbl" style="margin-top:14px">Filter</div><div class="kv">${[['Search string','Chicago, IL 60606'],['Type','Hourly'],['Space type','Desk'],['Specificity','City'],['Duration','A day']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div><div class="lbl" style="margin-top:14px">Results (0)</div><p class="muted" style="margin:0">No results. The search is inside the 25-mile geofence around Northwind – Chicago HQ, so the member was shown the HQ message instead.</p><div class="lbl" style="margin-top:14px">Insights</div><div class="kv"><span>Device</span><span>Web</span><span>Source type</span><span>Search</span></div></div>`;
+const REVIEWS=[['12/06/2026','Hana Okoye','People & Culture','Summit Coworking – LoDo · Meeting Room',5,'Easy to find, great light, coffee on tap.'],['12/04/2026','Tom Reyes','Finance & Risk','Atlas Hall – West Loop · Private Office',4,'Quiet and clean. Wi-Fi dropped once.'],['12/03/2026','Priya Raman','Legal & Compliance','Seaport Studios · Focus Room',5,'Exactly what I needed for a day of contract review.'],['11/29/2026','Grace Lin','Northwind General','Foundry Desk Co. – Pearl · Desk',3,'Fine for a morning, noisy after lunch.'],['11/27/2026','Dev Kapoor','Engineering','Harbor Works – Congress Ave · Meeting Room',5,'Screen and whiteboard worked first time.']];
+const revPage=(over='')=>shell('rev',`${actHead('Reviews','Track and report on review activity across your teams.')}<div class="pg">${card(chead('Reviews over time','Monthly reviews left by your members')+area(REVM,{w:970,h:180,min:0,max:30,ticks:[0,10,20,30],f:t=>t}),'padding:16px 20px')}<div class="card" style="margin-top:14px;padding:14px 16px">${tblBar()}<table><thead><tr>${['Date','Member','Team','Venue','Rating','Comment',''].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${REVIEWS.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td>${r[3]}</td><td>${stars(r[4])}</td><td style="max-width:230px;overflow:hidden;text-overflow:ellipsis">${r[5]}</td><td><span class="dots3" data-t="vm${i}">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:8px 0 0">Showing 1 to 5 of 212 entries</p></div></div>`,over);
+const ACT_G={
+ 'Reservations':()=>resPage(),
+ 'Dedicated':()=>resPage({tab:'Dedicated'}),
+ 'Reports':()=>resPage({tab:'Reports'}),
+ 'Reservation details':()=>resPage({over:modal(400,90,620,resDetail())}),
+ 'Member profile':()=>resPage({over:modal(380,70,660,profile('Profile'))}),
+ 'Searches':()=>seaPage(),
+ 'Search details':()=>seaPage(modal(420,110,560,seaDetail())),
+ 'Reviews':()=>revPage()
+};
+
+/* ───── setup ───── */
+const setupTabs=on=>`<div style="display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin-bottom:16px">${['General','Admins','Enrollment & SSO','Integrations'].map(t=>`<span style="padding:10px 12px;font-size:13px;${t===on?'color:#005b94;font-weight:600;border-bottom:2px solid #005b94':'color:#6b7280'}" data-t="st-${t[0]}">${t.replace('&','&amp;')}</span>`).join('')}</div>`;
+const setupPage=(tab,inner,over='')=>shell('setup',`${ph('Workplace Manager','Setup','Manage account details, admins, enrollment, and integrations.')}<div class="pg" style="max-width:1000px">${setupTabs(tab)}${inner}</div>`,over);
+const ADMINS=[['Alex Morgan','03/12/2022','Active'],['Priya Raman','06/18/2022','Active'],['Dev Kapoor','09/02/2022','Active'],['Hana Okoye','04/07/2023','Active'],['Sam Whitaker','12/01/2026','Invited']];
+const SETUP_G={
+ 'General':()=>setupPage('General',card(`<b style="display:block;margin-bottom:6px">General</b>${fr('Name',inp('Northwind Analytics'))}${fr('Description',inp('Northwind flex workspace program. Gives employees on-demand space near home and in cities without a Northwind office.',{h:52}))}${fr('Contact Name',inp('Alex Morgan'))}${fr('Contact Email',inp('workplace@northwind.example'))}${fr('Location',`<div class="g2" style="gap:8px">${inp('200 West Lake Street')}${inp('',{ph:'Address 2'})}${inp('Chicago')}<div class="g3" style="gap:8px">${inp('IL')}${inp('60606')}${inp('United States ˅')}</div></div>`)}${fr('Primary Sales Rep',inp('Jordan Hale ˅',{ro:1}))}${fr('Account Manager',inp('Rina Okafor ˅',{ro:1}))}${fr('Account Status',inp('Active ˅',{ro:1}))}<span class="btn" style="margin-top:8px">Save</span>`)),
+ 'Admins':()=>setupPage('Admins',card(`${chead('Admins','','<span class="btn" data-t="addAdmin">+ Add Admin</span>')}<table><thead><tr><th>Name</th><th>Email</th><th>Created</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${ADMINS.map(a=>`<tr><td style="font-weight:600">${a[0]}</td><td>${dom(a[0])}</td><td>${a[1]}</td><td>Admin</td><td>${pill(a[2])}</td><td><span class="dots3">•••</span></td></tr>`).join('')}</tbody></table><p class="muted" style="margin:10px 0 0">Showing 1–5 of 5 admins</p>`)),
+ 'Enrollment & SSO':()=>setupPage('Enrollment & SSO',`${card(`<b>Enrollment Configuration</b>${fr('User access',seg(['Invitation required','Open sign-up'],'Open sign-up','ua-'))}${tg(1,'Enable Automatic Enrollment')}<p class="muted" style="margin:0">Users with a verified email on an approved domain are enrolled automatically on first sign-in.</p>${fr('Default Team',`<div data-t="defTeam">${inp('Northwind General ˅',{w:300})}</div>`)}<p class="muted" style="margin:0">Required for Automatic Enrollment. New members join this team until you move them.</p>`)}<div style="height:12px"></div>${card(`<b>SSO — Basic Info</b>${tg(1,'Enable SSO')}${fr('Email Domains',inp('northwind.example'))}${fr('Assertion Consumer Endpoint',`<div style="display:flex;gap:6px">${inp('https://liquidspace.com/auth/saml/callback?org=northwind',{ro:1,w:440})}<span class="btn ghost">⧉</span></div>`)}<span class="btn ghost">⇩ Download Federation Metadata</span>`)}<div style="height:12px"></div>${card(`<b>SCIM Provisioning</b>${fr('Client Id',inp('nwa-scim-7f2c',{ro:1}))}${fr('Client Secret',`<div style="display:flex;gap:6px">${inp('••••••••••••••••',{ro:1,w:300})}<span class="btn ghost">New Client Secret</span></div>`)}<div class="g2" style="gap:0 14px">${tg(1,'Enable SCIM provisioning')}${tg(1,'Sync user profile updates')}${tg(1,'Auto-deactivate removed users')}${tg(1,'Sync group membership')}</div>`)}`),
+ 'Integrations':()=>setupPage('Integrations',`${card(`${chead('API Clients','','<span class="btn">+ Add</span>')}<div style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;position:relative"><div class="kv">${[['ClientID','northwind-workplace-prod-21c7'],['Client Secret','••••••••••••••••••••'],['Subscription Key','••••••••••••'],['Name','Northwind data warehouse'],['Grant Types','client_credentials'],['Scopes','reservations:read, members:read, reporting:read'],['Impersonation Scopes','None']].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}</div><span class="dots3" style="position:absolute;right:12px;top:10px">•••</span></div><p class="muted" style="margin:10px 0 0">Contact your LiquidSpace SysAdmin to create new API clients.</p>`)}<div style="height:12px"></div>${card(`<b>Slack</b><p class="muted" style="margin:6px 0 10px">Connect LiquidSpace to your Slack workspace to receive booking notifications and enable team coordination.</p><span class="btn ghost">Add to Slack</span>`)}`)
+};
+
+/* ───── branding ───── */
+const brandTabs=on=>`<div style="display:flex;gap:4px;border-bottom:1px solid #e5e7eb;margin-bottom:16px">${['General','Onboarding','Portal','Email'].map(t=>`<span style="padding:10px 12px;font-size:13px;${t===on?'color:#005b94;font-weight:600;border-bottom:2px solid #005b94':'color:#6b7280'}" data-t="bt-${t}">${t}</span>`).join('')}</div>`;
+const brandPage=(tab,inner,over='')=>shell('brand',`${ph('Workplace Manager','Branding','Customize your members’ branded experience across web, portal, and email.')}<div class="pg" style="max-width:1000px">${brandTabs(tab)}${inner}</div>`,over);
+const nwLogo=(h=26)=>`<span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:${h*.7}px"><i style="width:${h}px;height:${h}px;border-radius:7px;background:#0f2a3d;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:${h*.5}px">N</i>Northwind</span>`;
+const FAQS=[['How do I book a desk or meeting room?',1,'Go to liquidspace.com/northwind, search for the space type, time and place you need, and book.'],['How much can I spend?',1,'Up to $150 a day and $800 a month. For a business reason to go over, contact workplace@northwind.example.'],['Why can’t I book near a Northwind office?',1,'Spaces within 25 miles of a Northwind office are restricted. Book a desk in the office instead.'],['Cancellation policy',1,'Most locations allow free cancellation up to 24 hours before. Check each listing.'],['Request to Book',1,'Some spaces need the venue to confirm availability before your booking is final.'],['What is LiquidSpace?',0,'A marketplace for on-demand and monthly workspace from thousands of operators.']];
+const portalScr=(o={})=>brandPage('Portal',`${card(`<b>Portal</b>${tg(1,'Enable Portal')}${fr('URL',inp('https://www.liquidspace.com/northwind'))}${fr('Type',inp('Marketplace ˅'))}<span class="btn">Save</span>`)}<div style="height:12px"></div>${card(`${chead('FAQ Editor','','<span class="btn">+ Add Content</span>')}<table><thead><tr><th>Type</th><th>Subject</th><th>Visible</th><th>Content</th><th></th></tr></thead><tbody>${FAQS.map(f=>`<tr><td>QuestionAnswer</td><td style="font-weight:600;white-space:normal;max-width:220px">${f[0]}</td><td><span class="cbx ${f[1]?'on':''}"></span></td><td style="white-space:normal;max-width:360px;color:#6b7280">${f[2]}</td><td><span class="dots3">•••</span></td></tr>`).join('')}</tbody></table>`)}`);
+const bannerScr=(o={})=>brandPage('Portal',card(`<b>Banner</b>${tg(1,'Enable Banner')}${fr('Banner Title',inp(o.title??'Northwind + LiquidSpace',{t:'bnTitle',f:o.f}))}${fr('Banner Subtitle',inp('You’ve been given access to book coworking space near you. Click to read the rules of the program.',{h:56}))}${fr('Popup Title',inp('Northwind + LiquidSpace'))}${fr('Popup Content',inp('Welcome! Use LiquidSpace to book desks and meeting rooms near home. Bookings within 25 miles of a Northwind office are restricted. Your limits are $150 a day and $800 a month.',{h:120}))}${tg(o.force,'Force Popup','bnForce')}<span class="btn" data-t="bnSave">Save</span>`));
+const BRAND_G={
+ 'General':()=>brandPage('General',`<div class="g2">${card(`<b>Header Preview</b><div style="margin-top:12px;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px">${nwLogo()}<span style="width:1px;height:22px;background:#e5e7eb"></span><span class="muted">Powered by <b style="color:#0f2a3d">LiquidSpace</b></span></div>`)}${card(`<b>Header Image</b><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">${nwLogo()}<span class="btn ghost">Upload</span></div><p class="muted" style="margin:8px 0 0">JPG or PNG no larger than 5 MB</p>`)}</div><div style="height:12px"></div><div class="g2">${card(`<b>Map Pin</b><div style="margin-top:12px;height:190px;border-radius:10px;background:#e8eef3;position:relative;overflow:hidden"><svg width="100%" height="100%" style="position:absolute;inset:0"><path d="M0 60 L460 120 M0 150 L460 40 M120 0 L170 200 M300 0 L260 200" stroke="#fff" stroke-width="8"/></svg><span style="position:absolute;left:44%;top:38%;background:#1d4ed8;color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.25)">N Northwind Office</span></div><p class="muted" style="margin:8px 0 0">Preview of how your branded HQ pin appears on the member search map.</p>`)}${card(`<b>HQ Pin</b>${fr('Label',inp('Northwind Office'))}${fr('Color',`<div style="display:flex;gap:8px;align-items:center"><span style="width:26px;height:26px;border-radius:6px;background:#1d4ed8"></span>${inp('#1D4ED8',{w:140})}</div>`)}${fr('Color hover',`<div style="display:flex;gap:8px;align-items:center"><span style="width:26px;height:26px;border-radius:6px;background:#1e3a8a"></span>${inp('#1E3A8A',{w:140})}</div>`)}${fr('Logo',`${nwLogo(20)} <span class="btn ghost">⇪ Upload</span>`)}<span class="btn">Save</span>`)}</div>`),
+ 'Onboarding':()=>brandPage('Onboarding',`${card(`<b>Onboarding Images</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px">${[0,1,2,3].map(i=>`<div class="img" style="height:90px;filter:hue-rotate(${i*25}deg)"></div>`).join('')}<div style="height:90px;border:2px dashed #d1d5db;border-radius:10px;display:grid;place-items:center;font-size:12px;color:#6b7280">⇪ Upload image</div></div>`)}<div style="height:12px"></div>${card(`<b>Welcome</b>${fr('Welcome message',inp('Welcome to LiquidSpace for Northwind'))}${fr('Title',inp('Book coworking space near you'))}${fr('Content',inp('You’ve been given access to book desks and meeting rooms in coworking spaces near you. Search, book with a click and get to work. Northwind pays centrally, so there’s nothing to expense.',{h:80}))}${fr('Get Started Video',inp('https://video.northwind.example/getting-started'))}<span class="btn">Save</span>`)}`),
+ 'Portal':()=>portalScr(),
+ 'Banner and popup':()=>bannerScr(),
+ 'Email':()=>brandPage('Email',`${card(`<b>Header Image</b><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">${nwLogo()}<span class="btn ghost">Upload</span></div>`)}<div style="height:12px"></div>${card(`<b>Email</b>${tg(1,'Enable Branded Email')}${fr('From',inp('LiquidSpace'))}${fr('Program Name',inp('LiquidSpace for Northwind'))}${fr('Custom Invite Message',inp('Hi there,<br><br>You’ve been given access to LiquidSpace and can now book desks and meeting rooms in coworking spaces near you. Sign in with your Northwind account to get started.<br><br>Questions? workplace@northwind.example',{h:110}))}${fr('Venue Group Id',inp(''))}${fr('Custom CSS',inp('',{h:50}))}<span class="btn">Save</span>`)}`)
+};
+
+/* ───── static screens ───── */
+const SCR={
+ nav:()=>`<div class="ui" style="width:560px;height:100%;display:grid;grid-template-columns:220px 1fr"><div class="side" style="padding:12px 10px">${sideNav('dash')}</div><div style="padding:24px 20px;background:#fff"><div class="bc" style="font-size:10px;font-weight:700;letter-spacing:.06em;color:#005b94">WORKPLACE MANAGER</div><b style="font-size:24px;display:block">Dashboard</b><p style="font-size:12.5px;color:#6b7280;margin:4px 0 16px">Adoption, engagement and spend across your flex workplace portfolio.</p>${['Active team members · '+fmt(ACT),'Total reservations · '+fmt(RES),'Cost per reservation · $'+CPR,'Active venues · 286'].map(t=>`<div class="card" style="padding:10px 12px;margin-bottom:8px;font-size:12.5px">${t}</div>`).join('')}</div></div>`,
+ ask:()=>dashTop('adoption',daPanel({q:1,a:1}))
+};
+
+/* ───── stage scaling ───── */
+const fit=(st)=>{const W=+st.dataset.w,H=+st.dataset.h,s=st.clientWidth/W;st.style.height=(H*s)+'px';const c=st.querySelector('.scr');if(c){c.style.width=W+'px';c.style.height=H+'px';c.style.transform=`scale(${s})`}st._s=s};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const mount=(st,html)=>{let c=st.querySelector('.scr');if(!c){c=document.createElement('div');c.className='scr';st.prepend(c)}c.innerHTML=html;fit(st)};
+document.querySelectorAll('.stage[data-scr]').forEach(st=>{mount(st,SCR[st.dataset.scr]());ro.observe(st)});
+const posOf=(st,t)=>{const el=st.querySelector(`[data-t="${t}"]`);if(!el)return null;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:(r.left-sr.left+r.width/2)/st._s,y:(r.top-sr.top+r.height/2)/st._s}};
+
+/* ───── hero tour ───── */
+const hero=document.getElementById('heroStage');
+mount(hero,dashTop('adoption'));
+const TOUR=[['nav-dash','Workplace Manager menu','Dashboard, Teams, Locations, Activity (reservations, searches, reviews), Setup and Branding.'],['flt','Filters','Region, Team and Period. Every card and table on the page follows them.'],['ov','Portfolio overview','Active team members, total reservations, cost per reservation and active venues.'],['mc-adoption','Adoption','People who joined out of everyone invited. Selected, so the table shows adoption by team.'],['mc-engagement','Engagement','People who booked in the last 12 months out of everyone who joined.'],['mc-spend','Spend','On-demand plus dedicated spend, the top market\'s share and cost per reservation.'],['filterTeams','Team table','The selected measure, team by team, with a total. Filter teams or show more per page.'],['askBtn','Ask about this data','An AI assistant that summarises the program and answers questions about it.']];
+const tt=document.getElementById('tourTxt');
+const placeHots=()=>{hero.querySelectorAll('.hot').forEach(h=>h.remove());TOUR.forEach((t,i)=>{const p=posOf(hero,t[0]);if(!p)return;const b=document.createElement('button');b.type='button';b.className='hot';b.textContent=i+1;b.setAttribute('aria-label',`${i+1}: ${t[1]}`);b.setAttribute('aria-pressed','false');b.style.left=(p.x*hero._s)+'px';b.style.top=(p.y*hero._s)+'px';b.addEventListener('click',()=>{hero.querySelectorAll('.hot').forEach(h=>h.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');tt.innerHTML=`<span class="n">${i+1}</span><b></b><span></span>`;tt.querySelector('b').textContent=t[1];tt.querySelectorAll('span')[1].textContent=t[2]});hero.appendChild(b)})};
+const heroRO=new ResizeObserver(()=>{fit(hero);placeHots()});heroRO.observe(hero);
+
+/* ───── tab galleries ───── */
+const gallery=(btnBox,stage,map,start)=>{const box=document.getElementById(btnBox),st=document.getElementById(stage);box.innerHTML=Object.keys(map).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');const show=k=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));mount(st,map[k]())};box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(start);ro.observe(st)};
+gallery('dashTabs','dashStage',DASH,'Spend');
+gallery('teamsTabs','teamsStage',TEAMS_G,'Members');
+gallery('permTabs','permStage',PERM_G,'Limited');
+gallery('locTabs','locStage',LOC_G,'HQ & Preferred');
+gallery('actTabs','actStage',ACT_G,'Reservations');
+gallery('setupTabs','setupStage',SETUP_G,'Enrollment & SSO');
+gallery('brandTabs','brandStage',BRAND_G,'General');
+
+/* ───── walkthrough player ───── */
+const AM=(v,f)=>teamsPage({over:modal(400,70,560,addMember({...v,f}))});
+const A1={name:'Rosa Lindgren'},A2={...A1,email:'rosa.lindgren@northwind.example'},A3={...A2,city:'Boston',country:'US'},A4={...A3,cc:'ENG-210'};
+const HQ=(v,f)=>locPage({over:modal(400,70,580,addHQ({...v,f}))});
+const H1={name:'Northwind – New York Office'},H2={...H1,venue:'Northwind New York, 5th Floor'},H3={...H2,gf:1},H4={...H3,r:'15'},H5={...H4,msg:"You're near a Northwind office. Book a desk there first."};
+const DEMOS={
+ 'Invite a member':[
+  {s:()=>teamsPage({sel:'Engineering'}),at:'team-Engineering',c:'On Teams, select the team: Engineering.'},
+  {s:()=>teamsPage(),at:'addMember',c:'Choose Add Member.'},
+  {s:()=>AM({},'name'),at:'am-name',c:'Enter their full name…',type:['am-name','Rosa Lindgren']},
+  {s:()=>AM(A1,'email'),at:'am-email',c:'…and work email. Both are required.',type:['am-email','rosa.lindgren@northwind.example']},
+  {s:()=>AM(A2,'city'),at:'am-city',c:'Add their home base as Geo-City and Geo-Country.',type:['am-city','Boston']},
+  {s:()=>AM(A4),at:'sendInvite',c:'Add a cost center if you use them, then Send Invite.'},
+  {s:()=>teamsPage({rows:[...MEMBERS,NEWM]}),at:'mst6',c:'Rosa shows Pending until she accepts the invitation.',noClick:1}],
+ 'Set team limits':[
+  {s:()=>teamsPage(),at:'tt-Permissions',c:'Open the team\'s Permissions tab.'},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Open'}),at:'pm-Limited',c:'Location Permissions: choose Limited.'},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Limited'}),at:'tgEvents',c:'Turn off what the team shouldn\'t book, such as event spaces.'},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Limited',events:0}),at:'savePerm',c:'Save the location permissions.'},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Limited',events:0,b:{day:'',f:'day'}}),at:'bDay',c:'Set the member limit per day…',type:['bDay','150']},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Limited',events:0,b:{month:'',f:'month'}}),at:'bMonth',c:'…and per month.',type:['bMonth','800']},
+  {s:()=>teamsPage({tab:'Permissions',mode:'Limited',events:0}),at:'saveBudget',c:'Save the budget limits. Members are warned before going over.'}],
+ 'Add an office with a geofence':[
+  {s:()=>locPage(),at:'addHQ',c:'On Locations, choose Add HQ.'},
+  {s:()=>HQ({},'name'),at:'hq-name',c:'Name the office…',type:['hq-name','Northwind – New York Office']},
+  {s:()=>HQ(H1,'venue'),at:'hq-venue',c:'…and its venue.',type:['hq-venue','Northwind New York, 5th Floor']},
+  {s:()=>HQ(H2),at:'hq-gf',c:'Turn on Geofence.'},
+  {s:()=>HQ(H3,'r'),at:'hq-r',c:'Set the radius in miles.',type:['hq-r','15']},
+  {s:()=>HQ(H4,'msg'),at:'hq-msg',c:'Write what members see when they search nearby.',type:['hq-msg',"You're near a Northwind office. Book a desk there first."]},
+  {s:()=>HQ(H5),at:'hqSave',c:'Choose Save.'},
+  {s:()=>locPage({rows:[...LOCS.slice(0,2),NEWHQ,...LOCS.slice(2)]}),at:'gf2',c:'The office is listed as an HQ, with its geofence and radius.',noClick:1}],
+ 'Look into a booking':[
+  {s:()=>resPage(),at:'nav-res',c:'Open Activity, then Reservations.',noClick:1},
+  {s:()=>resPage(),at:'resFoot',c:'The footer totals reservations, bookers, venues and spend for your filters.',noClick:1},
+  {s:()=>resPage(),at:'mem0',c:'Select a member\'s name to open their profile.'},
+  {s:()=>resPage({over:modal(380,70,660,profile('Profile'))}),at:'profBudget',c:'See their spend this month against budget.',noClick:1},
+  {s:()=>resPage({over:modal(380,70,660,profile('Profile'))}),at:'pt-Activity',c:'Activity lists their reservations and events.'},
+  {s:()=>resPage({over:modal(380,70,660,profile('Activity'))}),at:'pt-Permissions',c:'Permissions holds their team, access and personal budget.'},
+  {s:()=>resPage({over:modal(380,70,660,profile('Permissions'))}),at:'pt-Permissions',c:'Change them here when one person needs an exception.',noClick:1}],
+ 'Ask about your data':[
+  {s:()=>dashTop(),at:'askBtn',c:'On the Dashboard, choose Ask about this data.'},
+  {s:()=>dashTop('adoption',daPanel()),at:'daPanel',c:'The assistant opens with a summary of the program.',noClick:1},
+  {s:()=>dashTop('adoption',daPanel({hi:1})),at:'sug1',c:'Choose a suggested question, or type your own.'},
+  {s:()=>dashTop('adoption',daPanel({q:1})),at:'daQ',c:'It works out the answer from your data…',noClick:1},
+  {s:()=>dashTop('adoption',daPanel({q:1,a:1})),at:'daA',c:'…and answers in plain language.',noClick:1},
+  {s:()=>dashTop('adoption',daPanel({q:1,a:1})),at:'mc-adoption',c:'Check the figure against the Adoption table before you share it.',noClick:1}],
+ 'Brand the portal':[
+  {s:()=>BRAND_G.General(),at:'nav-brand',c:'Open Branding.',noClick:1},
+  {s:()=>portalScr(),at:'bt-Portal',c:'On the Portal tab, check the URL and edit the FAQ.',noClick:1},
+  {s:()=>bannerScr({title:'',f:1}),at:'bnTitle',c:'Further down, set the banner title…',type:['bnTitle','Northwind + LiquidSpace: how it works']},
+  {s:()=>bannerScr({title:'Northwind + LiquidSpace: how it works'}),at:'bnForce',c:'Turn on Force Popup so everyone sees the rules once.'},
+  {s:()=>bannerScr({title:'Northwind + LiquidSpace: how it works',force:1}),at:'bnSave',c:'Choose Save.'}]
+};
+const dst=document.getElementById('demoStage'),cap=document.getElementById('demoCap'),prog=document.getElementById('demoProg'),dots=document.getElementById('demoDots'),playB=document.getElementById('demoPlay');
+const cur=document.createElement('div');cur.className='cursor';cur.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.8L4 20z" fill="#fff" stroke="#0f2a3d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+dst.appendChild(cur);ro.observe(dst);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let demo=Object.keys(DEMOS)[0],i=0,playing=false,timer=null,run=0;
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,reduce?Math.min(ms,300):ms)});
+const moveTo=(t)=>{const p=posOf(dst,t);if(!p)return null;cur.style.transform=`translate(${p.x*dst._s-4}px,${p.y*dst._s-3}px)`;return p};
+const ripple=p=>{const r=document.createElement('span');r.className='ripple';r.style.left=p.x*dst._s+'px';r.style.top=p.y*dst._s+'px';dst.appendChild(r);setTimeout(()=>r.remove(),650)};
+const steps=()=>DEMOS[demo];
+const paint=()=>{const S=steps()[i];mount(dst,S.s());cap.textContent=`${i+1}/${steps().length} · ${S.c}`;prog.style.width=((i+1)/steps().length*100)+'%';dots.innerHTML=steps().map((_,k)=>`<b class="${k<=i?'on':''}"></b>`).join('');return S};
+const typeIn=async(t,txt,my)=>{const el=dst.querySelector(`[data-t="${t}"]`);if(!el)return;el.classList.remove('ph');el.classList.add('focus');for(let k=1;k<=txt.length;k++){if(my!==run)return;el.textContent=txt.slice(0,k);await sleep(40)}};
+const playStep=async(my)=>{const S=paint();await sleep(350);if(my!==run)return;const p=moveTo(S.at);await sleep(800);if(my!==run)return;if(S.type){await typeIn(S.type[0],S.type[1],my);if(my!==run)return;await sleep(300)}if(p&&!S.noClick)ripple(p);await sleep(S.noClick?1800:900)};
+const play=async()=>{const my=++run;playing=true;playB.textContent='Pause';while(playing&&my===run){await playStep(my);if(my!==run)return;if(i<steps().length-1)i++;else{playing=false;playB.textContent='Replay';return}}};
+const stop=()=>{run++;playing=false;clearTimeout(timer);playB.textContent='Play'};
+const still=()=>{const S=paint();setTimeout(()=>moveTo(S.at),30)};
+playB.addEventListener('click',()=>{if(playing){stop();return}if(playB.textContent==='Replay')i=0;play()});
+document.getElementById('demoNext').addEventListener('click',()=>{stop();i=Math.min(i+1,steps().length-1);still()});
+document.getElementById('demoPrev').addEventListener('click',()=>{stop();i=Math.max(i-1,0);still()});
+const dt=document.getElementById('demoTabs');
+dt.innerHTML=Object.keys(DEMOS).map(k=>`<button type="button" aria-pressed="${k===demo}">${k}</button>`).join('');
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();demo=b.textContent;i=0;dt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));still()});
+document.addEventListener('keydown',e=>{if(!dst.closest('.player').contains(document.activeElement))return;if(e.key==='ArrowRight')document.getElementById('demoNext').click();if(e.key==='ArrowLeft')document.getElementById('demoPrev').click()});
+still();
+}
+</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/ls-brand.js"></script>
+</body>
+</html>

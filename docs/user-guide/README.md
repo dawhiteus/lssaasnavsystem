@@ -6,13 +6,14 @@ User guides for the LiquidSpace workplace platform, with shared LiquidSpace bran
 
 | File | What it is |
 |---|---|
-| `index.html` | The guides home page: search, plus a card for each guide. Built from `guides.json`. |
+| `index.html` | The guides home page: search, a section per product with screen images, and a card for each guide. All its content comes from `guides.json`. |
 | `*-user-guide.html`, `*-methodology.html` | The guides. Each is ordinary HTML that you edit directly. |
 | `guides.json` | **The registry.** Lists every guide (file, product, title, summary) and the brand text (collection name, tagline, footer, "as of" date). |
 | `assets/ls-brand.css`, `assets/ls-brand.js` | Shared header bar, search panel and footer. Change these to change branding on every page at once. |
 | `assets/ls-logo.svg` | The LiquidSpace logo used in the header and footer. |
 | `assets/search-index.js` | **Generated** by `build.cjs`. Don't edit it by hand. |
 | `build.cjs` | Build script (Node, no dependencies). |
+| `capture.cjs` | Captures the product screen images in `assets/shots/` from the guides' own recreated screens. |
 
 ## Everyday workflow
 
@@ -42,6 +43,14 @@ It exits with an error if any guide changed since the last build.
   3. Rebuild.
 
   The build adds the header, footer and search to the new guide by inserting three include lines once. It never changes the guide's content. The new guide then appears on the home page and in search.
+- **Change the home page** (headline, intro, product text, highlights, walkthrough links, which screens are shown): edit `guides.json` → `brand`, `sides` and `products`, then rebuild. No HTML changes needed.
+- **Refresh the screen images** after a guide's screens change, or after adding a `shots` entry:
+
+  ```bash
+  node docs/user-guide/capture.cjs
+  ```
+
+  Each shot names a guide and a screen (`stage` is the screen's `id` or `data-scr` in the guide). Needs Google Chrome and Python 3 with Pillow. The build warns if an image is missing.
 - **Rename or retitle a guide:** update its entry in `guides.json`, then rebuild.
 - **Remove a guide:** delete its entry from `guides.json`, then rebuild.
 
@@ -71,4 +80,4 @@ npx serve docs/user-guide
 
 ## Publishing
 
-Publish the whole folder as one artifact: `index.html`, the guides and `assets/`. Links between guides and search then work everywhere. Always rebuild before publishing.
+Publish the whole folder as one artifact: `index.html`, the guides and `assets/` (including `assets/shots/`). Links between guides and search then work everywhere. Always rebuild before publishing.

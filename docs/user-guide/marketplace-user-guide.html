@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Portal &amp; Marketplace User Guide</title>
+<meta name="claude:search" content="A user guide for the LiquidSpace Employee Portal and Marketplace. It explains how employees join their company's portal from a branded invitation, choose a Home Base, see where colleagues are working in Team Connect, plan a day together with Work Modes, follow coworkers, see HQs and geofences on the map, share and join reservations, and how anyone can search, filter and browse workspace, read a listing, book meeting rooms, desks, day offices and event space, request monthly offices, pay with company billing or a personal card, manage and review reservations, and how company admins see that activity. Includes recreated product screens, a clickable tour and animated walkthroughs. Also known as a help center, booking guide or how-to guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--deep:light-dark(#004a7c,#06263f);--acc:light-dark(#005b94,#6cb4e8);--ok:#2e9d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#004a7c,#005b94 55%,#0a6fae);color:#fff}
+.hero p{color:#dbeaf6;font-size:17px}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:#dbeaf6}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:#bcd6ea}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.split.wide{grid-template-columns:minmax(0,1fr)}
+.split.wide>.txt{columns:2 24em;column-gap:clamp(24px,4vw,56px)}
+.split.wide>.txt>h2{column-span:all}
+.split.wide>.txt>*{break-inside:avoid}
+.split.wide>.txt h3{break-after:avoid}
+.split.wide.flip>.txt{order:0}
+.split.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
+.split.flip>.txt{order:2}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--panel)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 14px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.sec:nth-of-type(even) .chip{background:var(--bg)}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--soft);margin:14px 0}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 1px 2px rgba(15,42,61,.08),0 12px 32px rgba(15,42,61,.12)}
+.hero .stage{box-shadow:0 18px 50px rgba(0,20,40,.35)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pbtn{height:40px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.pbtn:focus-visible,.hot:focus-visible,nav.toc a:focus-visible,.tabsel button:focus-visible{outline:3px solid #6cb4e8;outline-offset:2px}
+.pbtn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.cap{flex:1 1 220px;font-size:15px;font-weight:600}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:4px;width:0;background:var(--acc);transition:width .3s}
+.dots{display:flex;gap:4px}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--acc)}
+.tabsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabsel button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.tabsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:#f59e0b;color:#0f2a3d;font:700 14px "DM Sans",sans-serif;cursor:pointer;z-index:5;box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+.hot[aria-pressed=true]{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45)}
+.tourtxt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;min-height:76px}
+.tourtxt b{font-size:17px}
+.tourtxt .n{width:30px;height:30px;border-radius:50%;background:#f59e0b;color:#0f2a3d;display:grid;place-items:center;font-weight:700;grid-row:span 2}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;transition:transform .7s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #f59e0b;z-index:49;pointer-events:none;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{margin-top:8px;color:var(--soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.gloss div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gloss b{display:block}
+.gloss span{color:var(--soft);font-size:15px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}.ripple{animation:none;display:none}}
+@media(max-width:1024px){.hero .lead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .lead,.split,.split.flip{grid-template-columns:minmax(0,1fr)}.split.flip>.txt{order:0}.hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}.hot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}}
+/* ── Product replica: always light ── */
+.ui{font-family:"DM Sans",sans-serif;color:#0f2a3d;background:#fff;color-scheme:light;font-size:14px;line-height:1.4;position:relative;overflow:hidden}
+.ui *{box-sizing:border-box}
+.ui .top{height:64px;background:#fff;border-bottom:1px solid #eef0f3;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:relative;z-index:3}
+.ui .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.ui .logo i{width:28px;height:28px;border-radius:7px;background:#0f2a3d;position:relative;display:inline-block}
+.ui .logo i::before{content:"";position:absolute;left:7px;top:7px;width:14px;height:6px;border:2px solid #fff;border-bottom:0;border-radius:6px 6px 0 0}
+.ui .logo i::after{content:"";position:absolute;left:7px;top:15px;width:14px;height:6px;border:2px solid #fff;border-top:0;border-radius:0 0 6px 6px}
+.ui .ticons{display:flex;gap:20px;align-items:center;font-size:18px}
+.ui .upill{height:34px;padding:0 12px;border:2px solid #0f2a3d;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.ui .upill b{width:20px;height:20px;border-radius:50%;background:#e6f1f8;color:#005b94;display:grid;place-items:center;font-size:9px}
+.ui .sbody{display:grid;grid-template-columns:480px minmax(0,1fr);height:calc(100% - 64px)}
+.ui .map{position:relative;overflow:hidden;background:#eef1ea}
+.ui .map svg.bg{position:absolute;left:0;top:0;width:480px;height:800px}
+.ui .pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:5px solid #0f4c75;z-index:2}
+.ui .pin.star{width:24px;height:24px;margin:-24px 0 0 -12px;border:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0f4c75}
+.ui .pin.star::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;transform:rotate(45deg)}
+.ui .pin.sel{border-color:#f26b3a;width:22px;height:22px;margin:-11px 0 0 -11px}
+.ui .pin.dim{opacity:.25}
+.ui .mz{position:absolute;left:16px;top:16px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);width:30px;text-align:center;font-size:18px;line-height:30px;color:#6b7280;z-index:3}
+.ui .mupd{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.2);padding:7px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center;z-index:3}
+.ui .cbx{width:15px;height:15px;border:1.5px solid #6b7280;border-radius:3px;display:inline-block;flex:none;position:relative;background:#fff}
+.ui .cbx.on{background:#0f2a3d;border-color:#0f2a3d}
+.ui .cbx.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui .mcol{position:absolute;right:10px;top:12px;font-size:20px;font-weight:700;z-index:3}
+.ui .res{padding:12px 16px 0;overflow:hidden;position:relative}
+.ui .ctrls{display:grid;grid-template-columns:1.3fr .62fr 1.3fr .55fr;gap:7px}
+.ui .fld{border:1.5px solid #0f2a3d;border-radius:6px;height:40px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px;background:#fff;white-space:nowrap;overflow:hidden}
+.ui .fld.on{background:#0f2a3d;color:#fff}
+.ui .fld .chev{font-size:11px;color:#374151}
+.ui .chipf{display:inline-block;border:1px solid #d1d5db;border-radius:6px;padding:3px 10px;font-size:12px;margin-top:8px}
+.ui .cnt{display:flex;justify-content:space-between;align-items:center;margin:10px 0 10px;font-size:13.5px}
+.ui .lk{color:#005b94;font-weight:700}
+.ui .sort{font-size:12.5px;color:#374151;border:1px solid #d1d5db;border-radius:6px;padding:4px 10px}
+.ui .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ui .sc{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff}
+.ui .sc.hl{box-shadow:0 0 0 2px #f26b3a}
+.ui .phw{position:relative}
+.ui .ph{position:relative;overflow:hidden}
+.ui .ph i{position:absolute;display:block}
+.ui .bdgs{position:absolute;left:8px;top:8px;display:flex;gap:4px;z-index:2}
+.ui .bdg{background:#fff;border-radius:4px;padding:2px 6px;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:3px;height:20px}
+.ui .bdg.dk{background:#263445;color:#fff}
+.ui .heart{position:absolute;right:8px;top:4px;color:#fff;font-size:22px;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ui .sb{padding:10px 12px 12px}
+.ui .pr{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.ui .pr span{font-weight:600;font-size:13px}
+.ui .pr span::first-letter{color:#f5a623}
+.ui .t2{font-size:12.5px;margin-top:6px}
+.ui .vn{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui .ad{font-size:12px;color:#6b7280;margin-top:6px}
+.ui .pager{display:flex;justify-content:center;gap:12px;font-size:13px;color:#374151;padding:14px 0}
+.ui .pager b{color:#005b94}
+.ui .dd{position:absolute;z-index:6;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 8px 24px rgba(15,42,61,.18);font-size:13px}
+.ui .dd .o{padding:8px 14px}
+.ui .dd .o.on{background:#eef4fa;font-weight:600}
+.ui .dd .row{display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;margin:8px 12px;font-weight:600}
+.ui .cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;gap:4px 0;padding:0 12px}
+.ui .cal span{height:26px;display:grid;place-items:center;border-radius:50%;width:26px;margin:0 auto}
+.ui .cal .h{color:#6b7280;font-weight:600}
+.ui .cal .p{color:#c4c9d0}
+.ui .cal .t{background:#0f2a3d;color:#fff}
+.ui .cal .s{background:#f26b3a;color:#fff}
+.ui .bigbtn{display:block;text-align:center;border:1.5px solid #0f2a3d;border-radius:6px;padding:7px;margin:8px 12px;font-weight:700}
+.ui .fp{padding:4px 18px 0}
+.ui .fp h5{margin:12px 0 7px;font-size:14px}
+.ui .opt{display:inline-flex;gap:8px;align-items:center;margin-right:18px;font-size:12.5px}
+.ui .stg{display:flex;gap:8px}
+.ui .stg span{border:1px solid #d1d5db;border-radius:6px;padding:8px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.ui .stg span.on{border-color:#0f2a3d;background:#0f2a3d;color:#fff}
+.ui .wt{display:flex;flex-wrap:wrap;gap:6px}
+.ui .wt span{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:12px}
+.ui .wt span.on{background:#0f2a3d;color:#fff;border-color:#0f2a3d}
+.ui .rng{position:relative;height:30px;margin:0 8px}
+.ui .rng::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;background:#0f2a3d;border-radius:4px}
+.ui .rng i{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #0f2a3d}
+.ui .stp{display:inline-grid;grid-template-columns:34px 60px 34px;border:1px solid #9ca3af;border-radius:6px;text-align:center;line-height:32px;font-size:14px}
+.ui .stp span+span{border-left:1px solid #d1d5db}
+.ui .fbar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:10px 18px;display:flex;gap:10px}
+.ui .btn{background:#0b2235;color:#fff;border-radius:6px;padding:9px 18px;font-weight:700;font-size:13px;display:inline-block;text-align:center;white-space:nowrap}
+.ui .btn.ghost{background:#fff;color:#0f2a3d;border:1.5px solid #0f2a3d}
+.ui .btn.blue{background:#005b94}
+.ui .btn.dis{background:#e5e7eb;color:#9ca3af}
+.ui .veil{position:absolute;inset:0;background:rgba(15,42,61,.45);z-index:8}
+.ui .modal{position:absolute;z-index:9;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(15,42,61,.3);overflow:hidden}
+.ui .menu{position:absolute;z-index:7;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:6px;font-size:13px}
+.ui .menu div{padding:7px 10px;border-radius:5px}
+.ui .menu div.on{background:#eef4fa}
+.ui .menu hr{border:0;border-top:1px solid #e5e7eb;margin:5px 0}
+.ui .inp{border:1px solid #d1d5db;border-radius:6px;padding:8px 10px;min-height:36px;font-size:13px;background:#fff}
+.ui .inp.ph0{color:#9ca3af}
+.ui .inp.focus{border-color:#005b94;box-shadow:0 0 0 3px rgba(0,91,148,.15)}
+.ui .lbl{font-size:11px;color:#6b7280;margin:0 0 4px}
+.ui .grp{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#374151;padding:10px 4px 6px}
+.ui .grp.sel{color:#005b94}
+.ui .nv{font-size:12.5px;padding:8px 10px;border-radius:8px;color:#374151}
+.ui .nv.on{background:#005b94;color:#fff;font-weight:600}
+/* listing */
+.ui .lwrap{width:1000px;margin:0 auto;position:relative}
+.ui .crumb{font-size:11.5px;color:#6b7280;padding:12px 0 10px}
+.ui .gal{display:grid;grid-template-columns:500px 240px 240px;grid-template-rows:130px 130px;gap:10px}
+.ui .gal>div{border-radius:8px;overflow:hidden;position:relative}
+.ui .gal .big{grid-row:span 2}
+.ui .more{position:absolute;inset:0;background:rgba(15,42,61,.45);color:#fff;font-size:28px;font-weight:700;display:grid;place-items:center}
+.ui .lcols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;margin-top:20px}
+.ui h1.lt{font-size:30px;margin:0 0 10px;letter-spacing:-.02em}
+.ui .vrow{display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center}
+.ui .vlogo{width:40px;height:40px;border-radius:8px;grid-row:span 2;display:grid;place-items:center;color:#fff;font-weight:700}
+.ui .rate{display:inline-block;background:#fff6e5;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;margin:12px 0}
+.ui .am{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ui .am span{border:1px solid #e5e7eb;border-radius:6px;padding:6px 10px;font-size:12px;color:#374151}
+.ui .bcard{border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.ui .host{display:grid;grid-template-columns:36px 1fr 36px;gap:10px;align-items:center}
+.ui .av{width:34px;height:34px;border-radius:50%;background:#e6f1f8;display:grid;place-items:center;font-weight:700;color:#005b94;font-size:12px}
+.ui .msg{width:34px;height:30px;border:1px solid #9ca3af;border-radius:6px;display:grid;place-items:center;color:#6b7280;font-size:13px}
+.ui .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ui .agrid{display:grid;grid-template-columns:150px repeat(15,1fr);border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;font-size:11.5px}
+.ui .agrid>div{padding:6px 3px;text-align:center;border-top:1px solid #eef0f3}
+.ui .agrid .hd{background:#f8f9fa;border-top:0;font-weight:700;line-height:1.1}
+.ui .agrid .dl{text-align:left;padding-left:14px;font-weight:600;display:flex;align-items:center}
+.ui .agrid i{display:block;height:28px;border-radius:5px;background:#f3f4f6;margin:0 2px}
+.ui .agrid i.c{background:#c3cad5}
+.ui .agrid i.b{background:#f9b49c}
+.ui .agrid i.y{background:#bfe8fb;box-shadow:inset 0 0 0 2px #38a8dc}
+.ui .leg{display:flex;gap:16px;align-items:center;font-size:12px;margin-top:10px}
+.ui .leg i{width:14px;height:14px;border-radius:3px;display:inline-block;vertical-align:-2px;margin-right:6px}
+.ui .rv{border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.ui .sticky{height:62px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 120px;background:#fff}
+/* booking modal */
+.ui .bk{display:grid;grid-template-columns:240px 1fr;height:100%}
+.ui .bkl{background:#fff;padding:22px 22px;border-right:1px solid #eef0f3}
+.ui .bkl h4{margin:0 0 16px;font-size:20px}
+.ui .bstep{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;margin-top:16px;font-size:12px;color:#374151}
+.ui .bstep i{width:28px;height:28px;border-radius:50%;background:#eef0f3;display:grid;place-items:center;font-style:normal;color:#6b7280;font-size:12px}
+.ui .bstep.on i{background:#005b94;color:#fff}
+.ui .bstep.ok i{background:#28a745;color:#fff}
+.ui .bstep b{display:block;font-size:12.5px;color:#0f2a3d}
+.ui .bkr{padding:22px 24px 0;position:relative}
+.ui .bkr h5{margin:0 0 12px;font-size:15px}
+.ui .bfoot{position:absolute;left:24px;right:24px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.ui .ptab{background:#f8f9fa;border-radius:8px;padding:10px 14px;font-size:12.5px}
+.ui .ptab>div{display:flex;justify-content:space-between;padding:5px 0}
+.ui .pm{border:1.5px solid #d1d5db;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:12.5px}
+.ui .pm.on{border-color:#005b94;background:#f2f8fc}
+.ui .rad{width:16px;height:16px;border-radius:50%;border:2px solid #9ca3af}
+.ui .pm.on .rad{border:5px solid #005b94}
+.ui .ok{background:#ecfdf3;border:1px solid #b7ebc9;border-radius:8px;padding:8px 12px;font-size:12px;margin-top:10px;color:#14532d}
+/* portal */
+.ui .pbody{display:grid;grid-template-columns:200px minmax(0,1fr);height:calc(100% - 64px)}
+.ui .pside{border-right:1px solid #eef0f3;padding:14px 10px;background:#fff}
+.ui .pside div{padding:9px 12px;border-radius:8px;font-size:13px;color:#374151;margin-bottom:2px}
+.ui .pside div.on{background:#e8f3ef;color:#0f2a3d;font-weight:700}
+.ui .pmain{background:#f5f7fa;overflow:hidden;position:relative}
+.ui .pban{background:#0f2a3d;color:#fff;font-size:12px;font-weight:600;padding:9px 18px}
+.ui .pcard{background:#fff;border-radius:14px;margin:14px 18px 0;padding:18px 22px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ui .pcard h4{margin:0;font-size:19px}
+.ui .rrow{position:relative;display:grid;grid-template-columns:100px 1fr 200px 120px 30px;gap:16px;align-items:center;border:1px solid #eef0f3;border-radius:8px;padding:6px;margin-top:8px;font-size:12.5px}
+.ui .rrow .phw{height:54px;border-radius:6px;overflow:hidden}
+.ui .st{font-weight:700;font-size:12px;text-align:center}
+.ui .dots3{color:#374151;font-weight:700;letter-spacing:1px;text-align:center}
+.ui .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ui .yn span{border:1.5px solid #005b94;border-radius:6px;text-align:center;padding:6px;color:#005b94;font-weight:600}
+.ui .yn span.on{background:#005b94;color:#fff}
+.ui .stars5{font-size:26px;color:#d1d5db;letter-spacing:4px}
+.ui .stars5 b{color:#f5a623;font-weight:400}
+.ui .tabs2{display:flex;gap:18px;font-size:13px;border-bottom:1px solid #e5e7eb;margin-top:10px}
+.ui .tabs2 span{padding:6px 0;color:#6b7280}
+.ui .tabs2 span.on{color:#0f2a3d;font-weight:700;border-bottom:2px solid #0f2a3d}
+.ui .wmp{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:12px;padding:14px 16px;z-index:4;box-shadow:0 2px 10px rgba(15,42,61,.12)}
+.ui .wmh{color:#005b94;font-weight:700;font-size:14px}
+.ui .tcav{position:absolute;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2}
+.ui .tchl{position:absolute;border-radius:50%;background:rgba(0,91,148,.10);border:1.5px solid rgba(0,91,148,.45)}
+.ui .pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d1d5db;border-radius:999px;padding:3px 10px 3px 3px;font-size:12px;margin:0 6px 6px 0;background:#fff}
+.ui .hqpin{position:absolute;z-index:4;width:34px;height:34px;border-radius:9px;background:#0e5e52;color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ui .hqpin::after{content:"";position:absolute;left:11px;bottom:-9px;border:6px solid transparent;border-top:7px solid #0e5e52}
+.ui .lbx{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#6b7280;margin-bottom:8px}
+/* page-level additions */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.flow div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+.scope{border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--bg)}
+dl.defs.stack{grid-template-columns:minmax(0,1fr);gap:2px}
+dl.defs.stack dd{margin-bottom:10px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<meta name="ls-guide" content="mkt">
+<link rel="stylesheet" href="assets/ls-brand.css">
+</head>
+<body>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h1>Employee Portal &amp; Marketplace User Guide</h1>
+        <p>For employees using their company's LiquidSpace portal, and for anyone booking on the LiquidSpace marketplace. Join from your invitation, see where colleagues are working, plan a day together, and book a meeting room, a desk, an event space or a monthly office. Your company's HQs, preferred locations, billing and policies come with you.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Join</b><span>A branded invite, your account and a Home Base</span></div>
+        <div class="fact"><b>Connect</b><span>See where colleagues work, and work with them</span></div>
+        <div class="fact"><b>Book</b><span>Instantly, by request, or straight from Team Connect</span></div>
+      </div>
+    </div>
+    <div class="stage" id="heroStage" data-w="1240" data-h="760"></div>
+    <div class="tourtxt" id="tourTxt" aria-live="polite"><span class="n">?</span><b>Take the tour</b><span>Select a numbered marker on the screen to see what that part of the search page does.</span></div>
+    <p class="note" style="margin-top:10px">Screens in this guide are recreated from the product and show sample data for a fictional company, Northwind Analytics. Venues, people, prices and reviews are made up.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#start">Getting started</a><a href="#onboarding">Onboarding</a><a href="#search">Search</a><a href="#results">Results and map</a><a href="#hq">HQ and geofences</a><a href="#filters">Filters</a><a href="#types">Kinds of space</a><a href="#listing">Listings</a><a href="#book">Book</a><a href="#monthly">Monthly space</a><a href="#company">Booking for work</a><a href="#team-connect">Team Connect</a><a href="#together">Working together</a><a href="#reservations">Reservations</a><a href="#reviews">Reviews</a><a href="#portal">Your dashboard</a><a href="#admins">For admins</a><a href="#watch">Watch</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band sec" id="start"><div class="wrap split">
+  <div class="txt">
+    <h2>Getting started</h2>
+    <p>If your company has a LiquidSpace program, you use its <b>employee portal</b>: LiquidSpace with your company's logo, locations, colleagues and billing. Everyone else uses the <b>Marketplace</b> directly at liquidspace.com. Search and booking work the same way in both.</p>
+    <p>New to your company's portal? Start with <a href="#onboarding">Onboarding</a>.</p>
+    <ol class="steps">
+      <li>Sign in to LiquidSpace with your work email. Signing in with your work email is what links you to your company's program.</li>
+      <li>In the platform's left menu, open <b>Marketplace</b>, then <b>Search &amp; Browse</b>. Search opens in a new tab, already signed in.</li>
+      <li>Type a city, neighborhood or address, choose <b>Hourly</b> or <b>Monthly</b>, and pick when.</li>
+    </ol>
+    <dl class="defs">
+      <dt>Search</dt><dd>Spaces on a map and in a list, with filters.</dd>
+      <dt>Listing</dt><dd>One space: photos, price, amenities, availability and reviews.</dd>
+      <dt>Reservations</dt><dd>What you've booked, with details, receipts and feedback.</dd>
+      <dt>Dashboard</dt><dd>Your home page: quick search, nearby places, coworkers and collections.</dd>
+      <dt>Team Connect</dt><dd>Where colleagues are working, and Work Modes to plan a day with them.</dd>
+    </dl>
+    <div class="tip">Your account menu (top right) holds <b>Dashboard</b>, <b>Messages</b>, <b>Reservations</b>, <b>Settings</b> and <b>Help</b>, plus a <b>Visible</b> switch that controls whether coworkers can see where you're working.</div>
+  </div>
+  <div class="stage" data-scr="nav" data-w="560" data-h="440"></div>
+</div></section>
+
+<section class="band sec" id="onboarding"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Onboarding</h2>
+    <p>When your company starts its LiquidSpace program, or you join a company that has one, you're invited by email. Setting up takes a couple of minutes.</p>
+    <h3 id="ob-invite">Your invitation</h3>
+    <p>The invitation comes from your company, with its logo and a short welcome. One button, such as <b>Join Northwind on LiquidSpace</b>, takes you straight to your company's portal. The link is personal to you, so don't forward it; colleagues get their own.</p>
+    <h3 id="ob-account">Create your account</h3>
+    <ol class="steps">
+      <li>Enter your first and last name. Your work email is already filled in.</li>
+      <li>Choose a secure password and select <b>Create account</b>.</li>
+      <li>If your company uses single sign-on, choose the company sign-in button instead and use your usual work login. You won't need a separate LiquidSpace password.</li>
+    </ol>
+    <h3 id="ob-homebase">Choose your Home Base</h3>
+    <p>Your <b>Home Base</b> is the city or area you usually work from. LiquidSpace uses it to show nearby spaces, your company's local offices and colleagues near you first. It doesn't limit you: you can still search and book anywhere on the LiquidSpace network, for example when you travel.</p>
+    <h3 id="ob-welcome">The welcome page</h3>
+    <p>Your first sign-in lands on your company's branded welcome page: a short introduction, quick-start videos, answers to common questions and a button to start searching. A banner at the top of the portal offers a tour of what's new. Come back to it any time from <b>Help</b>.</p>
+    <div class="tip">No invitation? Check your spam folder, then ask your workplace team to resend it. Admins send invitations and set the logo, welcome message and welcome-page content in Workplace Manager: see <a href="workplace-manager-user-guide.html#setup">Setup</a> and <a href="workplace-manager-user-guide.html#branding">Branding</a>.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Onboarding screens" id="onbTabs"></div>
+    <div class="stage" id="onbStage" data-w="1240" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="search"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Search for space</h2>
+    <p>Four controls across the top of the search page decide what you see.</p>
+    <dl class="defs stack">
+      <dt>Location</dt><dd>A city, neighborhood, address or landmark. Choose a suggestion from the list. Neighborhood chips under the box narrow the area further.</dd>
+      <dt>Hourly or Monthly</dt><dd><b>Hourly</b> covers anything booked by the hour or day: meeting rooms, desks, day offices, day passes and event space. <b>Monthly</b> covers desks and offices you keep for a month or more.</dd>
+      <dt>When</dt><dd>For hourly space, pick <b>This week</b> or a specific day, a start time (<b>Starts at anytime</b> or a set time) and a <b>Duration</b>. For monthly space, pick when you'd like to start.</dd>
+      <dt>Filters</dt><dd>Space type, price, capacity, amenities and more. See <a href="#filters">Filters</a>.</dd>
+    </dl>
+    <p>The results update as you change each control. Choose <b>Save Search</b> to keep a search you run often.</p>
+    <div class="tip">Not sure of the day yet? Leave it on <b>Anytime this week</b>, look at what's around, and set the time once you've found a place you like.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Search controls" id="searchTabs"></div>
+    <div class="stage" id="searchStage" data-w="1240" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="results"><div class="wrap split">
+  <div class="txt">
+    <h2>Results and the map</h2>
+    <p>The map and the list show the same spaces. The count above the list tells you how many match.</p>
+    <h3 id="res-the-map">The map</h3>
+    <p>Each round pin is a location. Pins with a <b>star</b> are your company's preferred locations. Drag and zoom to look around; tick <b>Update search when map moves</b> to have the list follow the map. The arrow at the top right of the map folds it away for a wider list.</p>
+    <h3 id="res-each-card">Each card</h3>
+    <dl class="defs">
+      <dt>Price</dt><dd>Per hour, per day pass or per month. <b>+</b> means prices start there. <b>FREE</b> spaces cost nothing to book.</dd>
+      <dt>Rating</dt><dd>The average star rating from people who booked it.</dd>
+      <dt>Badges</dt><dd>The lightning bolt means <b>instant book</b>. The shield means the venue has posted a <b>Health &amp; Safety</b> policy. <b>New</b> and <b>Private</b> are explained in the <a href="#glossary">glossary</a>.</dd>
+      <dt>Heart</dt><dd>Adds the space to your favorites.</dd>
+    </dl>
+    <p>Results are ordered by best match. Page numbers at the bottom of the list take you further.</p>
+  </div>
+  <div class="stage" data-scr="cards" data-w="820" data-h="390"></div>
+</div></section>
+
+<section class="band sec" id="hq"><div class="wrap split wide">
+  <div class="txt">
+    <h2>HQ and geofences</h2>
+    <p>If your company has its own offices, the portal shows them on the search map alongside everything else, so you can see the whole picture before you book.</p>
+    <h3 id="hq-pins">Your company's pins</h3>
+    <dl class="defs">
+      <dt>HQ pin</dt><dd>Your company's own offices (HQs and hubs) carry its logo on the map.</dd>
+      <dt>Star pin</dt><dd>A preferred location: a venue your company recommends. See <a href="#company">Booking for work</a>.</dd>
+      <dt>Round pin</dt><dd>Any other space on LiquidSpace.</dd>
+    </dl>
+    <h3 id="hq-geofence">Geofences</h3>
+    <p>Some companies ask employees to use the office when they're close to it. A <b>geofence</b> is the boundary drawn around an office on the map. Inside it, your company can stop bookings of outside space and shows its own message, for example asking you to come into HQ, with a button that takes you to the right place.</p>
+    <p>Outside the boundary, search and booking work as usual.</p>
+    <h3 id="hq-desks">Booking a desk or room at HQ</h3>
+    <p>Desks and rooms in your company's own offices are often booked in its own desk-booking system. Choose the HQ pin or the button in the geofence message, such as <b>Book at HQ</b>. LiquidSpace hands you over to that system in a new tab, where you book as you normally would.</p>
+    <div class="tip">Admins draw geofences, write the message, add HQs and preferred locations in Workplace Manager (<a href="workplace-manager-user-guide.html#locations">Locations</a>) and connect the desk-booking system (<a href="workplace-manager-user-guide.html#integrations">Integrations</a>).</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="HQ screens" id="hqTabs"></div>
+    <div class="stage" id="hqStage" data-w="1240" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="filters"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Filters</h2>
+    <p>Choose <b>Filters</b> to open the panel, make your choices, then choose <b>Apply</b>. <b>Clear</b> resets everything.</p>
+    <dl class="defs">
+      <dt>Booking Options</dt><dd><b>Instant book only</b> hides spaces that need the host's approval. <b>Preferred by</b> your company shows only the locations your company prefers.</dd>
+      <dt>Space Type</dt><dd><b>Desk</b>, <b>Office</b>, <b>Meeting Space</b> or <b>Event Space</b>. Pick more than one if you're flexible.</dd>
+      <dt>Price Range</dt><dd>Drag either end. The average price for the area is shown above the slider.</dd>
+      <dt>Capacity</dt><dd>How many people the space must hold.</dd>
+      <dt>Environment</dt><dd>Coworking, Serviced Office, Private Business, One of a Kind or Hotel.</dd>
+      <dt>Amenities &amp; Services</dt><dd>WiFi, Video Conference, TV/Monitor, Whiteboard, Parking, Catering, Accessibility, Door w/Lock and more.</dd>
+      <dt>Neighborhoods</dt><dd>Limit results to named parts of the city.</dd>
+    </dl>
+  </div>
+  <div class="stage" data-scr="filters" data-w="1240" data-h="760"></div>
+</div></section>
+
+<section class="band sec" id="types"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Kinds of space</h2>
+    <p>Every listing is one space at a venue. A venue can have many listings.</p>
+    <dl class="defs stack">
+      <dt>Meeting rooms</dt><dd>Private rooms for a set number of people, booked by the hour. Listed as "Meeting Room for 8" and similar.</dd>
+      <dt>Desks and coworking</dt><dd>An open desk for the day, or a coworking day pass. Passes show how many are left, such as "18 available".</dd>
+      <dt>Day offices</dt><dd>A private office booked by the hour or day, for focus work or a small team.</dd>
+      <dt>Event space</dt><dd>Larger rooms for offsites, trainings and presentations.</dd>
+      <dt>Monthly space</dt><dd>Open or dedicated desks, private offices, team offices and office suites, kept for a month or more. See <a href="#monthly">Monthly space</a>.</dd>
+    </dl>
+  </div>
+  <div class="stage" data-scr="types" data-w="820" data-h="480"></div>
+</div></section>
+
+<section class="band sec" id="listing"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Read a listing</h2>
+    <p>Open any card to see the listing. Everything you need to decide is on one page.</p>
+    <h3 id="lst-at-the-top">At the top</h3>
+    <p>Photos (choose the last one to see them all), a map tile, the space name, the venue, its address and whether it's confirmed open. The star rating shows how many reviews it's based on.</p>
+    <h3 id="lst-description-and-amenities">Description and amenities</h3>
+    <p>What the space is like, house rules such as time limits or check-in, the host's contact details and the amenities included.</p>
+    <h3 id="lst-the-booking-card">The booking card</h3>
+    <p>On the right: the host, the price, <b>Book It Now</b>, <b>Favorite</b> and <b>Share</b>. The envelope icon messages the host. Below it is the <b>cancellation policy</b>, for example a full refund if you cancel 24 hours before the start.</p>
+    <h3 id="lst-availability">Availability</h3>
+    <p>A grid of the next few days by hour: <b>Available</b>, <b>Booked</b>, <b>Closed</b>, and <b>Your Reservation</b> if you already have one. Change the date at the top right, or choose <b>View Calendar</b>.</p>
+    <h3 id="lst-neighborhood-venue-and-reviews">Neighborhood, venue and reviews</h3>
+    <p>A neighborhood map with walk and transit scores, the venue's description and its other spaces, then reviews from people who booked.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Listing screens" id="listTabs"></div>
+    <div class="stage" id="listingStage" data-w="1240" data-h="810"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="book"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Book hourly space</h2>
+    <p>Choose <b>Book It Now</b> on the listing. <b>Complete Your Booking</b> opens with its steps on the left.</p>
+    <h3 id="bk-details">Details</h3>
+    <ol class="steps">
+      <li>Check the <b>Date</b>, <b>Start</b> and <b>End</b>.</li>
+      <li>Tick <b>Repeat this booking</b> for a recurring meeting, where the space allows it.</li>
+      <li>Leave <b>Visible to coworkers</b> on if you're happy for colleagues to see where you'll be working.</li>
+      <li>Check the <b>Organizer</b> (choose <b>Edit</b> to book for someone else), add <b>Notes</b> for the host, pick any <b>Optional Amenities</b>, then choose <b>Continue</b>.</li>
+    </ol>
+    <h3 id="bk-payment">Payment</h3>
+    <p>The price, duration and total, with <b>Add coupon</b>. Under <b>Payment Method</b>, choose how to pay, then choose <b>Complete payment</b> to book.</p>
+    <dl class="defs">
+      <dt>Company account</dt><dd>Your company's (or team's) payment account. Offered, and usually selected, when the booking is within policy. Nothing to expense.</dd>
+      <dt>Stored card</dt><dd>A card you saved earlier, under <b>Settings</b>, <b>Payment Method</b>.</dd>
+      <dt>Personal card</dt><dd><b>+ Add credit card</b> to pay with a new card. Tick to save it for next time.</dd>
+    </dl>
+    <h3 id="bk-guests">Guests</h3>
+    <p>For meeting rooms and event space, add your guests' email addresses so they get the details and the host knows who's coming. Desks and passes skip this step.</p>
+    <div class="tip">Instant-book spaces are confirmed straight away. Spaces without the lightning bolt send the host a request, and you're told when they accept.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Booking steps" id="bookTabs"></div>
+    <div class="stage" id="bookStage" data-w="1240" data-h="720"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="monthly"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Monthly space</h2>
+    <p>Switch the search to <b>Monthly</b> to see desks and offices you keep for a month or more. Prices are per month, and some say <b>Price Upon Request</b>.</p>
+    <ol class="steps">
+      <li>Open a listing. The booking card shows the monthly price, the <b>minimum term</b> and a <b>Prices &amp; Fees</b> link.</li>
+      <li>Set how many desks or offices you need.</li>
+      <li>Choose <b>Schedule a Tour</b> to visit first. Tours are free and don't commit you.</li>
+      <li>Choose <b>Request to Book</b> when you're ready. The host replies in <b>Messages</b> to agree a start date and terms.</li>
+    </ol>
+    <div class="scope"><b>Need space for a team, or for a year or more?</b> Talk to your workplace team first. Larger and longer needs are usually handled as a requirement in <a href="transaction-manager-user-guide.html">Transaction Manager</a>, where LiquidSpace gathers options, negotiates and shares a collection with you. Spaces proposed that way can appear on the Marketplace marked <b>Private</b>, visible only to your company.</div>
+  </div>
+  <div class="stage" data-scr="monthly" data-w="1240" data-h="760"></div>
+</div></section>
+
+<section class="band sec" id="company"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Booking for work</h2>
+    <p>If Northwind Analytics, or your own employer, has a LiquidSpace program, you belong to one or more <b>member groups</b>. A member group is how your company sets what you see and how you pay.</p>
+    <dl class="defs stack">
+      <dt>Preferred locations</dt><dd>Venues your company has chosen. They show as star pins on the map, and the <b>Preferred by</b> filter shows only them. Your company's own offices show with its logo: see <a href="#hq">HQ and geofences</a>.</dd>
+      <dt>Company billing</dt><dd>Bookings are charged to the company's or your team's payment account, so you don't pay and claim it back. It appears as a payment method at the Payment step. Admins set up payment accounts per team in Workplace Manager (<a href="workplace-manager-user-guide.html#teams">Teams</a>).</dd>
+      <dt>Policies</dt><dd>Your company can limit what it pays for, such as space types, price or locations. If a booking is outside the policy, the Payment step says so, and you can choose a different space or pay personally.</dd>
+      <dt>Company pricing</dt><dd>Where your company has agreed rates with a venue, the price you see already includes them.</dd>
+    </dl>
+    <div class="tip">Seeing personal card options only, or no preferred locations? Check you're signed in with your work email, then ask your workplace team to add you to the right member group.</div>
+  </div>
+  <div class="stage" data-scr="company" data-w="820" data-h="600"></div>
+</div></section>
+
+<section class="band sec" id="team-connect"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Team Connect</h2>
+    <p>Team Connect starts from people rather than places: it shows where your colleagues are working, so you can join them, and lets you plan a day together without going through search. Open it from <b>Team Connect</b> in the portal's left menu.</p>
+    <h3 id="tc-map">The map and activity feed</h3>
+    <p>The map shows booking activity across your company for the dates at the top left (about four weeks around today; select it to change the range). Areas with activity are highlighted, with a photo or initials for each person. The <b>Activity</b> feed on the right lists the same bookings by day: who, <b>is working at</b> or <b>worked at</b>, which venue, and the space and times.</p>
+    <dl class="defs">
+      <dt>All Activity</dt><dd>Everyone in your company who has made their bookings visible.</dd>
+      <dt>Following</dt><dd>Only the people you follow.</dd>
+      <dt>My Activity</dt><dd>Your own bookings.</dd>
+    </dl>
+    <p>Select a venue name to open it. <b>Work Here</b> beside a colleague's booking starts a booking at the same place, so you can work alongside them.</p>
+    <h3 id="tc-follow">Follow coworkers</h3>
+    <p>Search for a colleague by name or email and choose <b>Follow</b>. Their bookings then appear under <b>Following</b>, which is a quick way to see where your own team is working this week. If nobody you follow has booked in the date range, the feed says so.</p>
+    <h3 id="tc-book-again">Book Again</h3>
+    <p>Places you've favorited or use often are a click away. Choose <b>Book Again</b> on one of your own past bookings, from the <b>Recent</b> and <b>Favorites</b> tabs on your dashboard, or from a past reservation's menu. The booking opens with the same space, ready for a new date.</p>
+    <h3 id="work-modes">Work Modes</h3>
+    <p>Under <b>Plan an activity</b>, pick the kind of work you have in mind. LiquidSpace suggests spaces that suit it.</p>
+    <dl class="defs">
+      <dt>Focus</dt><dd>Space to concentrate: desks and day offices.</dd>
+      <dt>Cowork</dt><dd>Work alongside others in the same location: coworking passes and open desks.</dd>
+      <dt>Collaborate</dt><dd>Private 1:1s, brainstorms and team meetings: meeting rooms.</dd>
+    </dl>
+    <ol class="steps">
+      <li>Choose a mode. For Cowork and Collaborate, add colleagues under <b>Find people to work with</b> by name or email.</li>
+      <li>Under <b>Choose a date</b> and <b>Choose a location</b>, set the day and the city, then choose <b>Next</b>.</li>
+      <li>Pick one of the suggested spaces and choose <b>Work Here</b>.</li>
+      <li>Finish in the usual booking steps. The colleagues you added are already on the guest list, and get the details by email.</li>
+    </ol>
+    <div class="tip">Only bookings made with <b>Visible to coworkers</b> on, by people whose <b>Visible</b> switch is on, appear in Team Connect. See <a href="#faq">Questions</a>.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Team Connect screens" id="tcTabs"></div>
+    <div class="stage" id="tcStage" data-w="1240" data-h="760"></div>
+    <div class="tabsel" role="group" aria-label="Work Modes steps" id="wmTabs" style="margin-top:22px"></div>
+    <div class="stage" id="wmodeStage" data-w="1240" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="together"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Working together</h2>
+    <p>The portal points out chances to work with colleagues, and makes every booking easy to share.</p>
+    <h3 id="share-banners">Social banners</h3>
+    <p>When colleagues have booked a place you're looking at, a banner says so, for example <b>3 colleagues are working here on Thursday</b>, with their photos and a way to join them. Your dashboard does the same with <b>You have coworkers nearby</b>.</p>
+    <h3 id="share-link">Share a reservation</h3>
+    <p>Every reservation has its own link. Choose <b>Share</b> on the reservation, then send it by email, or copy it into Slack, Teams or any chat. A colleague who opens the link sees the place, date and time, and can book to join you in one step.</p>
+    <h3 id="share-email">Email notifications</h3>
+    <p>Confirmation and reminder emails carry the full details: the space, venue, address, date and time, entry instructions and the host. They include the share link, so forwarding the email is enough to bring someone along.</p>
+    <div class="tip">To share a place rather than a booking, use <b>Share</b> on the listing, or add it to a <a href="#portal">collection</a>.</div>
+  </div>
+  <div class="stage" data-scr="share" data-w="1240" data-h="530"></div>
+</div></section>
+
+<section class="band sec" id="reservations"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Manage reservations</h2>
+    <p>Open your account menu and choose <b>Reservations</b>. Upcoming bookings are listed first, then past ones. Use <b>From</b> and <b>To</b> to find older bookings.</p>
+    <h3 id="rsv-each-reservation">Each reservation</h3>
+    <p>The venue, address, date and time, and a status such as <b>Confirmed</b>, <b>Completed</b>, <b>Cancelled</b> or <b>Did not attend</b>. The <b>⋯</b> menu holds the actions:</p>
+    <div class="chips"><span class="chip">View Details</span><span class="chip">View Receipt</span><span class="chip">Message Host</span><span class="chip">Book Again</span><span class="chip">Change</span><span class="chip">Cancel</span></div>
+    <p><b>Change</b> and <b>Cancel</b> appear on upcoming reservations. Refunds follow the cancellation policy shown when you booked.</p>
+    <h3 id="rsv-reservation-details">Reservation Details</h3>
+    <p>The space type, venue, host, date and time, what you booked, the address, <b>Entry Instructions</b> (how to get in and where to check in) and the amenities. <b>Message Host</b> is at the bottom.</p>
+    <h3 id="rsv-on-the-day">On the day</h3>
+    <p>Follow the entry instructions and check in where the venue asks, usually the front desk. Some venues release a room if you haven't arrived within 15 minutes, so let the host know if you're running late.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Reservation screens" id="resTabs"></div>
+    <div class="stage" id="resStage" data-w="1240" data-h="780"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="reviews"><div class="wrap split">
+  <div class="txt">
+    <h2>Reviews</h2>
+    <p>After a reservation ends, the Reservations page asks for feedback on your recent experience. Use the arrows to move between them if you have more than one.</p>
+    <ol class="steps">
+      <li>Answer <b>Did you attend this reservation?</b> with <b>Yes</b> or <b>No</b>.</li>
+      <li>If you went, give it one to five stars.</li>
+      <li>Add a sentence or two about what worked and what didn't, then submit.</li>
+    </ol>
+    <p>Your review appears on the listing for everyone, and in your colleagues' activity feed on their dashboard. Your company's workplace team sees reviews from your company in Workplace Manager.</p>
+    <div class="tip">Be specific: "good screen, fast WiFi, too few phone booths" helps the next person far more than "great".</div>
+  </div>
+  <div class="stage" data-scr="review" data-w="1240" data-h="600"></div>
+</div></section>
+
+<section class="band sec" id="portal"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Your dashboard</h2>
+    <p>Choose <b>Dashboard</b> in your account menu. The portal's left menu holds <b>Dashboard</b>, <b>Team Connect</b>, <b>Search</b>, <b>Collections</b>, <b>Reservations</b>, <b>Messages</b>, <b>Settings</b> and <b>Help</b>.</p>
+    <h3 id="dash-home">The dashboard</h3>
+    <p>A quick <b>Find your space</b> search (Desk, Office or Meet) with a map, <b>Explore Locations</b> (Nearby, Recent and Favorites), your week at a glance, coworkers working nearby, and reviews and activity from your colleagues.</p>
+    <h3 id="dash-history">Reservation history</h3>
+    <p><b>Reservations</b> lists upcoming bookings first, then past ones, with receipts, changes and cancellations. See <a href="#reservations">Manage reservations</a>.</p>
+    <h3 id="dash-favorites">Favorites</h3>
+    <p>Select the heart on any listing or card to save it. Favorites appear on the dashboard's <b>Favorites</b> tab, with <b>Book Again</b> for places you've used before. <b>Collections</b> group spaces into lists you can share: <b>My Collections</b> are yours, and <b>Collections shared with me</b> come from colleagues or LiquidSpace, such as options gathered for your team's requirement.</p>
+    <h3 id="dash-messages">Messages and notifications</h3>
+    <p><b>Messages</b> holds conversations with hosts and system messages from LiquidSpace and your company, such as booking confirmations, requests accepted, reminders to review, and program announcements. The banner at the top of the portal carries the latest news.</p>
+    <h3 id="dash-settings">Settings and your Home Base</h3>
+    <p><b>Settings</b> holds your account (email, password, profile photo), personal information (name, company, title, phone and address), sign-in security such as two-step verification and passkeys, email preferences and stored payment methods. To change your Home Base, update your city under <b>Personal Information</b> and choose <b>Save Changes</b>.</p>
+    <h3 id="dash-ratings">Ratings</h3>
+    <p>After each booking you're asked whether you attended and how it was. Your ratings help colleagues choose and show your workplace team which venues work. See <a href="#reviews">Reviews</a>.</p>
+    <div class="tip">Coworkers only see your bookings when <b>Visible to coworkers</b> was on for them, and your account menu's <b>Visible</b> switch is on.</div>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Dashboard screens" id="dashTabs"></div>
+    <div class="stage" id="dashStage" data-w="1240" data-h="950"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="admins"><div class="wrap split wide">
+  <div class="txt">
+    <h2>For workplace admins</h2>
+    <p>Employees book on the Marketplace. What they do there flows into the tools your workplace team uses.</p>
+    <div class="flow">
+      <div><b>Employee searches</b>Searches show where and when people want space.</div>
+      <div><b>Employee books</b>The booking is charged to the company and follows its policy.</div>
+      <div><b>Employee reviews</b>Feedback on each venue, from your own people.</div>
+      <div><b>Admins see it all</b>In Workplace Manager: reservations, spend, searches and reviews.</div>
+    </div>
+    <dl class="defs stack">
+      <dt>Workplace Manager</dt><dd>Where company admins manage members and member groups, preferred locations, billing and policies, and see reservations, searches and reviews. It is also where the portal is set up: invitations (<a href="workplace-manager-user-guide.html#setup">Setup</a>), logo and welcome page (<a href="workplace-manager-user-guide.html#branding">Branding</a>), HQs, preferred locations and geofences (<a href="workplace-manager-user-guide.html#locations">Locations</a>), team payment accounts (<a href="workplace-manager-user-guide.html#teams">Teams</a>), and single sign-on, desk booking and chat tools (<a href="workplace-manager-user-guide.html#integrations">Integrations</a>). See the <a href="workplace-manager-user-guide.html">Workplace Manager guide</a>.</dd>
+      <dt>Transaction Manager</dt><dd>When hourly and day bookings point to a need for dedicated or monthly space, raise a requirement. LiquidSpace builds a collection, negotiates terms and can publish private listings your team books on the Marketplace. See the <a href="transaction-manager-user-guide.html">Transaction Manager guide</a>.</dd>
+    </dl>
+    <h3 id="adm-explaining-it-to-employees">Explaining it to employees</h3>
+    <ol class="steps">
+      <li>Send invitations from Workplace Manager, and tell people to accept them with their work email so they land in the right member group.</li>
+      <li>Ask them to choose a sensible Home Base and to follow their teammates in Team Connect.</li>
+      <li>Point them to the <b>Preferred by</b> filter, the star pins, and your HQ pins and geofences.</li>
+      <li>Remind them that company billing appears at the Payment step, and what your policy covers.</li>
+      <li>Ask them to leave a review after each booking. It's how you learn which venues work.</li>
+    </ol>
+  </div>
+  <div class="stage" data-scr="flow" data-w="1240" data-h="330"></div>
+</div></section>
+
+<section class="band sec" id="watch"><div class="wrap">
+  <h2>Watch it work</h2>
+  <p>Short animated walkthroughs of the most common jobs. Press play, or step through at your own pace. Prefer a video? <a href="https://claude.ai/artifact/7fvshAL9M72GMH52ufhTbR">Watch the full walkthrough as one video</a>, which you can also download as an MP4.</p>
+  <div class="tabsel" role="group" aria-label="Walkthroughs" id="demoTabs"></div>
+  <div class="player">
+    <div class="stage" id="demoStage" data-w="1240" data-h="860" style="border-radius:0;box-shadow:none"></div>
+    <div class="prog"><i id="demoProg"></i></div>
+    <div class="pbar">
+      <button class="pbtn main" id="demoPlay" type="button">Play</button>
+      <button class="pbtn" id="demoPrev" type="button" aria-label="Previous step">‹</button>
+      <button class="pbtn" id="demoNext" type="button" aria-label="Next step">›</button>
+      <span class="cap" id="demoCap" aria-live="polite"></span>
+      <span class="dots" id="demoDots"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Do I pay, or does my company?</summary><p>If your company has a LiquidSpace program and you signed in with your work email, company billing is offered at the Payment step for bookings within its policy. Otherwise you pay with your own card.</p></details>
+  <details><summary>Why doesn't company billing appear?</summary><p>You may be signed in with a personal email, not in a member group yet, or the space may be outside your company's policy. Check your sign-in, then ask your workplace team.</p></details>
+  <details><summary>What does the lightning bolt mean?</summary><p>Instant book. The booking is confirmed as soon as you complete payment. Without it, the host has to accept your request first.</p></details>
+  <details><summary>Can I book for someone else?</summary><p>Yes. In the Details step, choose Edit beside Organizer and enter their details. For meetings, add them as a guest instead if you're organizing.</p></details>
+  <details><summary>How do I cancel?</summary><p>Open Reservations, choose the reservation's menu, then Cancel. The refund follows the cancellation policy shown on the listing and when you booked, for example a full refund 24 hours or more before the start.</p></details>
+  <details><summary>Where's my receipt?</summary><p>On the Reservations page, open the reservation's menu and choose View Receipt.</p></details>
+  <details><summary>Can my coworkers see my bookings?</summary><p>Only if you left Visible to coworkers on when booking and your account's Visible switch is on. Turn either off to keep a booking to yourself.</p></details>
+  <details><summary>Why can I see spaces marked Private?</summary><p>They're listings shown only to certain members, often offices proposed for your company's own requirement. Treat them like any other listing.</p></details>
+  <details><summary>Who can see my activity in Team Connect?</summary><p>People in your company, and only for bookings made with Visible to coworkers on while your account menu's Visible switch is on. People who follow you see those bookings under Following. Turn Visible off to hide your activity; your bookings still work as normal.</p></details>
+  <details><summary>Why can't I book near our office?</summary><p>Your company has probably drawn a geofence around the office. Inside it, the map shows the boundary and your company's message, usually asking you to work at HQ, with a button to book a desk or room there in your company's own system. Outside the boundary you can book as usual.</p></details>
+  <details><summary>How do I join a colleague's reservation?</summary><p>Open the share link they sent you, or select Work Here beside their booking in Team Connect, and book the same place for the same day. If they used Work Modes and added you, you're already invited and have the details by email.</p></details>
+  <details><summary>How do I follow someone?</summary><p>In Team Connect, search for them by name or email and choose Follow. Following shows you their visible bookings. Unfollow the same way at any time.</p></details>
+  <details><summary>I didn't get an invitation, or it expired.</summary><p>Check your spam folder, then ask your workplace team to send it again. You can also sign up at liquidspace.com with your work email; if your company has a program, you'll be linked to it.</p></details>
+  <details><summary>How do I change my Home Base?</summary><p>In Settings, update your city under Personal Information and choose Save Changes. Your Home Base only sets what you see first; you can search and book anywhere.</p></details>
+  <details><summary>We need an office for the team for a year. Do I book it here?</summary><p>Talk to your workplace team first. Long or large needs usually go through Transaction Manager, which gathers and negotiates options before anything is booked.</p></details>
+</div></section>
+
+<section class="band sec" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div><b>Venue</b><span>A building or business that offers space; it can have many listings.</span></div>
+    <div><b>Listing</b><span>One bookable space at a venue, with its own price and availability.</span></div>
+    <div><b>Host</b><span>The person at the venue who manages bookings and answers messages.</span></div>
+    <div><b>Hourly</b><span>Space booked by the hour or day, including day passes.</span></div>
+    <div><b>Monthly</b><span>Desks and offices kept for a month or more, booked by request.</span></div>
+    <div><b>Instant book</b><span>Confirmed straight away, with no host approval needed.</span></div>
+    <div><b>Day pass</b><span>A seat in a coworking area for one day.</span></div>
+    <div><b>Member group</b><span>Your company's group on LiquidSpace: preferred locations, billing and policy.</span></div>
+    <div><b>Preferred location</b><span>A venue your company recommends; a star pin on the map.</span></div>
+    <div><b>Company billing</b><span>Bookings charged to your company instead of your own card.</span></div>
+    <div><b>Private listing</b><span>A listing shown only to certain members, such as your company.</span></div>
+    <div><b>New</b><span>A listing recently added to the Marketplace.</span></div>
+    <div><b>Collection</b><span>A saved, shareable list of spaces.</span></div>
+    <div><b>Entry instructions</b><span>How to get in and where to check in, in Reservation Details.</span></div>
+    <div><b>Employee portal</b><span>Your company's branded version of LiquidSpace, with its locations, colleagues and billing.</span></div>
+    <div><b>Home Base</b><span>The city or area you usually work from; sets what you see first.</span></div>
+    <div><b>Team Connect</b><span>The map and feed of where colleagues are working, with Work Modes.</span></div>
+    <div><b>Work Modes</b><span>Focus, Cowork or Collaborate: plan a booking, with colleagues, without searching.</span></div>
+    <div><b>Follow</b><span>See a colleague's visible bookings under Following in Team Connect.</span></div>
+    <div><b>Book Again</b><span>Rebook a place you've used or favorited, ready for a new date.</span></div>
+    <div><b>HQ</b><span>Your company's own office, shown on the map with its logo.</span></div>
+    <div><b>Geofence</b><span>A boundary around an office where your company asks you to use the office instead.</span></div>
+    <div><b>Share link</b><span>A reservation's own link; colleagues use it to join you.</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Employee Portal &amp; Marketplace User Guide · Reflects the product as of December 2026. Screens show sample data.</div></footer>
+
+<script>
+{
+/* ───── sample data ───── */
+const ICON={bolt:'<svg viewBox="0 0 10 14" width="8" height="11" aria-hidden="true"><path d="M6 0L0 8h4l-1 6 7-9H6z" fill="#f26b3a"/></svg>',shield:'<svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true" style="vertical-align:-2px"><path d="M6 0l6 2v5c0 4-3 6-6 7-3-1-6-3-6-7V2z" fill="#005b94"/></svg>'};
+const chairs=(c,xs,y)=>xs.map(x=>`<i style="left:${x}%;top:${y}%;width:6%;height:11%;background:${c};border-radius:3px"></i>`).join('');
+const PH={
+ meet:['linear-gradient(180deg,#ebe5da 0 56%,#a98463 56%)',`<i style="left:36%;top:12%;width:28%;height:24%;background:#1f2937;border-radius:2px"></i><i style="left:6%;top:10%;width:18%;height:34%;background:#f7f4ee;border:2px solid #fff"></i>${chairs('#2b2f36',[20,32,44,56,68],50)}<i style="left:14%;top:60%;width:66%;height:18%;background:#7a4b27;border-radius:50%"></i>${chairs('#2b2f36',[22,36,50,64],80)}`],
+ desk:['linear-gradient(180deg,#eef2f5 0 52%,#8f8576 52%)',`<i style="left:5%;top:8%;width:90%;height:36%;background:repeating-linear-gradient(90deg,#cfe1ee 0 18%,#9fb3c2 18% 19%)"></i><i style="left:10%;top:60%;width:72%;height:7%;background:#f8f8f6"></i>${chairs('#1f6b4f',[14,28,42,56,70],68)}<i style="left:86%;top:38%;width:9%;height:24%;background:#2f7d4a;border-radius:50% 50% 10% 10%"></i>`],
+ office:['linear-gradient(180deg,#f4f1ec 0 60%,#bfae95 60%)',`<i style="left:58%;top:10%;width:34%;height:42%;background:#d3e5f2;border:3px solid #fff"></i><i style="left:10%;top:56%;width:44%;height:9%;background:#fff;box-shadow:0 2px 0 #d1d5db"></i><i style="left:24%;top:64%;width:12%;height:18%;background:#1d4ed8;border-radius:4px"></i><i style="left:80%;top:50%;width:12%;height:32%;background:#3f7d4f;border-radius:50% 50% 8% 8%"></i>`],
+ cowork:['linear-gradient(180deg,#e6eee8 0 54%,#a68f6a 54%)',`${[25,50,75].map(x=>`<i style="left:${x}%;top:0;width:1%;height:20%;background:#333"></i><i style="left:${x-3}%;top:19%;width:7%;height:7%;background:#f5c26b;border-radius:50% 50% 0 0"></i>`).join('')}<i style="left:8%;top:60%;width:84%;height:10%;background:#6b4a2b;border-radius:4px"></i>${chairs('#e6a23c',[12,26,40,54,68,82],72)}`],
+ lounge:['linear-gradient(180deg,#dde7ee 0 55%,#76838f 55%)',`<i style="left:30%;top:12%;width:22%;height:26%;background:#f2efe6;border:3px solid #fff"></i><i style="left:8%;top:48%;width:46%;height:24%;background:#33414e;border-radius:6px"></i><i style="left:62%;top:52%;width:26%;height:20%;background:#c26a3a;border-radius:6px"></i>`],
+ event:['linear-gradient(180deg,#26344a 0 48%,#6a5848 48%)',`<i style="left:28%;top:10%;width:44%;height:26%;background:#f7e6b5;border-radius:3px"></i><i style="left:6%;top:56%;width:88%;height:38%;background:radial-gradient(circle,#c0392b 0 38%,transparent 42%) 0 0/9% 33%"></i>`]};
+const ph=(k,h,extra='')=>`<div class="ph" style="height:${h}px;background:${PH[k][0]}">${PH[k][1]}${extra}</div>`;
+const HOURLY=[
+ {k:'meet',p:'$45/hour',r:'4.8',t:'Meeting Room for 8',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto',ib:1},
+ {k:'desk',p:'$14+/hour',r:'4.9',t:'Open Desk for 1',v:'Foundry Commons',a:'855 Emerson St, Palo Alto',ib:1},
+ {k:'cowork',p:'$35/day-pass',r:'4.7',t:'1 Coworking Pass (18 available)',v:'Lantern Room Collective',a:'160 University Ave, Palo Alto',hs:1},
+ {k:'office',p:'$95+/hour',r:'5.0',t:'Private Office for 4',v:'Bayline Offices',a:'2525 E Bayshore Rd, Palo Alto',ib:1},
+ {k:'event',p:'$220/hour',r:'4.6',t:'Event Space for 60',v:'Mesa Point Studios',a:'301 Castro St, Mountain View'},
+ {k:'meet',p:'FREE',r:'4.8',t:'Meeting Room for 4',v:'Alma Street Commons',a:'1100 Alma St, Menlo Park',ib:1}];
+const MONTHLY=[
+ {k:'office',p:'$2,950/mo',r:'4.9',t:'Private Office for 4',v:'Foundry Commons',a:'855 Emerson St, Palo Alto'},
+ {k:'cowork',p:'$420/mo',t:'1 Dedicated Desk (6 available)',v:'Lantern Room Collective',a:'160 University Ave, Palo Alto',hs:1},
+ {k:'lounge',p:'Price Upon Request',t:'Office Suite for 20',v:'Harbor Light Building',a:'250 Lytton Ave, Palo Alto',neu:1,priv:1},
+ {k:'desk',p:'$180/mo',r:'4.7',t:'1 Open Desk (25 available)',v:'Redwood Row Coworking',a:'1100 Main St, Redwood City',hs:1},
+ {k:'office',p:'$7,400/mo',r:'5.0',t:'Team Office for 10',v:'Bayline Offices',a:'2525 E Bayshore Rd, Palo Alto'},
+ {k:'meet',p:'$650+/mo',r:'4.8',t:'Private Office for 1',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto'}];
+const MEETS=[
+ {k:'meet',p:'$45/hour',r:'4.8',t:'Meeting Room for 8',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto',ib:1},
+ {k:'lounge',p:'$60/hour',r:'4.9',t:'Meeting Room for 6',v:'Foundry Commons',a:'855 Emerson St, Palo Alto',ib:1},
+ {k:'meet',p:'$38+/hour',r:'4.6',t:'Meeting Room for 10',v:'Bayline Offices',a:'2525 E Bayshore Rd, Palo Alto',ib:1},
+ {k:'cowork',p:'$52/hour',r:'4.7',t:'Workshop Room for 12',v:'Lantern Room Collective',a:'160 University Ave, Palo Alto'},
+ {k:'meet',p:'$70/hour',r:'5.0',t:'Boardroom for 8',v:'Redwood Row Offices',a:'1100 Main St, Redwood City',ib:1},
+ {k:'office',p:'$41/hour',r:'4.5',t:'Meeting Room for 6',v:'Alma Street Commons',a:'1100 Alma St, Menlo Park'}];
+const PREFDESK=[
+ {k:'desk',p:'$14+/hour',r:'4.9',t:'Open Desk for 1',v:'Foundry Commons',a:'855 Emerson St, Palo Alto',ib:1},
+ {k:'cowork',p:'$18+/hour',r:'4.8',t:'Open Desk for 1',v:'Bayline Offices',a:'2525 E Bayshore Rd, Palo Alto',ib:1},
+ {k:'desk',p:'$32/day-pass',r:'4.7',t:'1 Coworking Pass (12 available)',v:'Redwood Row Coworking',a:'1100 Main St, Redwood City',ib:1},
+ {k:'cowork',p:'$16+/hour',r:'4.6',t:'Open Desk for 1',v:'Castro Works',a:'301 Castro St, Mountain View',ib:1},
+ {k:'desk',p:'$12+/hour',r:'4.8',t:'Hot Desk for 1',v:'Shoreline Exchange',a:'1600 Amphitheatre Pkwy, Mountain View',ib:1},
+ {k:'cowork',p:'$30/day-pass',r:'4.9',t:'1 Coworking Pass (20 available)',v:'Willow Road Hub',a:'80 Willow Rd, Menlo Park',ib:1}];
+const PINS=[[250,440],[232,476,'star'],[282,424],[304,498,'star'],[212,430],[332,600],[148,396],[268,520],[352,556],[190,468],[262,470],[300,452],[180,520],[322,520],[360,620],[120,350],[230,560],[396,640],[208,600],[440,330],[270,340,'star'],[410,400],[420,520],[150,640],[440,600]];
+
+/* ───── shared pieces ───── */
+const TOP=()=>`<div class="top"><div class="logo"><i></i>LiquidSpace</div><div class="ticons"><span data-t="tSearch">⌕</span><span class="upill" data-t="user"><b>PR</b>≡</span></div></div>`;
+const MAPSVG=`<svg class="bg" viewBox="0 0 480 800" aria-hidden="true"><rect width="480" height="800" fill="#eef1ea"/><path d="M0 0H310C292 70 262 130 236 180C206 236 160 268 118 300C78 330 38 350 0 366Z" fill="#cfe2ef"/><path d="M350 0H480V140C440 120 396 70 350 0Z" fill="#cfe2ef"/><g fill="#d6e9cf"><ellipse cx="392" cy="300" rx="52" ry="28"/><ellipse cx="128" cy="560" rx="64" ry="34"/><ellipse cx="300" cy="680" rx="42" ry="24"/><ellipse cx="40" cy="470" rx="40" ry="60"/></g><g stroke="#fff" fill="none" stroke-width="7"><path d="M30 800L470 210"/><path d="M0 520H480"/><path d="M210 800L300 300"/></g><g stroke="#fff" fill="none" stroke-width="3"><path d="M0 610L480 600"/><path d="M120 800L190 330"/><path d="M380 800L360 260"/><path d="M0 430L480 470"/><path d="M60 700L460 720"/></g><path d="M0 720L480 430" stroke="#f6d38a" stroke-width="6" fill="none"/><g font-family="DM Sans,sans-serif" font-size="13" fill="#5b6b7b" font-weight="600"><text x="236" y="490">Palo Alto</text><text x="92" y="412">Menlo Park</text><text x="320" y="672">Mountain View</text><text x="150" y="545">Stanford</text><text x="250" y="372">East Palo Alto</text><text x="40" y="230" fill="#6f8fa8">San Francisco Bay</text></g></svg>`;
+const pinsHTML=(o={})=>(o.pins||PINS).map((p,i)=>`<span class="pin ${p[2]||''} ${o.sel===i?'sel':''} ${o.prefOnly&&p[2]!=='star'?'dim':''}" style="left:${p[0]}px;top:${p[1]}px" data-t="pin${i}"></span>`).join('');
+const mapHTML=(o={})=>`<div class="map" data-t="map">${MAPSVG}${pinsHTML(o)}<div class="mz">+<br>−</div><div class="mupd" data-t="mupd"><span class="cbx"></span>Update search when map moves</div><span class="mcol" data-t="mcol">›</span></div>`;
+const card=(s,i,o={})=>`<div class="sc${o.hl===i?' hl':''}" data-t="card${i}"><div class="phw">${ph(s.k,o.h||128)}<div class="bdgs">${s.ib?`<span class="bdg" data-t="ib${i}">${ICON.bolt}</span>`:''}${s.hs?`<span class="bdg">${ICON.shield} Health &amp; Safety</span>`:''}${s.neu?'<span class="bdg dk">New</span>':''}${s.priv?'<span class="bdg dk">Private</span>':''}</div><span class="heart" data-t="heart${i}">♡</span></div><div class="sb"><div class="pr"><b data-t="price${i}">${s.p}</b>${s.r?`<span>★ ${s.r}</span>`:''}</div><div class="t2">${s.t}</div><div class="vn">${s.v}</div><div class="ad">${s.a}</div></div></div>`;
+const filterPanel=(f={})=>`<div class="fp" data-t="fpanel">
+ <h5>Booking Options <span style="color:#6b7280;font-weight:400">ⓘ</span></h5><span class="opt" data-t="fInstant"><span class="cbx${f.ib?' on':''}"></span>Instant book only</span><span class="opt" data-t="fPref"><span class="cbx${f.pref?' on':''}"></span>Preferred by Northwind Analytics - Employees</span>
+ <h5>Space Type</h5><div class="stg">${[['desk','Desk'],['office','Office'],['meet','Meeting Space'],['event','Event Space']].map(([k,l])=>`<span class="${f.st===k?'on':''}" data-t="st-${k}">${l}</span>`).join('')}</div>
+ <h5>Price Range (USD)</h5><div style="font-size:11.5px;color:#6b7280;margin:-4px 0 2px">Average price: $48.00</div><div class="rng"><i style="left:-4px"></i><i style="right:-4px"></i></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#6b7280"><span>$10</span><span>$11,000</span></div>
+ <h5>Capacity</h5><div class="stp" data-t="cap"><span>−</span><span>${f.cap||1}</span><span data-t="capPlus">+</span></div>
+ <h5>Environment</h5><div class="wt">${['Coworking','Serviced Office','Private Business','One of a Kind','Hotel'].map(a=>`<span>${a}</span>`).join('')}</div>
+ <h5>Amenities &amp; Services</h5><div class="wt">${['WiFi','Video Conference','TV/Monitor','Whiteboard','Parking','Catering','Coffee/Tea','Accessibility','Door w/Lock','Kitchen','Phone','Print/Scan/Copy'].map(a=>`<span class="${(f.am||[]).includes(a)?'on':''}">${a}</span>`).join('')}</div>
+ <h5>Neighborhoods</h5><div class="wt"><span>Downtown North</span><span>University South</span><span>Professorville</span></div>
+</div><div class="fbar"><span class="btn" data-t="fApply">Apply</span><span class="btn ghost">Clear</span></div>`;
+const searchPage=(o={})=>{const mode=o.mode||'Hourly',when=o.when||(mode==='Hourly'?'This week, for 1 hour':'Starts: Anytime'),rows=o.rows||(mode==='Hourly'?HOURLY:MONTHLY),count=o.count||(mode==='Hourly'?'214':'163');
+ const body=o.fopen?filterPanel(o.f):`<div class="grid3">${rows.slice(0,6).map((s,i)=>card(s,i,o)).join('')}</div><div class="pager"><b>1</b><span>2</span><span>3</span><span>4</span><span>…</span><span>18</span></div>`;
+ return `<div class="ui" style="width:1240px;height:100%">${TOP()}<div class="sbody">${mapHTML(o)}<div class="res"><div class="ctrls"><div class="fld" data-t="loc">${o.loc||'Palo Alto, CA, USA'}</div><div class="fld" data-t="method">${mode} <span class="chev">⌄</span></div><div class="fld" data-t="when">${when} <span class="chev">⌄</span></div><div class="fld${o.fopen?' on':''}" data-t="filters">☰ Filters</div></div><span class="chipf" data-t="hood">Palo Alto</span><div class="cnt"><span>${count} workspaces | <span class="lk" data-t="saveSearch">Save Search</span></span><span class="sort" data-t="sort">Best ⌄</span></div>${body}</div></div>${o.over||''}</div>`};
+const dateDD=(o={})=>{let d='';for(let n=1;n<=31;n++)d+=`<span class="${n<8?'p':''} ${n===8?'t':''} ${n===o.day?'s':''}" data-t="cal${n}">${n}</span>`;
+ return `<div class="dd" style="left:852px;top:120px;width:270px;padding-bottom:6px"><div class="row">This week <span>⌄</span></div><div style="display:flex;justify-content:space-between;padding:4px 18px 8px;font-weight:600;font-size:12.5px"><span>‹</span>December 2026<span>›</span></div><div class="cal">${['S','M','T','W','T','F','S'].map(x=>`<span class="h">${x}</span>`).join('')}<span></span><span></span>${d}</div><div class="bigbtn">Anytime this week</div><div class="row" data-t="startSel">${o.start||'Starts at anytime'} <span>⌄</span></div><div class="row" data-t="durSel">Duration ${o.dur||'1 hour'} <span>⌄</span></div></div>`};
+const methodDD=()=>`<div class="dd" style="left:747px;top:120px;width:150px;padding:5px"><div class="o on">Hourly</div><div class="o" data-t="optMonthly">Monthly</div></div>`;
+const locDD=()=>`<div class="dd" style="left:496px;top:120px;width:330px;padding:5px"><div class="o">⌖ Use current location</div><div class="o on">Palo Alto, CA, USA</div><div class="o">Palo Alto Square, Palo Alto, CA, USA</div><div class="o">University Avenue, Palo Alto, CA, USA</div><div class="o">East Palo Alto, CA, USA</div></div>`;
+const userMenu=()=>`<div class="menu" style="right:28px;top:60px;width:250px;padding:8px;z-index:9"><div style="display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:6px 8px 10px"><span class="av">PR</span><span><b>Priya Raman</b><br><span style="font-size:11.5px;color:#6b7280">priya.raman@northwind.example</span></span></div><hr><div style="display:flex;justify-content:space-between"><span><span style="color:#28a745">●</span> <b>Visible</b><br><span style="font-size:11px;color:#6b7280">Your activity is visible to coworkers</span></span>›</div><hr><div>Dashboard</div><div>Messages</div><div class="on" data-t="umRes">Reservations</div><div>Settings</div><div>Help</div><hr><div>Log Out</div></div>`;
+
+/* ───── listing ───── */
+const MINIMAP=`<div style="height:130px;background:#eef1ea;position:relative"><svg viewBox="0 0 240 130" style="width:100%;height:100%;display:block" aria-hidden="true"><rect width="240" height="130" fill="#eef1ea"/><ellipse cx="190" cy="30" rx="34" ry="18" fill="#d6e9cf"/><g stroke="#fff" stroke-width="6"><path d="M0 40L240 90"/><path d="M90 0L130 130"/></g><g stroke="#fff" stroke-width="3"><path d="M0 100L240 110"/><path d="M180 0L200 130"/></g></svg><span class="pin sel" style="left:112px;top:62px"></span></div>`;
+const VLOGO=(s=40)=>`<span class="vlogo" style="background:#2f6b4f;width:${s}px;height:${s}px">JH</span>`;
+const AM=['WiFi','TV/Monitor','Video Conference','Whiteboard','Coffee/Tea','Catering','Accessibility','Parking'];
+const listTop=()=>`<div class="lwrap"><div class="crumb">California › Palo Alto › Downtown North › Juniper Hall Workspace</div><div class="gal"><div class="big" data-t="photos">${ph('meet',270)}</div><div>${MINIMAP}</div><div>${ph('lounge',130)}</div><div>${ph('cowork',130)}</div><div>${ph('office',130)}<span class="more" data-t="morePh">+9</span></div></div>
+ <div class="lcols"><div><h1 class="lt">Meeting Room for 8</h1><div class="vrow" data-t="venue">${VLOGO()}<b>Juniper Hall Workspace</b><span style="font-size:12.5px;color:#6b7280">420 Hamilton Ave, Palo Alto, CA 94301 · <u>Confirmed Open</u></span></div><span class="rate" data-t="lRating">★ 4.8 (126)</span><b style="display:block">The Laurel Room</b><p style="margin:6px 0 0;font-size:13px;color:#374151;max-width:none">Bright meeting room with a 75-inch screen, video conferencing and a whiteboard wall. Seats eight around one table. Check in at the front desk on the ground floor. Rooms are released if no one arrives within 15 minutes.</p><div class="am" data-t="amen">${AM.map(a=>`<span>${a}</span>`).join('')}</div></div>
+ <div><div class="bcard" data-t="bcard"><div class="host"><span class="av">MC</span><div><b>Maya Chen</b><div style="font-size:11.5px;color:#6b7280">Host</div></div><span class="msg" data-t="msgHost">✉</span></div><div style="font-weight:700;margin:14px 0 10px" data-t="lPrice">$45/hour</div><span class="btn" style="display:block;padding:11px" data-t="bookNow">Book It Now</span><div class="two"><span class="btn ghost" data-t="fav">♡ Favorite</span><span class="btn ghost">Share</span></div></div><div class="bcard" style="margin-top:10px;font-size:12px;color:#6b7280" data-t="cancel">Full refund if you cancel 24 hours before the reservation start time.<div class="lk" style="margin-top:4px">Cancellation Policy</div></div></div></div></div>`;
+const agrid=()=>{const hrs=[6,7,8,9,10,11,12,1,2,3,4,5,6,7,8];const days=['12/08 Tue','12/09 Wed','12/10 Thu','12/11 Fri'];
+ const st=(d,h)=>{const H=h+6;if(H<8||H>=18)return 'c';if(d===0&&H<14)return 'c';if(d===0&&H===15)return 'b';if(d===1&&[9,10,14].includes(H))return 'b';if(d===2&&[10,11].includes(H))return 'y';if(d===2&&H===15)return 'b';if(d===3&&[8,9,12,13].includes(H))return 'b';return ''};
+ return `<div class="agrid" data-t="agrid"><div class="hd"></div>${hrs.map((h,i)=>`<div class="hd">${h}<br><small style="font-weight:400;color:#6b7280">${i<6?'am':'pm'}</small></div>`).join('')}${days.map((d,di)=>`<div class="dl">${d}</div>${hrs.map((_,hi)=>`<div><i class="${st(di,hi)}"></i></div>`).join('')}`).join('')}</div>`};
+const listAvail=()=>`<div class="sticky"><div class="vrow" style="grid-template-columns:36px 1fr">${VLOGO(36)}<b>Meeting Room for 8 at Juniper Hall Workspace</b><span style="font-size:12px;color:#374151"><span style="color:#28a745">●</span> Confirmed Open | Starting at $45/hour</span></div><div style="display:flex;gap:8px"><span class="btn ghost">♡</span><span class="btn" data-t="bookNow2">Book It Now</span></div></div>
+ <div class="lwrap" style="padding-top:22px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:18px">Availability</b><span class="fld" style="width:200px" data-t="availDate">Dec 8, 2026 <span class="chev">⌄</span></span></div>${agrid()}
+ <div class="leg"><span><i style="background:#bfe8fb;box-shadow:inset 0 0 0 2px #38a8dc"></i>Your Reservation</span><span><i style="background:#f3f4f6;border:1px solid #e5e7eb"></i>Available</span><span><i style="background:#f9b49c"></i>Booked</span><span><i style="background:#c3cad5"></i>Closed</span><span class="lk" style="margin-left:auto" data-t="viewCal">View Calendar</span></div>
+ <div style="margin-top:24px;height:330px;border-radius:10px;overflow:hidden;position:relative" class="map" data-t="hoodMap"><div style="position:absolute;left:0;top:-260px;transform:scale(2.1);transform-origin:0 0">${MAPSVG}</div><span class="pin sel" style="left:560px;top:190px"></span><div style="position:absolute;left:24px;top:24px;width:230px;background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:3"><b>Downtown North</b><div style="font-size:12.5px;color:#374151;margin:4px 0 12px">Cafés, Caltrain and University Avenue on the doorstep.</div><div style="display:flex;gap:10px">${[['Walk Score','94'],['Transit Score','61']].map(x=>`<div style="border:2px solid #005b94;border-radius:8px;text-align:center;padding:4px 10px"><div style="font-size:10px;color:#005b94;font-weight:700">${x[0]}</div><b style="font-size:24px;color:#005b94">${x[1]}</b></div>`).join('')}</div></div></div></div>`;
+const REVS=[['R. Patel','5','11/20/2026','Easy check-in and the screen just worked. Plenty of room for eight.'],['Anonymous','5','11/12/2026',''],['L. Moreno','4','10/29/2026','Great light. Ask for the HDMI adapter at the front desk.'],['T. Nguyen','5','10/14/2026','Quiet, clean, and coffee was included.']];
+const listVenue=()=>`<div class="lwrap" style="padding-top:22px"><b style="font-size:18px">Juniper Hall Workspace</b><p style="font-size:13px;color:#374151;margin:6px 0 0;max-width:none">A restored 1920s hall two blocks from University Avenue, with meeting rooms, day offices and a members' lounge. Reception is staffed 8 AM to 6 PM on weekdays; check in at the front desk.</p>
+ <div class="tabs2"><span class="on">Hourly (3)</span><span>Monthly (2)</span></div><div class="grid3" style="margin-top:12px">${[{k:'lounge',p:'$60/hour',r:'4.9',t:'Meeting Room for 6',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto',ib:1},{k:'office',p:'$28+/hour',r:'4.8',t:'Day Office for 2',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto',ib:1},{k:'event',p:'$180/hour',r:'4.7',t:'Event Space for 40',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto'}].map((s,i)=>card(s,i+10,{h:110})).join('')}</div>
+ <div style="display:flex;justify-content:space-between;margin:22px 0 10px"><b style="font-size:18px">Reviews</b><span class="lk">View All</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-t="reviews">${REVS.map(r=>`<div class="rv"><div style="display:flex;justify-content:space-between"><b>${r[0]}</b><span>★ ${r[1]}</span></div>${r[3]?`<div style="margin:4px 0">${r[3]}</div>`:''}<div style="color:#6b7280;font-size:11.5px">Hourly Workspace • ${r[2]}<br>The Laurel Room at Juniper Hall Workspace</div></div>`).join('')}</div></div>`;
+const listingPage=(o={})=>`<div class="ui" style="width:1240px;height:100%">${TOP()}${o.part==='avail'?listAvail():o.part==='venue'?listVenue():listTop()}${o.over||''}</div>`;
+
+/* ───── booking ───── */
+const SUMMARY=`<div style="font-size:12px"><b>Thu, Dec 10, 2026</b><br>10:00 AM - 12:00 PM</div>`;
+const bstep=(st,ic,title,sub)=>`<div class="bstep ${st}"><i>${st==='ok'?'✓':ic}</i><div>${title?`<b>${title}</b>`:''}${sub}</div></div>`;
+const bookLeft=(step)=>{const ord=['details','payment','guests','done'],n=ord.indexOf(step),s=k=>n>k?'ok':n===k?'on':'';
+ return `<div class="bkl"><h4>Complete Your Booking</h4><b style="font-size:13px">Juniper Hall Workspace</b><div style="font-size:12px;color:#6b7280;padding-bottom:14px;border-bottom:1px solid #e5e7eb">The Laurel Room</div>${n>0?bstep('ok','▦','',SUMMARY):bstep('on','▦','Details','Select date, time &amp; amenities')}${bstep(s(1),'$','Payment',n===1?'Confirm payment details &amp; method':'')}${bstep(s(2),'+','Guests',n===2?'Invite the people coming':'')}</div>`};
+const pm=(on,t,sub,dt)=>`<div class="pm${on?' on':''}" data-t="${dt}"><span class="rad"></span><span><b>${t}</b><br><span style="font-size:11.5px;color:#6b7280">${sub}</span></span></div>`;
+const bookRight=(step,o)=>{
+ if(step==='details')return `<div class="bkr"><h5>Reservation Details</h5><div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px"><div><div class="lbl">Date</div><div class="inp" data-t="bkDate">Thu, Dec 10th, 2026</div></div><div><div class="lbl">Start</div><div class="inp" data-t="bkStart">10:00 AM</div></div><div><div class="lbl">End</div><div class="inp" data-t="bkEnd">12:00 PM</div></div></div>
+  <div style="display:flex;gap:26px;margin:14px 0"><span class="opt" data-t="bkRepeat"><span class="cbx"></span>Repeat this booking</span><span class="opt" data-t="bkVis"><span class="cbx on"></span>Visible to coworkers</span></div><div class="lbl">Organizer</div><div class="inp" style="display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center" data-t="bkOrg"><span class="av" style="width:26px;height:26px;font-size:10px">PR</span><span><b style="font-size:12px">Priya Raman</b><br><span style="font-size:11px;color:#6b7280">priya.raman@northwind.example</span></span><span class="lk" style="font-size:12px">Edit</span></div>
+  <div class="inp ${o.notes?'':'ph0'}" style="margin-top:12px;min-height:46px" data-t="bkNotes">${o.notes||'Notes'}</div><div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:13px"><span>Optional Amenities</span><span>⌃</span></div><div style="display:flex;gap:26px;margin-top:8px"><span class="opt"><span class="cbx"></span>Catering</span><span class="opt"><span class="cbx"></span>Parking</span></div>
+  <div class="bfoot"><span>${ICON.shield} Flexible 24 hour cancellation policy</span><span class="btn blue" data-t="bkContinue">Continue</span></div></div>`;
+ if(step==='payment'){const co=o.pay!=='personal';return `<div class="bkr"><h5>Payment Details</h5><div class="ptab"><div><span><b>Duration:</b> 2 hours</span><span>Sales Price: <b>$90.00</b></span></div><div style="border-top:1px solid #e5e7eb"><span class="lk">+ Add coupon</span><span><b>Total: $90.00</b></span></div></div><h5 style="margin:14px 0 2px">Payment Method</h5>
+  ${pm(co,'Northwind Analytics','Company billing · Northwind Analytics - Employees','pmCo')}${pm(!co,'Personal Visa ending 7781','Your own card','pmCard')}<div style="text-align:center;border:1.5px dashed #9ca3af;border-radius:8px;padding:7px;margin-top:8px;font-size:12.5px;font-weight:600;color:#005b94">+ Add credit card</div>
+  ${co?'<div class="ok" data-t="policy">✓ Within Northwind Analytics policy for meeting rooms (up to $75/hour).</div>':'<div class="ok" style="background:#f8f9fa;border-color:#e5e7eb;color:#374151" data-t="policy">You\'ll pay with your own card. Company billing isn\'t used for this booking.</div>'}
+  <div class="bfoot"><span>${ICON.shield} Flexible 24 hour<br>cancellation policy</span><span style="display:flex;gap:8px"><span class="btn ghost">Back</span><span class="btn blue" data-t="bkPay">Complete payment</span></span></div></div>`}
+ if(step==='guests'){const L=o.list||[];return `<div class="bkr"><h5>Guests</h5><p style="font-size:12.5px;color:#6b7280;margin:0 0 10px">Invite the people coming. They'll get the date, time, address and entry instructions.</p><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><div class="inp ${o.g?'focus':'ph0'}" data-t="gEmail">${o.g||'Guest email'}</div><span class="btn ghost" data-t="gAdd">Add</span></div>
+  ${L.map(e=>`<div style="display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid #eef0f3;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12.5px"><span class="av" style="width:28px;height:28px;font-size:10px">${e.slice(0,2).toUpperCase()}</span><span>${e}</span><span style="color:#28a745;font-weight:600">Invited</span></div>`).join('')}
+  <div class="bfoot"><span>Capacity: 8 people</span><span style="display:flex;gap:8px"><span class="btn ghost">Skip</span><span class="btn blue" data-t="gDone">Done</span></span></div></div>`}
+ return `<div class="bkr" style="text-align:center;padding-top:50px"><div style="width:64px;height:64px;border-radius:50%;background:#28a745;color:#fff;font-size:32px;display:grid;place-items:center;margin:0 auto 14px">✓</div><b style="font-size:20px">You're booked</b><div style="margin-top:8px;font-size:13px">Meeting Room for 8 at Juniper Hall Workspace<br>Thu, Dec 10 · 10:00 AM - 12:00 PM</div><div style="margin-top:10px;font-size:12px;color:#6b7280">Confirmation sent to priya.raman@northwind.example.<br>2 guests invited. Billed to Northwind Analytics.</div><div style="margin-top:22px;display:flex;gap:8px;justify-content:center"><span class="btn blue" data-t="doneRes">View Reservation</span><span class="btn ghost">Close</span></div></div>`};
+const bookPage=(step,o={})=>listingPage({over:`<div class="veil"></div><div class="modal" style="left:275px;top:150px;width:690px;height:460px"><div class="bk">${bookLeft(step)}${bookRight(step,o)}</div></div>`});
+
+/* ───── monthly listing ───── */
+const monthlyPage=()=>`<div class="ui" style="width:1240px;height:100%">${TOP()}<div class="lwrap"><div class="crumb">California › Palo Alto › Downtown North › Foundry Commons</div><div class="gal"><div class="big">${ph('office',270)}</div><div>${MINIMAP}</div><div>${ph('desk',130)}</div><div>${ph('lounge',130)}</div><div>${ph('cowork',130)}<span class="more">+6</span></div></div>
+ <div class="lcols"><div><h1 class="lt">Private Office for 4</h1><div class="vrow"><span class="vlogo" style="background:#b45309">FC</span><b>Foundry Commons</b><span style="font-size:12.5px;color:#6b7280">855 Emerson St, Palo Alto, CA 94301 · <u>Confirmed Open</u></span></div><span class="rate">★ 4.9 (58)</span><b style="display:block">Office 214</b><p style="margin:6px 0 0;font-size:13px;color:#374151;max-width:none">A lockable, furnished office for four on the second floor, with a window onto Emerson Street. Includes 24/7 access, mail handling, two meeting-room hours a week and the members' kitchen.</p><div class="am">${['WiFi','Door w/Lock','Kitchen','Coffee/Tea','Print/Scan/Copy','Hosted Reception','Bike Rack'].map(a=>`<span>${a}</span>`).join('')}</div></div>
+ <div><div class="bcard"><div class="host"><span class="av">DO</span><div><b>Daniel Okafor</b><div style="font-size:11.5px;color:#6b7280">Host</div></div><span class="msg">✉</span></div><div style="font-weight:700;margin:14px 0 2px" data-t="mPrice">$2,950/month</div><div style="font-size:12px;margin-bottom:10px">1 month min. term · <span class="lk">Prices &amp; Fees</span></div><div class="lbl" style="font-weight:700;color:#0f2a3d">NUMBER OF OFFICES</div><div class="fld" style="margin-bottom:10px" data-t="offices">1 <span class="chev">⌄</span></div><span class="btn" style="display:block;padding:11px" data-t="tour">Schedule a Tour</span><span class="btn ghost" style="display:block;padding:10px;margin-top:8px" data-t="reqBook">Request to Book</span><div class="two"><span class="btn ghost">♡ Favorite</span><span class="btn ghost">Share</span></div><div style="text-align:center;font-size:11.5px;color:#6b7280;margin-top:10px">Free, no-commitment tours</div></div></div></div></div></div>`;
+
+/* ───── portal ───── */
+const PNAV=[['▦','Dashboard'],['⚇','Team Connect'],['⌕','Search'],['♡','Collections'],['▤','Reservations'],['✉','Messages'],['⚙','Settings'],['?','Help']];
+const portal=(page,inner,over='')=>`<div class="ui" style="width:1240px;height:100%">${TOP()}<div class="pbody"><div class="pside">${PNAV.map(n=>`<div class="${n[1]===page?'on':''}" data-t="pn-${n[1].replace(' ','')}"><span style="display:inline-block;width:20px;color:#6b7280">${n[0]}</span>${n[1]}</div>`).join('')}</div><div class="pmain"><div class="pban">ⓘ Welcome to your LiquidSpace portal</div>${inner}</div></div>${over}</div>`;
+const rateUI=(o)=>o.fb==='rate'?`<div style="font-weight:600;font-size:13px">How was it?</div><div class="stars5" data-t="stars">${[1,2,3,4,5].map(n=>n<=(o.stars||0)?`<b data-t="star${n}">★</b>`:`<span data-t="star${n}">★</span>`).join('')}</div><div class="inp ${o.text?'':'ph0'}" data-t="fbText" style="min-height:40px;font-size:12.5px">${o.text||"Tell others what worked and what didn't"}</div><div style="text-align:right;margin-top:8px"><span class="btn blue" data-t="fbSubmit">Submit</span></div>`
+ :o.fb==='done'?`<div style="text-align:center;padding:14px 0"><div style="color:#28a745;font-size:26px">✓</div><b>Thanks! Your review is posted.</b><div style="font-size:12px;color:#6b7280">★★★★★ for Juniper Hall Workspace</div></div>`
+ :`<div style="text-align:center;font-weight:600;font-size:13px">Did you attend this reservation?</div><div class="yn"><span data-t="fbNo">No</span><span class="on" data-t="fbYes">Yes</span></div>`;
+const fbCard=(o={})=>`<div class="pcard" data-t="fbCard"><div style="display:flex;justify-content:space-between;align-items:center"><h4>Please leave feedback on your recent experience.</h4><span style="font-size:12px;color:#6b7280">‹ 1/1 ›</span></div><div style="display:grid;grid-template-columns:150px 1fr 360px;gap:18px;align-items:center;margin-top:10px"><div style="border-radius:8px;overflow:hidden">${ph('meet',90)}</div><div style="font-size:12.5px"><b>Tue, Dec 1 · 10 AM - 12 PM</b><div><b>Juniper Hall Workspace</b></div><div style="color:#6b7280">420 Hamilton Ave, Palo Alto, CA 94301</div></div><div class="bcard">${rateUI(o)}</div></div></div>`;
+const UP=[['meet','Juniper Hall Workspace','420 Hamilton Ave, Palo Alto, CA 94301',"Thursday, Dec 10 '26",'10 AM - 12 PM','Confirmed'],['desk','Foundry Commons','855 Emerson St, Palo Alto, CA 94301',"Monday, Dec 14 '26",'9 AM - 5 PM','Confirmed']];
+const PAST=[['cowork','Lantern Room Collective','160 University Ave, Palo Alto, CA 94301',"Wednesday, Nov 18 '26",'9 AM - 5 PM','Completed'],['office','Bayline Offices','2525 E Bayshore Rd, Palo Alto, CA 94303',"Tuesday, Nov 3 '26",'1 PM - 3 PM','Cancelled']];
+const SC={Confirmed:'#28a745',Completed:'#5b7083',Cancelled:'#e4572e','Did not attend':'#f0ad1c'};
+const resMenu=(up)=>`<div class="menu" style="right:6px;top:46px;width:170px">${up?'<div class="on" data-t="mView">View Details</div>':'<div>View Details</div>'}<div>View Receipt</div><div>Message Host</div><div>Book Again</div>${up?'<hr><div data-t="mChange">Change</div><div style="color:#dc3545" data-t="mCancel">Cancel</div>':''}</div>`;
+const rrow=(r,i,menu)=>`<div class="rrow"><div class="phw">${ph(r[0],54)}</div><div><b>${r[1]}</b><div style="color:#6b7280;font-size:11.5px">${r[2]}</div></div><div style="display:flex;gap:10px;align-items:center"><span style="color:#9ca3af">◷</span><span>${r[3]}<br>${r[4]}</span></div><div class="st" style="color:${SC[r[5]]}">${r[5]}</div><div class="dots3" data-t="rmenu${i}">•••</div>${menu?resMenu(i<2):''}</div>`;
+const resDetail=`<div class="veil"></div><div class="modal" style="left:430px;top:84px;width:400px"><div style="display:flex;justify-content:space-between;padding:16px 20px 10px"><b style="font-size:17px">Reservation Details</b><span>×</span></div>${ph('meet',120)}<div style="padding:14px 20px 18px;font-size:12.5px"><div class="lk" style="font-size:12px">Meeting Space</div><b style="font-size:19px;display:block;margin:2px 0 8px">Juniper Hall Workspace</b>${[['◉','Maya Chen (Host)'],['▦','Thu, Dec 10, 2026 · 10:00 AM - 12:00 PM<br>Meeting Room for 8'],['⌖','420 Hamilton Ave, Palo Alto, CA 94301<br><span class="lk" data-t="entry">Entry Instructions</span>'],['▤','WiFi, TV/Monitor, Video Conference, Whiteboard, Coffee/Tea']].map(x=>`<div style="display:grid;grid-template-columns:22px 1fr;gap:8px;margin-top:8px"><span style="color:#6b7280">${x[0]}</span><span>${x[1]}</span></div>`).join('')}<div class="lk" style="margin-top:14px">Message Host</div></div></div>`;
+const resPage=(o={})=>portal('Reservations',`${fbCard(o)}<div class="pcard"><h4>Upcoming reservations (2)</h4>${UP.map((r,i)=>rrow(r,i,o.menu===i)).join('')}</div><div class="pcard"><div style="display:flex;justify-content:space-between;align-items:center"><h4>Past reservations (14)</h4><span style="display:flex;gap:8px;align-items:center;font-size:12px">From <span class="inp ph0" style="min-height:30px;padding:5px 10px;width:120px">Anytime</span> To <span class="inp ph0" style="min-height:30px;padding:5px 10px;width:120px">Anytime</span></span></div>${PAST.map((r,i)=>rrow(r,i+2,o.menu===i+2)).join('')}</div>`,o.detail?resDetail:'');
+const reviewScr=()=>portal('Reservations',`${fbCard({fb:'rate',stars:5,text:'Quiet room, great screen, easy check-in at the front desk.'})}<div class="pcard"><h4>Where your review shows</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px"><div class="rv"><div class="lbl">ON THE LISTING</div><div style="display:flex;justify-content:space-between"><b>Priya R.</b><span>★ 5</span></div><div style="margin:4px 0">Quiet room, great screen, easy check-in at the front desk.</div><div style="color:#6b7280;font-size:11.5px">Hourly Workspace • 12/08/2026</div></div><div class="rv"><div class="lbl">IN COLLEAGUES' ACTIVITY</div><div style="display:grid;grid-template-columns:34px 1fr;gap:10px"><span class="av">PR</span><span><b>Priya Raman</b> · 12/08/2026<br>Quiet room, great screen, easy check-in at the front desk.<br><span style="color:#6b7280;font-size:11.5px">The Laurel Room @ Juniper Hall Workspace</span></span></div></div></div></div>`);
+
+/* ───── dashboard, team connect, collections ───── */
+const miniCard=(s)=>`<div class="sc"><div class="phw">${ph(s.k,78)}<div class="bdgs">${s.ib?`<span class="bdg">${ICON.bolt}</span>`:''}${s.r?`<span class="bdg">★ ${s.r}</span>`:''}</div></div><div class="sb" style="padding:8px 10px"><div class="vn"><b>${s.v}</b></div><div class="ad" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.a}</div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;border-top:1px solid #eef0f3;padding-top:6px"><span>${s.t}</span><b>${s.p}</b></div></div></div>`;
+const dashPage=()=>portal('Dashboard',`<div class="pcard" style="display:flex;justify-content:space-between;align-items:center;padding:12px 22px"><span><b>You have coworkers nearby</b><br><span style="font-size:12px;color:#6b7280">See where your LiquidSpace coworkers are working nearby and join them.</span></span><span class="lk">View coworkers nearby</span></div>
+ <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin:14px 18px 0"><div class="pcard" style="margin:0"><h4>Find your space</h4><div class="lbl" style="margin-top:10px">Search by ZIP</div><div class="inp">Palo Alto, CA</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="inp ph0">This Week</div><div class="inp" style="text-align:center">−  1  +</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="inp" style="display:flex;justify-content:space-around;font-weight:600;font-size:12px"><span>Desk</span><span>Office</span><span>Meet</span></div><span class="btn blue" style="padding:10px">Search</span></div></div><div class="map" style="border-radius:14px;height:196px"><div style="position:absolute;left:-60px;top:-300px">${MAPSVG}${pinsHTML()}</div></div></div>
+ <div class="pcard"><div style="display:flex;justify-content:space-between;align-items:center"><h4>Explore Locations</h4><span class="btn ghost" style="padding:5px 12px">View All</span></div><div class="tabs2" style="margin-bottom:10px"><span class="on">Nearby</span><span>Recent</span><span>Favorites</span></div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px">${[HOURLY[0],HOURLY[1],HOURLY[2],HOURLY[3],HOURLY[5]].map(miniCard).join('')}</div></div>
+ <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin:14px 18px 0"><div class="pcard" style="margin:0"><h4 style="font-size:16px">This Week</h4>${[['7','Monday','No coworker activity'],['8','Tuesday','<span class="av" style="width:22px;height:22px;font-size:9px;display:inline-grid">AM</span> Alex at Lantern Room Collective'],['9','Wednesday','No coworker activity'],['10','Thursday','You: Juniper Hall Workspace']].map(d=>`<div style="display:grid;grid-template-columns:30px 80px 1fr;gap:8px;align-items:center;font-size:12px;border-top:1px solid #eef0f3;padding:6px 0"><b style="font-size:15px">${d[0]}</b><span>${d[1]}</span><span style="color:#6b7280">${d[2]}</span></div>`).join('')}</div>
+ <div class="pcard" style="margin:0" data-t="colAct"><h4 style="font-size:16px">Activity from your colleagues</h4>${[['SO','Sam Ortiz','11/30/2026','Reliable WiFi, friendly staff, and a short walk from Caltrain.','Open Desk @ Foundry Commons'],['AM','Alex Morgan','11/18/2026','Good for a team day; book the corner table early.','Coworking Pass @ Lantern Room Collective']].map(a=>`<div style="display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:12px;border-top:1px solid #eef0f3;padding:8px 0"><span class="av" style="width:28px;height:28px;font-size:10px">${a[0]}</span><span><b>${a[1]}</b> · ${a[2]}<br>${a[3]}<br><span style="color:#6b7280">${a[4]}</span></span></div>`).join('')}</div></div>`);
+const US='M60 140L170 92L330 98L520 80L700 76L790 120L770 200L730 250L752 330L700 312L640 360L600 440L560 420L540 370L440 380L360 412L300 378L210 360L120 330L80 260Z';
+const FEED={'All Activity':[['December 8, Tuesday','AM','Alex Morgan','is working at','Lantern Room Collective','Day Pass 9 AM - 5 PM'],['December 7, Monday','SO','Sam Ortiz','worked at','Foundry Commons','Open Desk 9:30 AM - 4 PM'],['December 4, Friday','JK','Jamie Kim','worked at','Larimer Commons, Denver','Day Pass 10 AM - 3 PM'],['December 3, Thursday','LB','Lena Brooks','worked at','Juniper Hall Workspace','Meeting Room 1 PM - 3 PM']],
+ 'Following':[['December 8, Tuesday','AM','Alex Morgan','is working at','Lantern Room Collective','Day Pass 9 AM - 5 PM'],['December 7, Monday','SO','Sam Ortiz','worked at','Foundry Commons','Open Desk 9:30 AM - 4 PM']],
+ 'My Activity':[['December 10, Thursday','PR','You','are booked at','Juniper Hall Workspace','Meeting Room 10 AM - 12 PM'],['November 18, Wednesday','PR','You','worked at','Lantern Room Collective','Day Pass 9 AM - 5 PM',1],['November 3, Tuesday','PR','You','worked at','Bayline Offices','Day Office 1 PM - 3 PM',1]]};
+const WMODES=[['Focus','Find a space to concentrate and get stuff done.'],['Cowork','Work with others in the same location.'],['Collaborate','Private 1:1s, brainstorms and team meetings.']];
+const COWORKERS=[['AM','Alex Morgan','alex.morgan@northwind.example'],['SO','Sam Ortiz','sam.ortiz@northwind.example']];
+const WM_SUG={Focus:[{k:'desk',p:'$14/hour',r:'4.9',t:'Desk',v:'Foundry Commons',a:'855 Emerson St, Palo Alto'},{k:'office',p:'$28/hour',r:'4.8',t:'Office',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto'},{k:'desk',p:'$16/hour',r:'4.7',t:'Desk',v:'Castro Works',a:'301 Castro St, Mountain View'}],
+ Cowork:[{k:'cowork',p:'$35/day-pass',r:'4.7',t:'Coworking Pass',v:'Lantern Room Collective',a:'160 University Ave, Palo Alto'},{k:'desk',p:'$14/hour',r:'4.9',t:'Desk',v:'Foundry Commons',a:'855 Emerson St, Palo Alto'},{k:'cowork',p:'$32/day-pass',r:'4.7',t:'Coworking Pass',v:'Redwood Row Coworking',a:'1100 Main St, Redwood City'}],
+ Collaborate:[{k:'meet',p:'$45/hour',r:'4.8',t:'Meeting Room for 8',v:'Juniper Hall Workspace',a:'420 Hamilton Ave, Palo Alto'},{k:'lounge',p:'$60/hour',r:'4.9',t:'Meeting Room for 6',v:'Foundry Commons',a:'855 Emerson St, Palo Alto'},{k:'meet',p:'$38/hour',r:'4.6',t:'Meeting Room for 10',v:'Bayline Offices',a:'2525 E Bayshore Rd, Palo Alto'}]};
+const fieldBox=(lbl,val,dt,o={})=>`<div><div class="lbl">${lbl}</div><div class="inp${o.focus?' focus':''}${o.ph?' ph0':''}" style="background:#f5f7fa;border-color:${o.focus?'#005b94':'#f5f7fa'};display:flex;justify-content:space-between" data-t="${dt}">${val}${o.ic?`<span style="color:#9ca3af">${o.ic}</span>`:''}</div></div>`;
+const wmPanel=(o={})=>{const st=o.wm||'pick',mode=o.mode||'Collaborate';
+ if(st==='pick')return `<div class="wmp" data-t="wmPanel"><span class="wmh">Plan an activity</span><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">${WMODES.map(x=>`<div style="background:#f5f7fa;border-radius:8px;padding:10px 12px;font-size:11.5px" data-t="wm${x[0]}"><b style="font-size:13px">${x[0]}</b><br>${x[1]}</div>`).join('')}</div></div>`;
+ const x='<span style="position:absolute;right:16px;top:12px;font-size:16px;color:#374151">×</span>';
+ if(st==='form'){const ppl=(o.ppl||[]).map(i=>COWORKERS[i]);const showP=mode!=='Focus';
+  return `<div class="wmp" style="height:300px" data-t="wmPanel">${x}${showP?`<span class="wmh">Find people to work with</span><div style="margin:8px 0 4px">${ppl.map(c=>`<span class="pchip"><span class="av" style="width:22px;height:22px;font-size:9px">${c[0]}</span>${c[1]} <span style="color:#9ca3af">×</span></span>`).join('')}</div><div style="position:relative">${fieldBox('',o.q||'Name, Email','wmPeople',{focus:o.q,ph:!o.q})}${o.sugg?`<div class="menu" style="left:0;top:40px;width:340px;z-index:6"><div class="on" data-t="wmSugg0" style="display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center"><span class="av" style="width:26px;height:26px;font-size:10px">AM</span><span><b>Alex Morgan</b><br><span style="font-size:11px;color:#6b7280">alex.morgan@northwind.example</span></span></div><div style="display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center"><span class="av" style="width:26px;height:26px;font-size:10px">AP</span><span><b>Alexis Park</b><br><span style="font-size:11px;color:#6b7280">alexis.park@northwind.example</span></span></div></div>`:''}</div>`:''}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:${showP?14:0}px"><div><span class="wmh">Choose a date</span>${fieldBox('Date',o.date||'12/08/2026','wmDate',{ic:'▦'})}</div><div><span class="wmh">Choose a location</span>${fieldBox('City','Palo Alto, CA','wmCity')}</div></div><span class="btn blue" style="position:absolute;right:16px;bottom:14px" data-t="wmNext">Next</span></div>`}
+ const day=o.date==='12/10/2026'?'Thursday, Dec 10':'Tuesday, Dec 8',ppl=(o.ppl||[]).map(i=>COWORKERS[i][1]);
+ return `<div class="wmp" style="height:330px" data-t="wmPanel">${x}<span class="wmh" style="color:#0f2a3d">${mode} on ${day} in Palo Alto, CA</span>${ppl.length?`<div style="font-size:12px;color:#6b7280;margin-top:2px">With ${ppl.join(' and ')}</div>`:''}<div style="display:grid;grid-template-columns:repeat(3,190px);gap:12px;margin-top:10px">${WM_SUG[mode].map((s,i)=>`<div class="sc"><div class="phw">${ph(s.k,92)}<div class="bdgs"><span class="bdg">${ICON.bolt}</span></div><span class="heart">♡</span></div><div class="sb" style="padding:8px 10px;font-size:12px"><div class="pr" style="font-size:13px"><b>${s.p}</b><span>★ ${s.r}</span></div><div style="margin-top:3px">${s.t}</div><div class="lk" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.v}</div><div class="ad" style="margin-top:2px">${s.a}</div><span class="btn blue" style="padding:4px 10px;font-size:11px;margin-top:8px" data-t="wmWork${i}">Work Here</span></div></div>`).join('')}</div><span class="btn blue" style="position:absolute;right:16px;bottom:14px">Back</span></div>`};
+const tcFeed=(o={})=>{const view=o.view||'All Activity';
+ if(o.people)return `<div class="pcard" style="margin:0;position:relative" data-t="tcCard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Find people</b><span style="font-size:16px">×</span></div><div class="inp focus" style="margin-top:10px" data-t="tcSearch">Sam</div>${[['SO','Sam Ortiz','Product Design · Palo Alto',1],['SH','Samira Haddad','Finance · Austin',0],['ST','Sam Tran','Sales · Denver',0]].map((p,i)=>`<div style="display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;font-size:12px;border-top:1px solid #eef0f3;padding:9px 0;margin-top:${i?0:10}px"><span class="av">${p[0]}</span><span><b>${p[1]}</b><br><span style="color:#6b7280">${p[2]}</span></span><span class="btn ${p[3]?'ghost':'blue'}" style="padding:4px 10px;font-size:11px" data-t="tcFollow${i}">${p[3]?'Following':'Follow'}</span></div>`).join('')}<div style="font-size:11.5px;color:#6b7280;margin-top:8px">People you follow appear under Following.</div></div>`;
+ const rows=FEED[view];let last='';
+ return `<div class="pcard" style="margin:0;position:relative" data-t="tcCard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Activity</b><span style="display:flex;gap:12px;align-items:center;font-size:12px"><span class="lk" data-t="tcFind">⌕ Find people</span><span data-t="tcView" style="${o.dd?'border:1.5px solid #005b94;border-radius:6px;padding:2px 8px;color:#005b94':''}">${view} ⌄</span></span></div>
+ ${o.dd?`<div class="menu" style="right:18px;top:46px;width:130px;z-index:6">${Object.keys(FEED).map(k=>`<div class="${k===view?'on':''}" data-t="tcOpt${k.replace(' ','')}">${k}</div>`).join('')}</div>`:''}
+ ${rows.map((a,i)=>{const h=a[0]!==last?`<div style="font-size:12px;font-weight:700;margin:14px 0 6px">${a[0]}</div>`:'';last=a[0];return h+`<div style="display:grid;grid-template-columns:34px 1fr auto;gap:8px;font-size:12px;margin-bottom:6px"><span class="av">${a[1]}</span><span><b>${a[2]}</b><br>${a[3]}<br><span class="lk">${a[4]}</span><br><span style="color:#6b7280">${a[5]}</span></span>${a[2]==='You'?(a[6]?`<span class="btn ghost" style="padding:4px 8px;font-size:11px;height:24px" data-t="tcAgain${i}">Book Again</span>`:'<span></span>'):`<span class="btn blue" style="padding:4px 8px;font-size:11px;height:24px" data-t="tcWork${i}">Work Here</span>`}</div>`}).join('')}</div>`};
+const TCAV={'All Activity':[[[112,262,64],[330,238,40]],[[96,262,'PR'],[112,236,'AM'],[126,280,'SO'],[104,300,'LB'],[330,238,'JK']]],'Following':[[[118,258,50]],[[112,236,'AM'],[126,280,'SO']]],'My Activity':[[[96,262,40]],[[96,262,'PR']]]};
+const teamPage=(o={})=>{const view=o.view||'All Activity',[hl,av]=TCAV[view];
+ return portal('Team Connect',`<div style="display:grid;grid-template-columns:1fr 300px;gap:14px;padding:14px 18px;height:calc(100% - 37px)"><div style="position:relative;border-radius:14px;overflow:hidden;background:#dbe9f5" data-t="tcMap"><div style="position:absolute;left:0;top:10px;width:100%;aspect-ratio:840/560"><svg viewBox="0 0 840 560" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="${US}" fill="#f4f5f2" stroke="#c9d2da" stroke-width="2"/><g stroke="#dfe3e7" stroke-width="1.5" fill="none"><path d="M230 96V360M380 100V400M520 82V376M640 78V350M60 230H780"/></g>${hl.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="rgba(0,91,148,.10)" stroke="rgba(0,91,148,.45)" stroke-width="1.5"/>`).join('')}</svg>${av.map(p=>`<span class="av tcav" style="left:${(p[0]/8.4).toFixed(2)}%;top:${(p[1]/5.6).toFixed(2)}%;transform:translate(-50%,-50%)">${p[2]}</span>`).join('')}</div>
+ <span class="inp" style="position:absolute;left:16px;top:14px;font-size:12px;z-index:3" data-t="tcDates">▦ 24 Nov - 22 Dec, 2026</span>
+ ${wmPanel(o)}</div>${tcFeed(o)}</div>`,o.over||'')};
+const tcBook=(step,o={})=>teamPage({wm:'suggest',mode:'Collaborate',date:'12/10/2026',ppl:[0,1],over:`<div class="veil"></div><div class="modal" style="left:275px;top:150px;width:690px;height:460px"><div class="bk">${bookLeft(step)}${bookRight(step,o)}</div></div>`});
+const colTile=(n,c,ks,by)=>`<div class="sc"><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">${ks.map(k=>ph(k,62)).join('')}</div><div class="sb" style="display:flex;justify-content:space-between;align-items:center"><span><b>${n}</b><br><span style="font-size:11.5px;color:#6b7280">${c} spaces${by?' · '+by:''}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="av" style="width:24px;height:24px;font-size:9px;background:#fde2e2;color:#b91c1c">PR</span>⇪ <span class="dots3">•••</span></span></div></div>`;
+const colPage=()=>portal('Collections',`<div class="pcard"><div style="display:flex;justify-content:space-between;align-items:center"><h4>My Collections</h4><span class="msg" style="border-color:#005b94;color:#005b94">+</span></div><div class="grid3" style="margin-top:12px">${colTile('Palo Alto team days',6,['cowork','meet','desk','lounge'])}${colTile('Q1 offsite options',4,['event','meet','lounge','cowork'])}${colTile('Austin visits',3,['office','desk','meet','cowork'])}</div></div>
+ <div class="pcard"><h4>Collections shared with me</h4><div class="grid3" style="margin-top:12px">${colTile('Denver team office – options',5,['office','lounge','office','desk'],'shared by LiquidSpace')}${colTile('Bay Area preferred',12,['desk','cowork','meet','office'],'Northwind Analytics')}<div></div></div></div>`);
+
+/* ───── onboarding ───── */
+const NWL=(s=28,r,inv)=>`<span style="width:${s}px;height:${s}px;border-radius:${r??Math.round(s/4)}px;background:${inv?'#fff':'#0e5e52'};color:${inv?'#0e5e52':'#fff'};display:inline-grid;place-items:center;font-weight:700;font-size:${Math.round(s*.5)}px;flex:none">N</span>`;
+const obEmail=()=>`<div class="ui" style="width:1240px;height:100%;background:#eef1f5;display:grid;grid-template-columns:300px 1fr">
+ <div style="background:#fff;border-right:1px solid #e5e7eb;padding:18px 0;font-size:13px"><div style="padding:0 18px 12px;font-weight:700;font-size:16px">Inbox</div>${[['Northwind Analytics','You\'re invited: workspace on LiquidSpace','9:02 AM',1],['People Team','Benefits enrollment closes Friday','Mon'],['Alex Morgan','Re: Q1 planning offsite','Mon'],['IT Help Desk','Your new laptop is ready','Fri']].map(m=>`<div style="padding:11px 18px;border-top:1px solid #eef0f3;${m[3]?'background:#eef4fa;border-left:3px solid #005b94':''}"><div style="display:flex;justify-content:space-between"><b>${m[0]}</b><span style="font-size:11px;color:#6b7280">${m[2]}</span></div><div style="font-size:12px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m[1]}</div></div>`).join('')}</div>
+ <div style="padding:22px 40px;overflow:hidden"><b style="font-size:20px">You're invited: workspace on LiquidSpace</b><div style="font-size:12.5px;color:#6b7280;margin:6px 0 16px"><b style="color:#0f2a3d">Northwind Analytics via LiquidSpace</b> · to priya.raman@northwind.example</div>
+ <div style="width:620px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)" data-t="obMail"><div style="background:#0e5e52;color:#fff;padding:20px 28px;display:flex;align-items:center;gap:12px">${NWL(40,10,1)}<b style="font-size:20px">Northwind Analytics</b></div>
+ <div style="padding:24px 28px;font-size:14px;line-height:1.55"><b style="font-size:19px;display:block;margin-bottom:10px">Welcome, Priya</b>Northwind works from wherever works best. Our workspace program on LiquidSpace lets you book desks, meeting rooms and day offices near you, paid for by Northwind, and see where your colleagues are working.<ul style="margin:12px 0;padding-left:20px"><li>Book space in thousands of locations, with no expenses to claim</li><li>Find our offices and preferred locations on one map</li><li>Plan days with your team in Team Connect</li></ul><div style="text-align:center;margin:20px 0 10px"><span class="btn" style="background:#0e5e52;padding:13px 28px;font-size:14px" data-t="obJoin">Join Northwind on LiquidSpace</span></div><div style="font-size:12px;color:#6b7280;text-align:center">This link is just for you. Questions? Contact workplace@northwind.example</div></div>
+ <div style="border-top:1px solid #eef0f3;padding:12px 28px;font-size:11.5px;color:#9ca3af;display:flex;align-items:center;gap:6px"><span class="logo" style="font-size:12px;gap:6px"><i style="width:16px;height:16px;border-radius:4px"></i></span>Powered by LiquidSpace</div></div></div></div>`;
+const obShell=(inner)=>`<div class="ui" style="width:1240px;height:100%;background:linear-gradient(160deg,#0e5e52,#127a6a 60%,#1b8f7d)"><div style="height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;color:#fff">${NWL(32,8,1)}<b style="font-size:18px">Northwind Analytics</b><span style="font-size:11.5px;opacity:.8">powered by LiquidSpace</span></div>${inner}</div>`;
+const obAccount=()=>obShell(`<div style="width:460px;margin:30px auto 0;background:#fff;border-radius:14px;padding:26px 30px;box-shadow:0 18px 40px rgba(0,0,0,.25)" data-t="obCard"><div style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:.05em">STEP 1 OF 2</div><b style="font-size:22px;display:block;margin:4px 0 16px">Create your account</b>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><div class="lbl">First name</div><div class="inp" data-t="obFirst">Priya</div></div><div><div class="lbl">Last name</div><div class="inp">Raman</div></div></div>
+ <div class="lbl" style="margin-top:12px">Work email</div><div class="inp" style="background:#f5f7fa;color:#374151" data-t="obEmail">priya.raman@northwind.example 🔒</div>
+ <div class="lbl" style="margin-top:12px">Password</div><div class="inp focus" data-t="obPass">••••••••••••</div><div style="font-size:11px;color:#28a745;margin-top:4px">✓ Strong password</div>
+ <span class="btn" style="display:block;background:#0e5e52;padding:12px;margin-top:16px" data-t="obCreate">Create account</span><div style="display:flex;align-items:center;gap:10px;color:#9ca3af;font-size:12px;margin:14px 0"><span style="flex:1;border-top:1px solid #e5e7eb"></span>or<span style="flex:1;border-top:1px solid #e5e7eb"></span></div><span class="btn ghost" style="display:block;padding:11px" data-t="obSSO">Sign in with Northwind SSO</span></div>`);
+const obHome=()=>obShell(`<div style="width:840px;margin:30px auto 0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);display:grid;grid-template-columns:400px 1fr;height:540px" data-t="obCard"><div style="padding:26px 30px;position:relative"><div style="font-size:11px;color:#6b7280;font-weight:700;letter-spacing:.05em">STEP 2 OF 2</div><b style="font-size:22px;display:block;margin:4px 0 8px">Choose your Home Base</b><p style="font-size:13px;color:#374151;margin:0 0 14px">Where do you usually work from? We'll show spaces, Northwind offices and colleagues near here first.</p>
+ <div class="lbl">City or area</div><div style="position:relative"><div class="inp focus" data-t="obCity">Palo Alto, CA</div><div class="menu" style="left:0;right:0;top:40px;z-index:6"><div class="on" data-t="obPick">⌖ Palo Alto, CA, USA</div><div>Palo Alto Square, Palo Alto, CA</div><div>East Palo Alto, CA, USA</div></div></div>
+ <div class="ok" style="position:absolute;left:30px;right:30px;bottom:84px;background:#f2f8fc;border-color:#cfe1ee;color:#0f2a3d">Your Home Base only sets what you see first. You can still search and book anywhere on LiquidSpace.</div><span class="btn" style="position:absolute;left:30px;right:30px;bottom:26px;background:#0e5e52;padding:12px" data-t="obHomeGo">Continue</span></div>
+ <div class="map" style="height:540px"><div style="position:absolute;left:-60px;top:-160px">${MAPSVG}${pinsHTML()}</div><span class="hqpin" style="left:158px;top:258px">N</span><span class="tchl" style="left:108px;top:228px;width:150px;height:150px;background:rgba(14,94,82,.10);border-color:rgba(14,94,82,.5)"></span></div></div>`);
+const obWelcome=()=>portal('Dashboard',`<div class="pcard" style="display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:linear-gradient(120deg,#0e5e52,#1b8f7d);color:#fff" data-t="obHero">${NWL(56,14,1)}<span><b style="font-size:22px">Welcome to Northwind on LiquidSpace, Priya</b><br><span style="font-size:13px;opacity:.9">Book space near you, paid for by Northwind. Your Home Base: Palo Alto, CA</span></span><span class="btn" style="background:#fff;color:#0e5e52;padding:11px 18px" data-t="obStart">Start searching</span></div>
+ <div class="pcard"><h4 style="font-size:16px">Quick-start videos</h4><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px" data-t="obVideos">${[['meet','Book a meeting room','1:40'],['cowork','See where your team works','1:15'],['desk','Plan a day with Work Modes','2:05']].map(v=>`<div class="sc"><div class="phw">${ph(v[0],104)}<span style="position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(15,42,61,.75);color:#fff;display:grid;place-items:center;font-size:16px">▶</span><span class="bdg dk" style="position:absolute;right:8px;bottom:8px">${v[2]}</span></div><div class="sb"><b style="font-size:13px">${v[1]}</b></div></div>`).join('')}</div></div>
+ <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:14px 18px 0"><div class="pcard" style="margin:0" data-t="obFaq"><h4 style="font-size:16px">Common questions</h4>${['What does Northwind pay for?','Where are our offices and preferred locations?','Can colleagues see where I\'m working?','How do I change my Home Base?'].map(q=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #eef0f3;padding:9px 0;font-size:12.5px;margin-top:6px"><span>${q}</span><span style="color:#6b7280">⌄</span></div>`).join('')}</div>
+ <div class="pcard" style="margin:0"><h4 style="font-size:16px">Get going</h4>${[['✓','Create your account',1],['✓','Choose your Home Base',1],['3','Follow your teammates'],['4','Make your first booking']].map(t=>`<div style="display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;font-size:12.5px;border-top:1px solid #eef0f3;padding:8px 0;margin-top:4px"><span class="av" style="width:24px;height:24px;font-size:11px;${t[2]?'background:#28a745;color:#fff':''}">${t[0]}</span><span style="${t[2]?'color:#6b7280;text-decoration:line-through':''}">${t[1]}</span></div>`).join('')}</div></div>`);
+
+/* ───── HQ and geofences ───── */
+const HQP={x:250,y:470,r:96};
+const HQPINS=PINS.map(p=>Math.hypot(p[0]-HQP.x,p[1]-HQP.y)<HQP.r&&p[2]!=='star'?[p[0],p[1],'dim']:p);
+const hqPage=(o={})=>{const fence=o.fence?`<span data-t="hqFence" style="position:absolute;left:${HQP.x-HQP.r}px;top:${64+HQP.y-HQP.r}px;width:${HQP.r*2}px;height:${HQP.r*2}px;border-radius:50%;background:rgba(242,107,58,.10);border:2px dashed #f26b3a;z-index:2"></span>`:'';
+ const pin=`<span class="hqpin" data-t="hqPin" style="left:${HQP.x-17}px;top:${64+HQP.y-44}px">N</span>`;
+ const legend=o.fence?'':`<div style="position:absolute;left:250px;top:84px;width:214px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:10px 12px;font-size:12px;z-index:4;display:grid;gap:8px" data-t="hqLegend"><span style="display:flex;gap:10px;align-items:center"><span class="hqpin" style="position:relative;width:22px;height:22px;font-size:11px;border-radius:6px">N</span>Northwind HQ</span><span style="display:flex;gap:10px;align-items:center"><span style="position:relative;width:22px;height:22px"><span class="pin star" style="left:11px;top:22px"></span></span>Preferred location</span><span style="display:flex;gap:10px;align-items:center"><span style="position:relative;width:22px;height:18px"><span class="pin" style="left:11px;top:9px"></span></span>Other location</span></div>`;
+ const cta=o.fence?`<div style="position:absolute;left:14px;width:452px;top:610px;background:#fff;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.2);padding:14px 16px;z-index:5;border-top:4px solid #f26b3a" data-t="hqMsg"><b style="font-size:14px">You're near Northwind HQ</b><div style="font-size:12.5px;color:#374151;margin:4px 0 10px">On Tuesdays to Thursdays, please work from HQ at 400 University Ave. Desks and rooms there are free to book.</div><span style="display:flex;gap:8px"><span class="btn" style="background:#0e5e52" data-t="hqBook">Book at HQ ↗</span><span class="btn ghost">Learn more</span></span></div>`:'';
+ const modal=o.handoff?`<div class="veil"></div><div class="modal" style="left:420px;top:230px;width:400px;padding:22px 24px" data-t="hqModal"><div style="display:flex;gap:12px;align-items:center">${NWL(40,10)}<b style="font-size:17px">Book at Northwind HQ</b></div><p style="font-size:13px;color:#374151;margin:12px 0 16px">Desks and rooms at Northwind offices are booked in Northwind Desk Booking, your company's own system. It opens in a new tab, signed in as you.</p><div style="display:flex;gap:8px;justify-content:flex-end"><span class="btn ghost">Cancel</span><span class="btn" style="background:#0e5e52" data-t="hqGo">Continue ↗</span></div></div>`:'';
+ return searchPage({pins:o.fence?HQPINS:PINS,over:fence+pin+legend+cta+modal})};
+
+/* ───── working together ───── */
+const shareScr=()=>{const av=(t,c)=>`<span class="av" style="width:30px;height:30px;font-size:10px;border:2px solid #fff;margin-left:-8px;background:${c||'#e6f1f8'}">${t}</span>`;
+ return `<div class="ui" style="width:1240px;height:100%;background:#f5f7fa;padding:24px 26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+ <div><div class="lbx">SOCIAL BANNER</div><div class="bcard" style="background:#fff;padding:0;overflow:hidden">${ph('meet',170)}<div style="padding:14px 16px"><b style="font-size:16px">Meeting Room for 8</b><div style="font-size:12px;color:#6b7280">Juniper Hall Workspace · 420 Hamilton Ave</div><div style="background:#eef4fa;border-radius:10px;padding:12px 14px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center" data-t="shBanner"><span style="padding-left:8px;display:flex">${av('AM')}${av('SO','#fde2e2')}${av('JK','#e8f3ef')}</span><span style="font-size:12.5px"><b>3 colleagues are working here on Thursday</b><br><span style="color:#6b7280">Alex, Sam and Jamie</span></span></div><span class="btn blue" style="display:block;margin-top:12px;padding:10px">Book It Now</span><div style="font-size:12px;color:#6b7280;margin-top:12px">★ 4.8 (126) · $45/hour</div></div></div></div>
+ <div><div class="lbx">SHARE A RESERVATION</div><div class="bcard" style="background:#fff" data-t="shPanel"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Share this reservation</b><span>×</span></div><div style="font-size:12.5px;color:#374151;margin:6px 0 12px">Meeting Room for 8 at Juniper Hall Workspace<br>Thu, Dec 10 · 10:00 AM - 12:00 PM</div><div class="lbl">Reservation link</div><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><div class="inp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#374151">https://liquidspace.com/…/7KQ2M9</div><span class="btn ghost" data-t="shCopy">Copy link</span></div><div class="lbl" style="margin-top:14px">Send with</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${['✉ Email','# Slack','▣ Teams'].map(x=>`<span class="btn ghost" style="padding:9px 6px">${x}</span>`).join('')}</div><div class="ok" style="margin-top:14px;background:#f2f8fc;border-color:#cfe1ee;color:#0f2a3d">Anyone in Northwind who opens the link sees the place, date and time, and can book to join you.</div></div>
+ <div class="bcard" style="background:#fff;margin-top:14px;font-size:12.5px"><div class="lbl">A COLLEAGUE OPENS THE LINK</div><div style="display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center"><span class="av" style="width:30px;height:30px;font-size:10px">PR</span><span><b>Priya Raman</b> is working at Juniper Hall Workspace on Thu, Dec 10</span></div><span class="btn blue" style="display:block;margin-top:10px">Join Priya</span></div></div>
+ <div><div class="lbx">EMAIL NOTIFICATION</div><div class="bcard" style="background:#fff;padding:0;overflow:hidden" data-t="shEmail"><div style="padding:12px 16px;border-bottom:1px solid #eef0f3;font-size:12px;color:#6b7280"><b style="color:#0f2a3d">You're booked: Juniper Hall Workspace, Thu Dec 10</b><br>LiquidSpace · to priya.raman@northwind.example</div><div style="padding:16px;font-size:12.5px"><div style="background:#28a745;color:#fff;border-radius:6px;padding:8px 12px;font-weight:700">✓ Reservation confirmed</div>${[['Space','Meeting Room for 8 (The Laurel Room)'],['When','Thu, Dec 10, 2026 · 10:00 AM - 12:00 PM'],['Where','420 Hamilton Ave, Palo Alto, CA 94301'],['Getting in','Check in at the front desk on the ground floor'],['Host','Maya Chen'],['Guests','Alex Morgan, Sam Ortiz'],['Paid by','Northwind Analytics']].map(r=>`<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;border-top:1px solid #eef0f3;padding:7px 0;margin-top:${r[0]==='Space'?10:0}px"><span style="color:#6b7280">${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><span class="btn blue">View reservation</span><span class="btn ghost">Share with your team</span></div></div></div></div></div>`};
+
+/* ───── dashboard extras ───── */
+const FAVS=[HOURLY[0],HOURLY[1],HOURLY[2],PREFDESK[1],MEETS[4]];
+const favPage=()=>portal('Dashboard',`<div class="pcard"><div style="display:flex;justify-content:space-between;align-items:center"><h4>Explore Locations</h4><span class="btn ghost" style="padding:5px 12px">View All</span></div><div class="tabs2" style="margin-bottom:12px"><span>Nearby</span><span>Recent</span><span class="on">Favorites</span></div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px" data-t="favGrid">${FAVS.map(s=>miniCard(s).replace('</div></div></div>',`</div><span class="btn ghost" style="display:block;margin-top:8px;padding:5px;font-size:11.5px">Book Again</span></div></div>`).replace('<div class="bdgs">','<span class="heart" style="color:#f26b3a">♥</span><div class="bdgs">')).join('')}</div></div>
+ <div class="pcard"><h4>Recent</h4>${PAST.slice(0,1).map((r,i)=>`<div class="rrow" style="grid-template-columns:100px 1fr 200px 120px"><div class="phw">${ph(r[0],54)}</div><div><b>${r[1]}</b><div style="color:#6b7280;font-size:11.5px">${r[2]}</div></div><span>${r[3]}<br>${r[4]}</span><span class="btn ghost" style="padding:6px" data-t="favAgain${i}">Book Again</span></div>`).join('')}</div>
+ <div class="pcard"><h4>Collections</h4><div class="grid3" style="margin-top:12px">${colTile('Palo Alto team days',6,['cowork','meet','desk','lounge'])}${colTile('Denver team office – options',5,['office','lounge','office','desk'],'shared by LiquidSpace')}${colTile('Bay Area preferred',12,['desk','cowork','meet','office'],'Northwind Analytics')}</div></div>`);
+const msgPage=()=>portal('Messages',`<div class="pcard" style="display:grid;grid-template-columns:320px 1fr;gap:0;padding:0;overflow:hidden;height:760px"><div style="border-right:1px solid #eef0f3"><div style="padding:14px 16px;font-weight:700;font-size:17px">Messages</div><div class="tabs2" style="padding:0 16px;margin-top:0"><span class="on">All</span><span>Hosts</span><span>System</span></div>${[['LS','LiquidSpace','Reservation confirmed: Juniper Hall Workspace',"Today",1],['N','Northwind Analytics','New: Team Connect and Work Modes are here','Yesterday'],['MC','Maya Chen (Host)','Happy to set up the screen for you.','Dec 6'],['LS','LiquidSpace','How was Lantern Room Collective? Leave a review','Nov 19'],['DO','Daniel Okafor (Host)','Tours run Mon to Fri, 10 AM to 4 PM.','Nov 12']].map(m=>`<div style="display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 16px;border-top:1px solid #eef0f3;font-size:12px;${m[4]?'background:#eef4fa':''}"><span class="av" style="${m[1]==='Northwind Analytics'?'background:#0e5e52;color:#fff':''}">${m[0]}</span><span><span style="display:flex;justify-content:space-between"><b>${m[1]}</b><span style="color:#6b7280">${m[3]}</span></span><span style="color:#374151">${m[2]}</span></span></div>`).join('')}</div>
+ <div style="padding:20px 26px;font-size:13px" data-t="msgBody"><div class="lbl">SYSTEM MESSAGE · TODAY</div><b style="font-size:18px">Reservation confirmed</b><div class="bcard" style="margin-top:14px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center"><div style="border-radius:8px;overflow:hidden">${ph('meet',90)}</div><div><b>Meeting Room for 8 at Juniper Hall Workspace</b><br>Thu, Dec 10, 2026 · 10:00 AM - 12:00 PM<br><span style="color:#6b7280">2 guests · Billed to Northwind Analytics</span></div></div><div style="display:flex;gap:8px;margin-top:14px"><span class="btn blue">View reservation</span><span class="btn ghost">Share</span><span class="btn ghost">Message Host</span></div></div></div>`);
+const setPage=()=>portal('Settings',`<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:14px 18px 0"><div class="pcard" style="margin:0"><h4>Account Information</h4><div class="lbl" style="margin-top:12px">Email</div><div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center"><div class="inp" style="color:#6b7280">priya.raman@northwind.example</div><span class="lk">Edit</span></div><div class="lbl" style="margin-top:10px">Password</div><div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center"><div class="inp">••••••••••••</div><span class="lk">Edit</span></div></div><div class="pcard" style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center"><span class="av" style="width:96px;height:96px;font-size:30px">PR</span><span><h4>Profile Image</h4><span style="display:flex;gap:8px;margin-top:10px"><span class="btn blue">Upload</span><span class="btn ghost">Delete</span></span></span></div></div>
+ <div class="pcard" data-t="setPersonal"><h4>Personal Information</h4><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 14px;margin-top:12px">${[['First name','Priya'],['Last name','Raman'],['Company','Northwind Analytics'],['Title','Senior Analyst'],['Phone number','+1 650 555 0142'],['Address','']].map(f=>`<div><div class="lbl">${f[0]}</div><div class="inp${f[1]?'':' ph0'}" style="background:#f5f7fa;border-color:#f5f7fa">${f[1]||f[0]}</div></div>`).join('')}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px 14px;margin-top:10px">${[['City','Palo Alto','setCity'],['State','California'],['Country','United States'],['Zip / Postal code','94301']].map(f=>`<div><div class="lbl">${f[0]}</div><div class="inp" style="background:#f5f7fa;border-color:${f[2]?'#005b94':'#f5f7fa'}" ${f[2]?`data-t="${f[2]}"`:''}>${f[1]}</div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:12px;color:#6b7280">Your city sets your Home Base: what you see first.</span><span class="btn blue">Save Changes</span></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 18px 0"><div class="pcard" style="margin:0" data-t="setPay"><h4>Payment Method</h4>${pm(1,'Northwind Analytics','Company account · managed by Northwind','')}${pm(0,'Visa ending 7781','Stored card · expires 08/29','')}<div style="text-align:center;border:1.5px dashed #9ca3af;border-radius:8px;padding:7px;margin-top:8px;font-size:12.5px;font-weight:600;color:#005b94">+ Add credit card</div></div>
+ <div class="pcard" style="margin:0"><h4>Security and notifications</h4>${[['Two-step verification','Authenticator app, text or email codes','Set up'],['Passkeys','Sign in with your fingerprint, face or device PIN','Add'],['Email preferences','Tutorials on, news and offers off','Edit']].map(r=>`<div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid #eef0f3;padding:9px 0;margin-top:6px;font-size:12.5px"><span><b>${r[0]}</b><br><span style="color:#6b7280">${r[1]}</span></span><span class="lk">${r[2]}</span></div>`).join('')}</div></div>`);
+
+/* ───── static screens ───── */
+const SCR={
+ nav:()=>`<div class="ui" style="width:560px;height:100%;display:grid;grid-template-columns:250px 1fr;background:#f5f7fa"><div style="background:#fff;border-right:1px solid #e5e7eb;padding:14px 10px"><div style="display:flex;align-items:center;gap:8px;font-weight:700;padding:0 4px 10px;border-bottom:1px solid #eef0f3"><span style="width:24px;height:24px;border-radius:6px;background:#0f2a3d;color:#fff;display:grid;place-items:center;font-size:12px">N</span>Northwind <span style="font-size:9.5px;color:#9ca3af">powered by LiquidSpace</span></div><div class="grp">WORKPLACE STRATEGIST ˅</div><div class="grp">WORKPLACE OPERATIONS ˅</div><div class="grp">TRANSACTION MANAGER ˅</div><div class="grp sel">MARKETPLACE ˄</div><div class="nv on" data-t="navSB">⌕ Search &amp; Browse <span style="float:right">↗</span></div></div><div style="background:#005b94;color:#fff;padding:26px 20px"><b style="font-size:24px">Marketplace</b><p style="font-size:13px;color:#e2eef8;margin:6px 0 16px">Book space on demand. Search and book workspace across the LiquidSpace marketplace.</p><div style="background:rgba(255,255,255,.12);border-radius:10px;padding:12px;font-size:12.5px">Search &amp; Browse opens LiquidSpace search in a new tab, signed in as you, starting near your office.</div></div></div>`,
+ cards:()=>`<div class="ui" style="width:820px;height:100%;background:#f5f7fa;padding:20px"><div class="bcard" style="background:#fff;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:12.5px;align-items:center"><span><span class="bdg" style="border:1px solid #e5e7eb">${ICON.bolt}</span> Instant book</span><span><span class="bdg" style="border:1px solid #e5e7eb">${ICON.shield} Health &amp; Safety</span></span><span><span class="bdg dk">New</span> Recently added</span><span><span class="bdg dk">Private</span> Only certain members see it</span><span style="color:#f5a623">★</span><span style="margin-left:-16px">Average rating</span><span style="display:inline-flex;gap:8px;align-items:center"><span style="position:relative;display:inline-block;width:24px;height:24px"><span class="pin star" style="left:12px;top:24px"></span></span>Preferred location</span><span style="display:inline-flex;gap:8px;align-items:center"><span style="position:relative;display:inline-block;width:18px;height:18px"><span class="pin" style="left:9px;top:9px"></span></span>Other location</span></div><div class="grid3" style="margin-top:16px">${card(HOURLY[0],0)}${card(MONTHLY[2],1)}${card(HOURLY[2],2)}</div></div>`,
+ filters:()=>searchPage({fopen:1,f:{pref:1,st:'meet',cap:6,am:['Video Conference','TV/Monitor']}}),
+ types:()=>`<div class="ui" style="width:820px;height:100%;background:#f5f7fa;padding:20px"><div class="grid3" style="gap:14px">${[['meet','Meeting room','Meeting Room for 8','$45/hour','Meeting Space'],['desk','Desk or day pass','Open Desk for 1','$14+/hour · $35/day-pass','Desk'],['office','Day office','Private Office for 4','$95+/hour','Office'],['event','Event space','Event Space for 60','$220/hour','Event Space'],['cowork','Monthly desk','1 Dedicated Desk','$420/mo','Desk · Monthly'],['lounge','Monthly office','Team Office for 10','$7,400/mo','Office · Monthly']].map(t=>`<div class="sc">${ph(t[0],120)}<div class="sb"><div style="display:flex;justify-content:space-between;align-items:center"><b>${t[1]}</b><span style="font-size:10.5px;background:#eef4fa;color:#005b94;border-radius:4px;padding:2px 6px;font-weight:700">${t[4]}</span></div><div class="t2">${t[2]}</div><div class="ad" style="margin-top:4px">${t[3]}</div></div></div>`).join('')}</div></div>`,
+ monthly:monthlyPage,
+ company:()=>`<div class="ui" style="width:820px;height:100%;background:#f5f7fa;padding:20px;display:grid;grid-template-columns:340px 1fr;gap:18px"><div class="map" style="border-radius:12px;height:560px"><div style="position:absolute;left:-90px;top:-170px">${MAPSVG}${pinsHTML({prefOnly:1})}</div><div style="position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:8px;padding:10px 12px;font-size:12px;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.15)"><b>Star pins</b>: preferred by Northwind Analytics</div></div>
+ <div><div class="bcard" style="background:#fff"><b>Booking Options</b><div style="margin-top:10px;display:grid;gap:8px"><span class="opt"><span class="cbx"></span>Instant book only</span><span class="opt"><span class="cbx on"></span>Preferred by Northwind Analytics - Employees</span></div></div>
+ <div class="bcard" style="background:#fff;margin-top:14px"><b>Payment Method</b>${pm(1,'Northwind Analytics','Company billing · Northwind Analytics - Employees','')}${pm(0,'Personal Visa ending 7781','Your own card','')}<div class="ok">✓ Within Northwind Analytics policy for meeting rooms (up to $75/hour).</div></div>
+ <div class="bcard" style="background:#fff;margin-top:14px;font-size:12.5px"><b>Your member group: Northwind Analytics - Employees</b>${[['Preferred locations','12 venues in the Bay Area'],['Company billing','Meeting rooms, desks, day offices'],['Policy','Up to $75/hour; event space needs approval']].map(r=>`<div style="display:flex;justify-content:space-between;border-top:1px solid #eef0f3;padding:7px 0;margin-top:6px"><span style="color:#6b7280">${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div></div></div>`,
+ review:reviewScr,
+ share:shareScr,
+ flow:()=>{const box=(c,h,l,dt)=>`<div style="background:#fff;border:1px solid #e5e7eb;border-top:4px solid ${c};border-radius:12px;padding:14px 16px" ${dt?`data-t="${dt}"`:''}><b style="font-size:15px">${h}</b><div style="font-size:12.5px;color:#374151;margin-top:6px">${l}</div></div>`,ar='<div style="display:grid;place-items:center;font-size:28px;color:#9ca3af">→</div>';
+  return `<div class="ui" style="width:1240px;height:100%;background:#f5f7fa;padding:26px 30px"><div style="font-size:11px;font-weight:700;letter-spacing:.05em;color:#6b7280;margin-bottom:8px">EVERYDAY BOOKING</div><div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px">${box('#f26b3a','Marketplace','Employees search, book, check in and review. Searches and reviews are recorded.')}${ar}${box('#005b94','Reservation','Charged to company billing and checked against the member group policy.')}${ar}${box('#2e9d4a','Workplace Manager','Admins see reservations, spend, searches and reviews, and manage members, groups and preferred locations.')}</div>
+  <div style="font-size:11px;font-weight:700;letter-spacing:.05em;color:#6b7280;margin:28px 0 8px">DEDICATED AND MONTHLY SPACE</div><div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:6px">${box('#6d5bd0','Team need','A team needs an office for months, or a whole market needs a plan.')}${ar}${box('#0f2a3d','Transaction Manager','A requirement: LiquidSpace builds a collection, tours and negotiates.')}${ar}${box('#f26b3a','Back on the Marketplace','Shared collections and Private listings your team can view and book.')}</div></div>`}
+};
+const SEARCH_G={'Location':()=>searchPage({over:locDD(),loc:'Palo Al'}),'Hourly or Monthly':()=>searchPage({over:methodDD()}),'Date and time':()=>searchPage({over:dateDD({day:10,start:'Starts at 10:00 AM',dur:'2 hours'})}),'Monthly results':()=>searchPage({mode:'Monthly'})};
+const LIST_G={'Overview':()=>listingPage(),'Availability':()=>listingPage({part:'avail'}),'Venue and reviews':()=>listingPage({part:'venue'})};
+const GUESTS=['alex.morgan@northwind.example','sam.ortiz@northwind.example'];
+const BOOK_G={'Details':()=>bookPage('details'),'Payment: company':()=>bookPage('payment'),'Payment: own card':()=>bookPage('payment',{pay:'personal'}),'Guests':()=>bookPage('guests',{list:GUESTS}),'Booked':()=>bookPage('done')};
+const RES_G={'Reservations':()=>resPage(),'Row menu':()=>resPage({menu:0}),'Reservation details':()=>resPage({detail:1})};
+const DASH_G={'Dashboard':dashPage,'Favorites and Book Again':favPage,'Messages':msgPage,'Settings':setPage,'Collections':colPage};
+const ONB_G={'Invitation email':obEmail,'Create account':obAccount,'Home Base':obHome,'Welcome page':obWelcome};
+const HQ_G={'HQ and preferred pins':()=>hqPage(),'Geofence message':()=>hqPage({fence:1}),'Book at HQ':()=>hqPage({fence:1,handoff:1})};
+const TC_G={'Map and feed':()=>teamPage(),'Activity filter':()=>teamPage({dd:1}),'Following':()=>teamPage({view:'Following'}),'Find and follow':()=>teamPage({people:1}),'My Activity and Book Again':()=>teamPage({view:'My Activity'})};
+const WM_G={'1. Pick a mode':()=>teamPage(),'2. People, day and place':()=>teamPage({wm:'form',ppl:[0,1],date:'12/10/2026'}),'3. Suggested spaces':()=>teamPage({wm:'suggest',ppl:[0,1],date:'12/10/2026'}),'Focus suggestions':()=>teamPage({wm:'suggest',mode:'Focus'}),'4. Book':()=>tcBook('guests',{list:GUESTS})};
+
+/* ───── stage scaling ───── */
+const fit=(st)=>{const W=+st.dataset.w,H=+st.dataset.h,s=st.clientWidth/W;st.style.height=(H*s)+'px';const c=st.querySelector('.scr');if(c){c.style.width=W+'px';c.style.height=H+'px';c.style.transform=`scale(${s})`}st._s=s};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const mount=(st,html)=>{let c=st.querySelector('.scr');if(!c){c=document.createElement('div');c.className='scr';st.prepend(c)}c.innerHTML=html;fit(st)};
+document.querySelectorAll('.stage[data-scr]').forEach(st=>{mount(st,SCR[st.dataset.scr]());ro.observe(st)});
+const posOf=(st,t)=>{const el=st.querySelector(`[data-t="${t}"]`);if(!el)return null;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:(r.left-sr.left+r.width/2)/st._s,y:(r.top-sr.top+r.height/2)/st._s}};
+
+/* ───── hero tour ───── */
+const hero=document.getElementById('heroStage');
+mount(hero,searchPage());ro.observe(hero);
+const TOUR=[['loc','Location','Type a city, neighborhood or address, then pick a suggestion.'],['method','Hourly or Monthly','Hourly for rooms, desks, day offices and events. Monthly for space you keep.'],['when','Date and time','Pick the day, a start time and how long you need.'],['filters','Filters','Space type, price, capacity, amenities, and your company\'s preferred locations.'],['saveSearch','Save Search','Keep a search you run often.'],['pin1','Preferred locations','Star pins are venues your company prefers.'],['ib0','Instant book','The lightning bolt means the booking is confirmed straight away.'],['price0','Price and rating','What it costs, and how people who booked it rated it.'],['heart1','Favorite','Save a space to your favorites.'],['user','Your account','Dashboard, Messages, Reservations, Settings and Help.']];
+const tt=document.getElementById('tourTxt');
+const placeHots=()=>{hero.querySelectorAll('.hot').forEach(h=>h.remove());TOUR.forEach((t,i)=>{const p=posOf(hero,t[0]);if(!p)return;const b=document.createElement('button');b.type='button';b.className='hot';b.textContent=i+1;b.setAttribute('aria-label',`${i+1}: ${t[1]}`);b.setAttribute('aria-pressed','false');b.style.left=(p.x*hero._s)+'px';b.style.top=(p.y*hero._s)+'px';b.addEventListener('click',()=>{hero.querySelectorAll('.hot').forEach(h=>h.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');tt.innerHTML=`<span class="n">${i+1}</span><b></b><span></span>`;tt.querySelector('b').textContent=t[1];tt.querySelectorAll('span')[1].textContent=t[2]});hero.appendChild(b)})};
+const heroRO=new ResizeObserver(()=>{fit(hero);placeHots()});heroRO.observe(hero);
+
+/* ───── tab galleries ───── */
+const gallery=(btnBox,stage,map,start)=>{const box=document.getElementById(btnBox),st=document.getElementById(stage);box.innerHTML=Object.keys(map).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');const show=k=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));mount(st,map[k]())};box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(start);ro.observe(st)};
+gallery('searchTabs','searchStage',SEARCH_G,'Date and time');
+gallery('listTabs','listingStage',LIST_G,'Overview');
+gallery('bookTabs','bookStage',BOOK_G,'Details');
+gallery('resTabs','resStage',RES_G,'Reservations');
+gallery('dashTabs','dashStage',DASH_G,'Dashboard');
+gallery('onbTabs','onbStage',ONB_G,'Invitation email');
+gallery('hqTabs','hqStage',HQ_G,'Geofence message');
+gallery('tcTabs','tcStage',TC_G,'Map and feed');
+gallery('wmTabs','wmodeStage',WM_G,'2. People, day and place');
+
+/* ───── walkthrough player ───── */
+const WHEN='Thu, Dec 10, 10 AM for 2 hours';
+const NOTE='Client workshop, 6 people. Please set up the screen.';
+const REVIEW='Quiet room, great screen, easy check-in at the front desk.';
+const DEMOS={
+ 'Book a meeting room':[
+  {s:()=>searchPage(),at:'when',c:'Choose when: open the date and time picker.'},
+  {s:()=>searchPage({over:dateDD()}),at:'cal10',c:'Pick a day.'},
+  {s:()=>searchPage({over:dateDD({day:10})}),at:'startSel',c:'Set a start time and how long you need.'},
+  {s:()=>searchPage({over:dateDD({day:10,start:'Starts at 10:00 AM',dur:'2 hours'})}),at:'filters',c:'Then open Filters.'},
+  {s:()=>searchPage({when:WHEN,fopen:1}),at:'st-meet',c:'Choose Meeting Space.'},
+  {s:()=>searchPage({when:WHEN,fopen:1,f:{st:'meet',cap:5}}),at:'capPlus',c:'Set how many people are coming.'},
+  {s:()=>searchPage({when:WHEN,fopen:1,f:{st:'meet',cap:6}}),at:'fApply',c:'Choose Apply.'},
+  {s:()=>searchPage({when:WHEN,rows:MEETS,count:'38'}),at:'card0',c:'Open a room that fits.'},
+  {s:()=>listingPage(),at:'bookNow',c:'Check the details, then choose Book It Now.'},
+  {s:()=>bookPage('details',{notes:' '}),at:'bkNotes',c:'Check the date and time, and add a note for the host.',type:['bkNotes',NOTE]},
+  {s:()=>bookPage('details',{notes:NOTE}),at:'bkContinue',c:'Choose Continue.'},
+  {s:()=>bookPage('payment'),at:'pmCo',c:'Company billing is selected, and the booking is within policy.',noClick:1},
+  {s:()=>bookPage('payment'),at:'bkPay',c:'Choose Complete payment.'},
+  {s:()=>bookPage('guests',{g:' '}),at:'gEmail',c:'Invite your guests.',type:['gEmail',GUESTS[0]]},
+  {s:()=>bookPage('guests',{list:GUESTS}),at:'gDone',c:'Choose Done.'},
+  {s:()=>bookPage('done'),at:'doneRes',c:'Booked. It\'s in your Reservations.',noClick:1}],
+ 'Find a preferred desk':[
+  {s:()=>searchPage(),at:'filters',c:'Open Filters.'},
+  {s:()=>searchPage({fopen:1}),at:'fPref',c:'Tick Preferred by Northwind Analytics - Employees.'},
+  {s:()=>searchPage({fopen:1,f:{pref:1}}),at:'st-desk',c:'Choose Desk.'},
+  {s:()=>searchPage({fopen:1,f:{pref:1,st:'desk'}}),at:'fApply',c:'Choose Apply.'},
+  {s:()=>searchPage({rows:PREFDESK,count:'12',prefOnly:1}),at:'pin1',c:'Only your company\'s preferred locations remain: the star pins.',noClick:1},
+  {s:()=>searchPage({rows:PREFDESK,count:'12',prefOnly:1,hl:0,sel:1}),at:'card0',c:'Open one to check availability and book.'}],
+ 'Request a monthly office':[
+  {s:()=>searchPage(),at:'method',c:'Open the Hourly menu.'},
+  {s:()=>searchPage({over:methodDD()}),at:'optMonthly',c:'Choose Monthly.'},
+  {s:()=>searchPage({mode:'Monthly'}),at:'price0',c:'Prices are now per month.',noClick:1},
+  {s:()=>searchPage({mode:'Monthly'}),at:'card0',c:'Open an office.'},
+  {s:()=>monthlyPage(),at:'offices',c:'Check the minimum term and set how many offices.',noClick:1},
+  {s:()=>monthlyPage(),at:'tour',c:'Schedule a Tour to visit first. It\'s free.',noClick:1},
+  {s:()=>monthlyPage(),at:'reqBook',c:'Ready? Request to Book. The host replies in Messages.'}],
+ 'Change or cancel':[
+  {s:()=>searchPage(),at:'user',c:'Open your account menu.'},
+  {s:()=>searchPage({over:userMenu()}),at:'umRes',c:'Choose Reservations.'},
+  {s:()=>resPage(),at:'rmenu0',c:'Open the menu on an upcoming reservation.'},
+  {s:()=>resPage({menu:0}),at:'mView',c:'Choose View Details.'},
+  {s:()=>resPage({detail:1}),at:'entry',c:'Host, time, address, entry instructions and amenities.',noClick:1},
+  {s:()=>resPage({menu:0}),at:'mChange',c:'Need a different time? Choose Change.',noClick:1},
+  {s:()=>resPage({menu:0}),at:'mCancel',c:'Can\'t go? Choose Cancel. Refunds follow the cancellation policy.',noClick:1}],
+ 'Plan a day with your team':[
+  {s:()=>obWelcome(),at:'pn-TeamConnect',c:'Open Team Connect from the left menu.'},
+  {s:()=>teamPage(),at:'tcCard',c:'See where colleagues are working, and when.',noClick:1},
+  {s:()=>teamPage(),at:'wmCollaborate',c:'Under Plan an activity, choose Collaborate.'},
+  {s:()=>teamPage({wm:'form',q:' '}),at:'wmPeople',c:'Find people to work with: type a name.',type:['wmPeople','Alex']},
+  {s:()=>teamPage({wm:'form',q:'Alex',sugg:1}),at:'wmSugg0',c:'Pick them from the list.'},
+  {s:()=>teamPage({wm:'form',ppl:[0,1]}),at:'wmDate',c:'Add anyone else, then choose the day.'},
+  {s:()=>teamPage({wm:'form',ppl:[0,1],date:'12/10/2026'}),at:'wmNext',c:'Check the city, then choose Next.'},
+  {s:()=>teamPage({wm:'suggest',ppl:[0,1],date:'12/10/2026'}),at:'wmWork0',c:'Meeting rooms are suggested for collaborating. Choose Work Here.'},
+  {s:()=>tcBook('details'),at:'bkContinue',c:'The day carries over. Set the times, then Continue.'},
+  {s:()=>tcBook('payment'),at:'bkPay',c:'Company billing is selected. Choose Complete payment.'},
+  {s:()=>tcBook('guests',{list:GUESTS}),at:'gDone',c:'Your colleagues are already on the guest list. Choose Done.'},
+  {s:()=>tcBook('done'),at:'doneRes',c:'Booked. Alex and Sam get the details by email.',noClick:1}],
+ 'Leave a review':[
+  {s:()=>resPage(),at:'fbYes',c:'After a booking, say whether you attended.'},
+  {s:()=>resPage({fb:'rate'}),at:'star5',c:'Give it a rating.'},
+  {s:()=>resPage({fb:'rate',stars:5,text:' '}),at:'fbText',c:'Say what worked.',type:['fbText',REVIEW]},
+  {s:()=>resPage({fb:'rate',stars:5,text:REVIEW}),at:'fbSubmit',c:'Choose Submit.'},
+  {s:()=>resPage({fb:'done'}),at:'fbCard',c:'Posted: on the listing, in colleagues\' activity, and for your admins.',noClick:1}]
+};
+const dst=document.getElementById('demoStage'),cap=document.getElementById('demoCap'),prog=document.getElementById('demoProg'),dots=document.getElementById('demoDots'),playB=document.getElementById('demoPlay');
+const cur=document.createElement('div');cur.className='cursor';cur.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.8L4 20z" fill="#fff" stroke="#0f2a3d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+dst.appendChild(cur);ro.observe(dst);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let demo=Object.keys(DEMOS)[0],i=0,playing=false,timer=null,run=0;
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,reduce?Math.min(ms,300):ms)});
+const moveTo=(t)=>{const p=posOf(dst,t);if(!p)return null;cur.style.transform=`translate(${p.x*dst._s-4}px,${p.y*dst._s-3}px)`;return p};
+const ripple=p=>{const r=document.createElement('span');r.className='ripple';r.style.left=p.x*dst._s+'px';r.style.top=p.y*dst._s+'px';dst.appendChild(r);setTimeout(()=>r.remove(),650)};
+const steps=()=>DEMOS[demo];
+const paint=()=>{const S=steps()[i];mount(dst,S.s());cap.textContent=`${i+1}/${steps().length} · ${S.c}`;prog.style.width=((i+1)/steps().length*100)+'%';dots.innerHTML=steps().map((_,k)=>`<b class="${k<=i?'on':''}"></b>`).join('');return S};
+const typeIn=async(t,txt,my)=>{const el=dst.querySelector(`[data-t="${t}"]`);if(!el)return;el.classList.remove('ph0');el.classList.add('focus');for(let k=1;k<=txt.length;k++){if(my!==run)return;el.textContent=txt.slice(0,k);await sleep(35)}};
+const playStep=async(my)=>{const S=paint();await sleep(350);if(my!==run)return;const p=moveTo(S.at);await sleep(800);if(my!==run)return;if(S.type){await typeIn(S.type[0],S.type[1],my);if(my!==run)return;await sleep(300)}if(p&&!S.noClick)ripple(p);await sleep(S.noClick?1800:900)};
+const play=async()=>{const my=++run;playing=true;playB.textContent='Pause';while(playing&&my===run){await playStep(my);if(my!==run)return;if(i<steps().length-1)i++;else{playing=false;playB.textContent='Replay';return}}};
+const stop=()=>{run++;playing=false;clearTimeout(timer);playB.textContent='Play'};
+const still=()=>{const S=paint();setTimeout(()=>moveTo(S.at),30)};
+playB.addEventListener('click',()=>{if(playing){stop();return}if(playB.textContent==='Replay')i=0;play()});
+document.getElementById('demoNext').addEventListener('click',()=>{stop();i=Math.min(i+1,steps().length-1);still()});
+document.getElementById('demoPrev').addEventListener('click',()=>{stop();i=Math.max(i-1,0);still()});
+const dt=document.getElementById('demoTabs');
+dt.innerHTML=Object.keys(DEMOS).map(k=>`<button type="button" aria-pressed="${k===demo}">${k}</button>`).join('');
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();demo=b.textContent;i=0;dt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));still()});
+document.addEventListener('keydown',e=>{if(!dst.closest('.player').contains(document.activeElement))return;if(e.key==='ArrowRight')document.getElementById('demoNext').click();if(e.key==='ArrowLeft')document.getElementById('demoPrev').click()});
+still();
+}
+</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/ls-brand.js"></script>
+</body>
+</html>
