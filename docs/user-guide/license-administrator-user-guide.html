@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>License Administrator User Guide</title>
+<meta name="claude:search" content="A user guide for LiquidSpace License Administrator. It explains the License Tracker, license details, rate vs market, payments tracking, funding sources and tasks, with recreated product screens, a clickable tour and animated walkthroughs. Also known as a help center, product manual or how-to guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--deep:light-dark(#004a7c,#06263f);--acc:light-dark(#005b94,#6cb4e8);--ok:#2e9d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#004a7c,#005b94 55%,#0a6fae);color:#fff}
+.hero p{color:#dbeaf6;font-size:17px}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:#dbeaf6}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:#bcd6ea}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.split.wide{grid-template-columns:minmax(0,1fr)}
+.split.wide>.txt{columns:2 24em;column-gap:clamp(24px,4vw,56px)}
+.split.wide>.txt>h2{column-span:all}
+.split.wide>.txt>*{break-inside:avoid}
+.split.wide>.txt h3{break-after:avoid}
+.split.wide.flip>.txt{order:0}
+.split.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
+.split.flip>.txt{order:2}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--panel)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 14px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.sec:nth-of-type(even) .chip{background:var(--bg)}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--soft);margin:14px 0}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 1px 2px rgba(15,42,61,.08),0 12px 32px rgba(15,42,61,.12)}
+.hero .stage{box-shadow:0 18px 50px rgba(0,20,40,.35)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pbtn{height:40px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.pbtn:focus-visible,.hot:focus-visible,nav.toc a:focus-visible,.tabsel button:focus-visible{outline:3px solid #6cb4e8;outline-offset:2px}
+.pbtn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.cap{flex:1 1 220px;font-size:15px;font-weight:600}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:4px;width:0;background:var(--acc);transition:width .3s}
+.dots{display:flex;gap:4px}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--acc)}
+.tabsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabsel button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.tabsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:#f59e0b;color:#0f2a3d;font:700 14px "DM Sans",sans-serif;cursor:pointer;z-index:5;box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+.hot[aria-pressed=true]{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45)}
+.tourtxt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;min-height:76px}
+.tourtxt b{font-size:17px}
+.tourtxt .n{width:30px;height:30px;border-radius:50%;background:#f59e0b;color:#0f2a3d;display:grid;place-items:center;font-weight:700;grid-row:span 2}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;transition:transform .7s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #f59e0b;z-index:49;pointer-events:none;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{margin-top:8px;color:var(--soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.gloss div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gloss b{display:block}
+.gloss span{color:var(--soft);font-size:15px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}.ripple{animation:none;display:none}}
+@media(max-width:860px){.hero .lead,.split,.split.flip{grid-template-columns:minmax(0,1fr)}.split.flip>.txt{order:0}.hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}.hot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}}
+/* ── Product replica: always light, values taken from production ── */
+.ui{font-family:"DM Sans",sans-serif;color:#0f2a3d;background:#f5f7fa;color-scheme:light;font-size:14px;line-height:1.4}
+.ui *{box-sizing:border-box}
+.ui .top{height:64px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.ui .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;color:#0f2a3d;letter-spacing:-.02em}
+.ui .logo i{width:30px;height:30px;border-radius:8px;background:#0f2a3d;display:inline-block;position:relative}
+.ui .logo i::after{content:"N";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.ui .pw{font-size:11px;color:#9ca3af;font-weight:600;border-left:1px solid #e5e7eb;padding-left:12px}
+.ui .icons{display:flex;gap:16px;align-items:center;color:#0f2a3d}
+.ui .usr{width:60px;height:34px;border:2px solid #0f2a3d;border-radius:999px}
+.ui .body{display:grid;grid-template-columns:180px minmax(0,1fr)}
+.ui .side{background:#fff;border-right:1px solid #e5e7eb;padding:12px 10px;min-height:760px}
+.ui .grp{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#374151;padding:10px 4px 6px}
+.ui .grp.sel{color:#005b94}
+.ui .nav{font-size:12.5px;padding:8px 10px;border-radius:8px;color:#374151;margin:2px 0}
+.ui .nav.on{background:#005b94;color:#fff;font-weight:600}
+.ui .main{position:relative}
+.ui .head{background:#005b94;color:#fff;padding:26px 24px 96px}
+.ui .head h4{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.ui .head p{margin:4px 0 0;font-size:14px;color:#e2eef8}
+.ui .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:-78px 24px 0;position:relative}
+.ui .kpi{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:grid;grid-template-columns:40px 1fr;gap:4px 12px}
+.ui .kpi .ic{width:38px;height:38px;border-radius:9px;grid-row:span 3}
+.ui .kpi small{font-size:10.5px;color:#6b7280;letter-spacing:.03em}
+.ui .kpi b{font-size:22px}
+.ui .kpi em{font-style:normal;font-size:10.5px;color:#6b7280;grid-column:1/-1}
+.ui .card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin:20px 24px 24px;padding:20px}
+.ui .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.ui .dd{border:1.5px solid #0f2a3d;border-radius:4px;padding:5px 10px;font-size:12px;display:inline-flex;gap:14px;margin-right:6px}
+.ui .btn{background:#005b94;color:#fff;border-radius:6px;padding:9px 14px;font-weight:600;font-size:13px;display:inline-block;white-space:nowrap}
+.ui .btn.ghost{background:#fff;color:#0f2a3d;border:1px solid #d1d5db}
+.ui table{width:100%;border-collapse:collapse;font-size:13px}
+.ui th{text-align:left;font-size:10.5px;letter-spacing:.04em;color:#374151;background:#f3f4f6;padding:10px 12px;font-weight:700}
+.ui td{padding:11px 12px;border-top:1px solid #eef0f3;white-space:nowrap}
+.ui .pill{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:600}
+.ui .col{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f0fe;color:#1d4ed8;font-size:12px;font-weight:600;border:1px solid #d5e3fb}
+.ui .mk{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid #d1d5db;font-size:12px;font-weight:600}
+.ui .dots3{color:#9ca3af;font-weight:700;letter-spacing:1px}
+.ui .pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#6b7280}
+.ui .veil{position:absolute;inset:0;background:rgba(15,42,61,.45);z-index:8}
+.ui .modal{position:absolute;z-index:9;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(15,42,61,.3);overflow:hidden}
+.ui .mh{background:#005b94;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+.ui .mh.white{background:#fff;color:#0f2a3d}
+.ui .mb{padding:16px 20px}
+.ui .lbl{font-size:12.5px;font-weight:600;margin:10px 0 5px}
+.ui .inp{border:1px solid #d1d5db;border-radius:8px;padding:8px 10px;min-height:36px;font-size:13px;background:#fff}
+.ui .inp.ph{color:#9ca3af}
+.ui .inp.focus{border-color:#005b94;box-shadow:0 0 0 3px rgba(0,91,148,.15)}
+.ui .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ui .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ui .st{font-size:11px;font-weight:700;letter-spacing:.05em;color:#005b94;border-bottom:1px solid #e5e7eb;padding-bottom:5px;margin:14px 0 4px}
+.ui .wt{display:flex;gap:6px;flex-wrap:wrap}
+.ui .wt span{border:1px solid #d1d5db;border-radius:999px;padding:5px 11px;font-size:12px}
+.ui .wt span.on{border-color:#005b94;background:#eaf3fb;color:#005b94;font-weight:600}
+.ui .mf{white-space:nowrap;display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e5e7eb;background:#f9fafb;align-items:center}
+.ui .tabs{display:flex;gap:26px;padding:0 20px;border-bottom:1px solid #e5e7eb;font-size:14px}
+.ui .tabs span{padding:12px 0 10px;color:#6b7280}
+.ui .tabs span.on{color:#005b94;font-weight:600;border-bottom:2px solid #005b94}
+.ui .hov{position:absolute;z-index:7;width:240px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:12.5px}
+.ui .menu{position:absolute;z-index:7;width:170px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:5px;font-size:12.5px}
+.ui .menu div{padding:6px 8px;border-radius:5px}
+.ui .menu div.on{background:#eef4fa}
+.ui .menu hr{border:0;border-top:1px solid #e5e7eb;margin:4px 0}
+.ui .task{border:1px solid #e5e7eb;border-radius:10px;padding:11px 12px;display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;margin-bottom:8px}
+.ui .cb{width:18px;height:18px;border:1.5px solid #d1d5db;border-radius:4px;margin-top:2px}
+.ui .cb.on{background:#2e9d4a;border-color:#2e9d4a;position:relative}
+.ui .cb.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui .sp{display:flex;justify-content:space-between;position:relative;margin:14px 6px 6px}
+.ui .sp::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:2px;background:#e5e7eb}
+.ui .sp .done-line{position:absolute;left:18px;top:17px;height:2px;background:#2e9d4a}
+.ui .node{position:relative;z-index:1;text-align:center;font-size:11.5px;width:70px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ui .node i{width:36px;height:36px;border-radius:50%;border:2px solid #d1d5db;background:#fff;display:block}
+.ui .node.d i{background:#2e9d4a;border-color:#2e9d4a}
+.ui .node.c i{border:6px solid #0b4f7f}
+.ui .mem{border:1px solid #e5e7eb;border-radius:10px;padding:12px;display:grid;grid-template-columns:34px 1fr;gap:10px;margin-bottom:8px}
+.ui .av{width:32px;height:32px;border-radius:50%;background:#e6f1f8;display:grid;place-items:center;font-weight:700;color:#005b94;font-size:12px}
+.ui .av.ag{background:#e6f4ec;color:#0f7b4f;border-radius:8px}
+.ui .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;color:#fff;margin-left:6px}
+.ui .ev{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6}
+.ui .evi{width:30px;height:30px;border-radius:50%;background:#1d4ed8}
+.ui .drop{border:2px dashed #d1d5db;border-radius:12px;padding:30px;text-align:center}
+/* ── License Administrator additions ── */
+.ui .kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-78px 24px 0;position:relative}
+.ui .lc{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);min-height:200px}
+.ui .lc .t{display:grid;grid-template-columns:38px 1fr;gap:0 12px;align-items:center;margin-bottom:14px}
+.ui .lc .t i{width:36px;height:36px;border-radius:9px;grid-row:span 2;display:grid;place-items:center;font-style:normal;font-weight:700}
+.ui .lc .t b{font-size:14px}
+.ui .lc .t small{font-size:11px;color:#6b7280}
+.ui .sbar{display:flex;justify-content:space-between;font-size:12.5px;margin-top:10px}
+.ui .sbar+.trk{height:4px;background:#eef0f3;border-radius:4px;margin-top:5px}
+.ui .trk i{display:block;height:4px;border-radius:4px;background:#7cc0f0}
+.ui .mini{background:#f5f7fa;border-radius:8px;padding:9px 12px;display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px}
+.ui .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ui .tile{border:1px solid #e5e7eb;border-radius:10px;text-align:center;padding:16px 4px}
+.ui .tile b{display:block;font-size:34px;line-height:1.1}
+.ui .tile span{font-size:12px;font-weight:600}
+.ui td.wr{white-space:normal}
+.ui .inp.lock{background:#e9ecef;color:#374151}
+.ui .sel::after{content:" ⇕";float:right;color:#6b7280}
+.ui .stars{color:#f59e0b;letter-spacing:1px}
+.ui .stars s{color:#d1d5db;text-decoration:none}
+.ui .ptop{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.ui .box{border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;margin-top:12px}
+.ui .cap2{font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#6b7280}
+.ui .sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ui .sum3 div{background:#f8f9fa;border-radius:8px;padding:12px 14px}
+.ui .doc{border:1px solid #e5e7eb;border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.ui .note2{background:#f8f9fa;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:12.5px}
+.ui .okbox{background:#ecfdf3;border:1px solid #b7ebc9;border-radius:10px;padding:12px 14px;font-size:12.5px;margin-top:12px}
+.ui .lkic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700}
+.ui .pie{width:38px;height:38px;border-radius:50%}
+.pay-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.pay-flow div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.pay-flow b{display:block;font-size:15px;margin-bottom:2px}
+.scope{border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--bg)}
+dl.defs.stack{grid-template-columns:minmax(0,1fr);gap:2px}
+dl.defs.stack dd{margin-bottom:10px}
+@media(max-width:860px){.pay-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h1>License Administrator User Guide</h1>
+        <p>Keep every workspace license in one place: what you pay, when terms end, how each rate compares with the market, every payment due, and the tasks that keep renewals on time.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Licenses</b><span>Every agreement, with its terms and files</span></div>
+        <div class="fact"><b>Payments</b><span>Every obligation, due or paid</span></div>
+        <div class="fact"><b>Tasks</b><span>Renewals and reviews on time</span></div>
+      </div>
+    </div>
+    <div class="stage" id="heroStage" data-w="1240" data-h="860"></div>
+    <div class="tourtxt" id="tourTxt" aria-live="polite"><span class="n">?</span><b>Take the tour</b><span>Select a numbered marker on the screen to see what that part of the License Tracker does.</span></div>
+    <p class="note" style="margin-top:10px">Screens in this guide are recreated from the product and show sample data for a fictional company, Northwind Analytics. Operators and amounts are made up.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#start">Getting started</a><a href="#tracker">License Tracker</a><a href="#types">Kinds of license</a><a href="#add">Add licenses</a><a href="#details">License details</a><a href="#market">Rate vs market</a><a href="#payments">Payments</a><a href="#tasks">Tasks</a><a href="#collection">Create a collection</a><a href="#watch">Watch</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band sec" id="start"><div class="wrap split">
+  <div class="txt">
+    <h2>Getting started</h2>
+    <p>License Administrator lives inside your company's LiquidSpace workplace management area.</p>
+    <ol class="steps">
+      <li>Sign in to LiquidSpace and open your company's workplace management area.</li>
+      <li>In the left menu, open <b>Workplace Operations</b>, then <b>License Administrator</b>.</li>
+      <li>Choose a page: <b>License Tracker</b>, <b>Payments</b>, <b>Funding Sources</b> or <b>Tasks</b>.</li>
+    </ol>
+    <dl class="defs">
+      <dt>License Tracker</dt><dd>Every license, with spend, status and terms.</dd>
+      <dt>Payments</dt><dd>Every payment obligation, due or paid.</dd>
+      <dt>Funding Sources</dt><dd>The cards and bank accounts licenses are paid from.</dd>
+      <dt>Tasks</dt><dd>Renewals, reviews and follow-ups, with who owns them.</dd>
+    </dl>
+    <div class="tip">Can't see License Administrator in the menu? Ask your LiquidSpace administrator to turn it on for your account.</div>
+  </div>
+  <div class="stage" data-scr="nav" data-w="520" data-h="420"></div>
+</div></section>
+
+<section class="band sec" id="tracker"><div class="wrap split wide">
+  <div class="txt">
+    <h2>The License Tracker</h2>
+    <p>Your home base for every workspace license. Three cards at the top sum up the portfolio:</p>
+    <dl class="defs">
+      <dt>Spend Summary</dt><dd>Monthly flex spend split three ways: dedicated space booked through LiquidSpace, dedicated space under licenses you hold directly (external), and on-demand hourly bookings.</dd>
+      <dt>Dedicated License Breakdown</dt><dd>Total monthly dedicated spend, the number of active licenses and the average cost per license.</dd>
+      <dt>License Activity</dt><dd>How many licenses are <b>Active</b>, <b>Expiring Soon</b> or <b>Pending Review</b>.</dd>
+    </dl>
+    <h3>Find a license</h3>
+    <p>Narrow the table with <b>All Statuses</b>, <b>All Types</b>, <b>All Term Ends</b> (current month, last 30 or 90 days, last year) and <b>All Operators</b>. Click a column heading to sort, and use <b>Show</b> for 10, 25, 50 or 100 rows.</p>
+    <h3>Each row</h3>
+    <p>Status, license ID, location, type, size, monthly cost, rate vs market, term end and operator. The <b>⋯</b> menu holds the actions:</p>
+    <div class="chips"><span class="chip">View Details</span><span class="chip">View Payments</span><span class="chip">View Tasks</span><span class="chip">Edit</span><span class="chip">Remove</span><span class="chip">Create collection</span></div>
+    <p><b>Remove</b> appears only on licenses you added yourself. <b>View Payments</b> and <b>View Tasks</b> open those pages filtered to the license.</p>
+    <h3>Export</h3>
+    <p><b>Download CSV</b> exports the table. Use the arrow beside it to choose <b>CSV</b> or <b>Excel</b>.</p>
+  </div>
+  <div class="stage" data-scr="trackerMenu" data-w="1240" data-h="860"></div>
+</div></section>
+
+<section class="band sec" id="types"><div class="wrap split">
+  <div class="txt">
+    <h2>Kinds of license</h2>
+    <p>Every license has an <b>Agreement Type</b>. Which one it is decides where its details come from.</p>
+    <dl class="defs stack">
+      <dt>Dedicated (LiquidSpace License)</dt><dd>Space booked through LiquidSpace. Its details come from the booking, so most fields are read-only. You can still set the <b>Currency</b> and <b>Notification Period</b>.</dd>
+      <dt>Dedicated (External License)</dt><dd>A flex agreement you hold directly with an operator. You add it, and you can edit or remove it.</dd>
+      <dt>Traditional Lease</dt><dd>A conventional lease, tracked alongside your flex space.</dd>
+      <dt>Virtual Office</dt><dd>An address-and-mail agreement without dedicated space.</dd>
+    </dl>
+    <h3>Statuses</h3>
+    <div class="chips"><span class="chip">Active</span><span class="chip">Expiring Soon</span><span class="chip">Pending Review</span><span class="chip">Draft</span><span class="chip">Expired</span><span class="chip">Terminated</span><span class="chip">Canceled</span><span class="chip">Archived</span></div>
+    <div class="tip">Set a <b>Notification Period</b> on every license. It's how many days' notice the agreement needs before it renews or ends, and it's the date your renewal work should start from.</div>
+  </div>
+  <div class="stage" data-scr="locked" data-w="760" data-h="700"></div>
+</div></section>
+
+<section class="band sec" id="add"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Add licenses</h2>
+    <h3>One at a time</h3>
+    <ol class="steps">
+      <li>On the License Tracker, choose <b>Add License</b>.</li>
+      <li>Enter the <b>License Id</b> (your own reference, such as an agreement number) and the <b>Operator</b>.</li>
+      <li>Add the address, then the <b>Agreement Type</b>, <b>Size</b> and <b>Seats</b>.</li>
+      <li>Add the terms: <b>Renewal Mechanism</b>, <b>Contract Type</b>, <b>Term Start</b> and <b>Term End</b>.</li>
+      <li>Add the money: <b>Currency</b>, <b>Monthly Cost</b>, <b>Security Deposit</b> and <b>Paid By</b>.</li>
+      <li>Optionally add the <b>License Owner</b>, <b>Primary Contact</b> and <b>Funding Source</b>, then choose <b>Save</b>.</li>
+    </ol>
+    <h3>Many at once</h3>
+    <ol class="steps">
+      <li>Choose <b>Import Licenses</b>, then <b>download the template</b>.</li>
+      <li>Fill in one row per license.</li>
+      <li>Drag the file onto <b>Upload Document</b> (or choose <b>Choose File</b>), then choose <b>Import</b>.</li>
+    </ol>
+    <dl class="defs">
+      <dt>Renewal Mechanism</dt><dd>Auto-Renewal, Renewal by Mutual Agreement or No Automatic Renewal.</dd>
+      <dt>Contract Type</dt><dd>Fixed-Term or Month-To-Month (autorenew).</dd>
+      <dt>Paid By</dt><dd><b>LiquidSpace</b> if LiquidSpace pays the operator for you, or <b>Customer</b> if you pay the operator directly.</dd>
+    </dl>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Add license screens" id="addTabs"></div>
+    <div class="stage" id="addStage" data-w="820" data-h="720"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="details"><div class="wrap split">
+  <div class="txt">
+    <h2>License details</h2>
+    <p>Choose <b>View Details</b> or <b>Edit</b> from a row's menu. Four tabs hold everything about the license:</p>
+    <dl class="defs">
+      <dt>Overview</dt><dd>Basic information, financial information and contract details. Change what you need and choose <b>Save</b>.</dd>
+      <dt>Timeline</dt><dd>An automatic record of what happened and who did it: license created, payment schedule created, documents added.</dd>
+      <dt>Payments</dt><dd><b>Total Paid</b>, <b>Next Payment</b> and <b>Due Date</b>, then the full payment history: date, amount, status, method and reference.</dd>
+      <dt>Documents</dt><dd>The signed agreement, abstracts, invoices and anything else for this license. Upload by dragging a file in; each file's <b>⋯</b> menu lets you <b>Download</b> or <b>Remove</b> it.</dd>
+    </dl>
+    <p>The status badge sits in the title bar. For licenses you added, the title bar also shows who last updated it and when.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="License tabs" id="detTabs"></div>
+    <div class="stage" id="detStage" data-w="760" data-h="760"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="market"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Rate vs market</h2>
+    <p>The <b>Rate vs Market</b> column compares what you pay with what similar space costs nearby. Red means you pay more than the market; green means you pay less.</p>
+    <p>Hover over the figure for the detail:</p>
+    <dl class="defs">
+      <dt>Confidence</dt><dd>One to five stars, from how much comparable market data there is.</dd>
+      <dt>Your rate</dt><dd>What you pay per seat, against the market median per seat.</dd>
+      <dt>Difference</dt><dd>How much more or less you pay per seat.</dd>
+      <dt>Suggestion</dt><dd>What to do about it, such as "Fair pricing — no action needed".</dd>
+    </dl>
+    <div class="tip">A blank cell means there isn't enough market data yet to compare that license.</div>
+  </div>
+  <div class="stage" data-scr="rate" data-w="820" data-h="430"></div>
+</div></section>
+
+<section class="band sec" id="payments"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Payments</h2>
+    <p>Many customers have LiquidSpace pay their workspace obligations for them, such as dedicated flex space, so they deal with one provider instead of many operators. The <b>Payments</b> page is where those payments are tracked, together with the ones you pay the operator yourself.</p>
+    <div class="scope"><b>What Payments does today.</b> It records and tracks payments: what's due, what's been paid, and the reference and invoice for each. It doesn't send money. Payments are made outside License Administrator, by LiquidSpace or by you, and then recorded here.</div>
+    <h3>How a payment is tracked</h3>
+    <ol class="steps">
+      <li>When a license is added, a monthly payment schedule is created from its monthly cost and term. The Timeline shows how many payments were created.</li>
+      <li>Each payment shows <b>Due</b>, then <b>Due Soon</b> as the date nears, then <b>Overdue</b> if it passes unpaid.</li>
+      <li>When it's paid, open the payment, add the <b>Payment Id</b> (the invoice number or transfer reference) and correct the amount if needed.</li>
+      <li>Choose <b>Mark as Paid</b>. The payment records who marked it and when. Keep the invoice on the license's <b>Documents</b> tab.</li>
+    </ol>
+    <h3>The Payments page</h3>
+    <dl class="defs">
+      <dt>Total Amount Due</dt><dd>Everything currently owed, across all operators.</dd>
+      <dt>Total Paid</dt><dd>What's been paid this billing cycle.</dd>
+      <dt>Payment Status</dt><dd>Paid against due, as a chart.</dd>
+    </dl>
+    <p>Filter by <b>All Statuses</b> (Overdue, Due Soon, Due, Paid), <b>All Licenses</b>, <b>All Types</b>, <b>All Operators</b> and due date. The due date filter starts on <b>Current month</b>; choose <b>All Due Dates</b> to see the whole schedule. <b>Paid By</b> shows who pays each one.</p>
+    <h3>Payment Details</h3>
+    <p>Choose <b>View Details</b> from a payment's <b>⋯</b> menu. Use the pencil icons to edit the <b>Amount Due</b> and <b>Payment Id</b>. Marked something paid by mistake? Choose <b>Mark as Unpaid</b>.</p>
+    <h3>Funding Sources</h3>
+    <p>Funding Sources holds the cards and bank accounts your licenses are paid from, so each license can say which one it uses (the <b>Funding Source</b> field). Choose <b>Add Funding Source</b>, then <b>Credit Card</b> or <b>Bank Account</b>. Adding one doesn't make License Administrator charge it.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Payment screens" id="payTabs"></div>
+    <div class="stage" id="payStage" data-w="1240" data-h="720"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="tasks"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Tasks</h2>
+    <p>Choose <b>Tasks</b> in the left menu for upcoming expirations, overdue payments and follow-ups. Two cards show how many tasks are <b>Open</b> and how many are <b>Overdue</b>. While your account is being set up, a progress card shows the setup tasks; dismiss it with <b>×</b> once it reaches 100%.</p>
+    <div class="chips"><span class="chip">Review License Terms</span><span class="chip">Prepare Renewal Proposal</span><span class="chip">Contract Renewal</span><span class="chip">Compliance Check</span></div>
+    <h3>Add a task</h3>
+    <ol class="steps">
+      <li>Choose <b>Add Task</b>.</li>
+      <li>Pick the <b>Task Type</b>, link a license if it's about one, and set the <b>Due Date</b>.</li>
+      <li>Enter the email in <b>Assign To</b>, add a description, and choose <b>Create Task</b>.</li>
+    </ol>
+    <h3>Work a task</h3>
+    <ol class="steps">
+      <li>Choose <b>Assign</b> on an unassigned task, or <b>View Details</b> from its <b>⋯</b> menu.</li>
+      <li>In Task Details, change the due date or owner, and use <b>Add Note</b> to keep a record.</li>
+      <li>Choose <b>Complete</b> when it's done. <b>Remove</b> in the row menu deletes a task you don't need.</li>
+    </ol>
+    <p>Filter by <b>All Licenses</b>, <b>All Types</b>, <b>All Assignees</b> and <b>All Statuses</b> (Open, Complete). Due dates in red are overdue.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Task screens" id="taskTabs"></div>
+    <div class="stage" id="taskStage" data-w="1240" data-h="780"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="collection"><div class="wrap split">
+  <div class="txt">
+    <h2>Create a collection from a license</h2>
+    <p>Coming up for renewal, or thinking about a move? Build a LiquidSpace collection of alternative spaces for the license's location.</p>
+    <ol class="steps">
+      <li>Open the row's <b>⋯</b> menu and choose <b>Create collection</b>.</li>
+      <li>Check the name: it's the license ID and location, followed by "Collection".</li>
+      <li>Choose <b>Create</b>.</li>
+    </ol>
+    <div class="tip">Pair it with a <b>Prepare Renewal Proposal</b> task, so alternatives are in hand before the notification date.</div>
+  </div>
+  <div class="stage" data-scr="collection" data-w="1240" data-h="640"></div>
+</div></section>
+
+<section class="band sec" id="watch"><div class="wrap">
+  <h2>Watch it work</h2>
+  <p>Short animated walkthroughs of the most common jobs. Press play, or step through at your own pace. Prefer a video? <a href="https://claude.ai/artifact/JvpMgL3bz2Xs7sjeyX5nDF">Watch all six walkthroughs as one video</a>, which you can also download as an MP4.</p>
+  <div class="tabsel" role="group" aria-label="Walkthroughs" id="demoTabs"></div>
+  <div class="player">
+    <div class="stage" id="demoStage" data-w="1240" data-h="860" style="border-radius:0;box-shadow:none"></div>
+    <div class="prog"><i id="demoProg"></i></div>
+    <div class="pbar">
+      <button class="pbtn main" id="demoPlay" type="button">Play</button>
+      <button class="pbtn" id="demoPrev" type="button" aria-label="Previous step">‹</button>
+      <button class="pbtn" id="demoNext" type="button" aria-label="Next step">›</button>
+      <span class="cap" id="demoCap" aria-live="polite"></span>
+      <span class="dots" id="demoDots"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Does License Administrator pay the operator?</summary><p>No. Payments are made outside it, by LiquidSpace for licenses where Paid By is LiquidSpace, or by you where it's Customer. License Administrator records each payment, its reference and its invoice, so you can see what's due and what's been paid.</p></details>
+  <details><summary>Where do I keep invoices?</summary><p>On the license's Documents tab. Put the invoice number in the payment's Payment Id so the two can be matched.</p></details>
+  <details><summary>Why can't I edit most fields on some licenses?</summary><p>They're LiquidSpace licenses. Their details come from the LiquidSpace booking, so they stay in step with it. You can still set the currency and notification period. To correct anything else, contact your LiquidSpace team.</p></details>
+  <details><summary>The Payments page looks short. Where's the rest?</summary><p>The due date filter starts on Current month. Choose All Due Dates to see the whole schedule.</p></details>
+  <details><summary>I marked a payment paid by mistake.</summary><p>Open it and choose Mark as Unpaid. It goes back to its previous status.</p></details>
+  <details><summary>Why is Rate vs Market blank for a license?</summary><p>There isn't enough comparable market data for that location and size yet.</p></details>
+  <details><summary>What's in the import template?</summary><p>One column per license field, matching the Add License form. Download it from the Import licenses window, fill in one row per license, and upload it.</p></details>
+</div></section>
+
+<section class="band sec" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div><b>License</b><span>An agreement for workspace: flex, lease or virtual office.</span></div>
+    <div><b>Operator</b><span>The company that provides the space.</span></div>
+    <div><b>LiquidSpace License</b><span>Space booked through LiquidSpace; details come from the booking.</span></div>
+    <div><b>External License</b><span>An agreement you hold directly with an operator.</span></div>
+    <div><b>Paid By</b><span>Who pays the operator: LiquidSpace on your behalf, or you.</span></div>
+    <div><b>Payment Id</b><span>The invoice number or transfer reference for a payment.</span></div>
+    <div><b>Notification Period</b><span>Notice the agreement needs before it renews or ends.</span></div>
+    <div><b>Rate vs Market</b><span>How your per-seat cost compares with the local median.</span></div>
+    <div><b>Funding Source</b><span>The card or bank account a license is paid from.</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">License Administrator User Guide · Reflects the product as of December 2026. Screens show sample data.</div></footer>
+
+<script>
+{
+/* ───── data (sample) ───── */
+const LICS=[
+ {s:'Active',id:'NWA-2026-001',loc:'Austin, TX (Harbor Works | Congress Ave)',ty:'Dedicated (LiquidSpace License)',sz:'2,400',c:'$14,200',r:'+6 %',te:'01/31/2028',op:'Harbor Works'},
+ {s:'Active',id:'NWA-2025-004',loc:'Denver, CO',ty:'Dedicated (External License)',sz:'1,100',c:'$7,850',r:'-8 %',te:'06/30/2027',op:'Summit Coworking'},
+ {s:'Expiring Soon',id:'NWA-2024-002',loc:'Chicago, IL',ty:'Dedicated (External License)',sz:'1,800',c:'$11,400',r:'+14 %',te:'02/28/2027',op:'Meridian Offices'},
+ {s:'Active',id:'NWA-2026-003',loc:'Lisbon, PT',ty:'Dedicated (External License)',sz:'650',c:'(€)4,300',r:'-3 %',te:'09/30/2027',op:'Atlântico Work'},
+ {s:'Active',id:'NWA-2023-007',loc:'Seattle, WA',ty:'Traditional Lease',sz:'5,200 RSF',c:'$21,600',r:'',te:'12/31/2028',op:'Pine Street Properties'},
+ {s:'Expired',id:'NWA-2022-005',loc:'Raleigh, NC',ty:'Dedicated (External License)',sz:'',c:'$3,100',r:'-21 %',te:'10/31/2026',op:'Triangle Commons'}];
+const NEWLIC={s:'Active',id:'NWA-2026-009',loc:'Boston, MA',ty:'Dedicated (External License)',sz:'900',c:'$9,800',r:'',te:'11/30/2027',op:'Seaport Studios'};
+const PC={Active:'#28a745','Expiring Soon':'#f0ad1c','Pending Review':'#6d5bd0',Expired:'#6b7280',Overdue:'#dc3545','Due Soon':'#f0ad1c',Due:'#5b7083',Paid:'#28a745',Open:'#f0ad1c',Complete:'#28a745'};
+const pill=t=>`<span class="pill" style="background:${PC[t]||'#6b7280'};font-size:10.5px;padding:2px 8px">${t}</span>`;
+const rateCol=r=>!r?'':`<b style="color:${parseFloat(r)>0?'#dc3545':'#28a745'};font-weight:600">${r}</b>`;
+const PAYS=[
+ ['Overdue','NWA-2024-002','Chicago, IL','Dedicated (External License)','Meridian Offices','$11,400','12/01/2026','Customer'],
+ ['Due Soon','NWA-2026-001','Austin, TX','Dedicated (LiquidSpace License)','Harbor Works','$14,200','12/15/2026','LiquidSpace'],
+ ['Due','NWA-2025-004','Denver, CO','Dedicated (External License)','Summit Coworking','$7,850','01/01/2027','LiquidSpace'],
+ ['Due','NWA-2026-003','Lisbon, PT','Dedicated (External License)','Atlântico Work','(€)4,300','01/01/2027','LiquidSpace'],
+ ['Due','NWA-2023-007','Seattle, WA','Traditional Lease','Pine Street Properties','$21,600','01/01/2027','Customer'],
+ ['Paid','NWA-2025-004','Denver, CO','Dedicated (External License)','Summit Coworking','$7,850','12/01/2026','LiquidSpace']];
+const TASKS=[
+ ['NWA-2024-002','Prepare Renewal Proposal','Chicago, IL','Review this license for Chicago. Notification date is 12/31/26.','12/20/2026','alex.morgan@northwind.example','Open'],
+ ['NWA-2025-004','Review License Terms','Denver, CO','Confirm the January cost increase with the operator.','12/12/2026','','Open'],
+ ['NWA-2026-003','Compliance Check','Lisbon, PT',"Get the operator's current insurance certificate.",'12/05/2026','priya.raman@northwind.example','Open',1],
+ ['NWA-2022-005','Contract Renewal','Raleigh, NC','Decide whether to renew Raleigh.','10/15/2026','alex.morgan@northwind.example','Complete'],
+ ['','Review License Terms','','Monthly check on Seattle lease charges.','01/05/2027','alex.morgan@northwind.example','Open']];
+
+/* ───── screen builders ───── */
+const shell=(page,inner,extra='')=>`<div class="ui" style="width:1240px;height:100%;position:relative">
+ <div class="top"><div class="logo"><i></i>Northwind <span class="pw">powered by LiquidSpace</span></div><div class="icons">⌕ ⚙ <span class="usr"></span></div></div>
+ <div class="body"><div class="side" style="min-height:800px">
+  <div class="grp">WORKPLACE STRATEGIST</div><div class="grp sel">WORKPLACE OPERATIONS</div>
+  <div class="grp">WORKPLACE MANAGER</div><div class="grp sel">LICENSE ADMINISTRATOR</div>
+  ${[['lic','License Tracker'],['pay','Payments'],['fund','Funding Sources'],['tasks','Tasks']].map(n=>`<div class="nav ${page===n[0]?'on':''}" data-t="nav-${n[0]}">${n[1]}</div>`).join('')}
+  <div class="grp">TRANSACTION MANAGER</div>
+ </div><div class="main">${inner}</div></div>${extra}</div>`;
+const head=(t,p,pad=96)=>`<div class="head" style="padding-bottom:${pad}px"><h4>${t}</h4><p>${p}</p></div>`;
+const licCards=(o={})=>`<div class="kpis3"><div class="lc" data-t="spend"><div class="t"><i style="background:#e8f6ee;color:#28a745">$</i><b>Spend Summary</b><small>Flex spend summary</small></div>
+ ${[['Dedicated (LiquidSpace)','$14,200',38],['Dedicated (External)',o.ext||'$23,550',62],['On Demand (Hourly)','$1,940',6]].map(r=>`<div class="sbar"><span>${r[0]}</span><b>${r[1]}</b></div><div class="trk"><i style="width:${r[2]}%"></i></div>`).join('')}</div>
+ <div class="lc" data-t="breakdown"><div class="t"><i style="background:#e6f1f8;color:#005b94">≋</i><b>Dedicated License Breakdown</b><small>Monthly dedicated cost summary</small></div><small style="font-size:11px;color:#6b7280">Total Monthly Spend</small><div style="font-size:26px;font-weight:600">${o.tot||'$37,750'}</div><div class="mini"><span>▤ Active Licenses</span><b>${o.act||4}</b></div><div class="mini"><span>↗ Avg. Cost per License</span><b>${o.avg||'$9,437.50'}</b></div></div>
+ <div class="lc" data-t="activity"><div class="t"><i style="background:#fdf3e1;color:#f0ad1c">∿</i><b>License Activity</b><small>Monitor license status and upcoming actions</small></div><div class="tiles"><div class="tile"><b style="color:#28a745">${o.act||4}</b><span>Active</span></div><div class="tile"><b style="color:#f0ad1c">1</b><span>Expiring<br>Soon</span></div><div class="tile"><b style="color:#dc3545">0</b><span>Pending<br>Review</span></div></div></div></div>`;
+const licTable=(rows)=>`<div class="card"><div class="bar"><div data-t="filters"><span class="dd">All Statuses ⇕</span><span class="dd">All Types ⇕</span><span class="dd">All Term Ends ⇕</span><span class="dd">All Operators ⇕</span></div><span><span class="btn" data-t="import">Import Licenses</span> <span class="btn" data-t="addLic">Add License</span> <span class="btn" data-t="csv">Download CSV ▾</span></span></div>
+ <table><thead><tr><th>STATUS</th><th>LICENSE ID</th><th>LOCATION</th><th>TYPE</th><th>SIZE</th><th>COST/MONTH</th><th data-t="rateHead">RATE VS MARKET</th><th>TERM END</th><th>OPERATOR</th><th></th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td>${pill(r.s)}</td><td>${r.id}</td><td class="wr" style="max-width:170px">${r.loc}</td><td class="wr" style="max-width:130px">${r.ty}</td><td>${r.sz}</td><td>${r.c}</td><td style="text-align:center" data-t="rate${i}">${rateCol(r.r)}</td><td>${r.te}</td><td class="wr" style="max-width:120px">${r.op}</td><td><span class="dots3" data-t="menu${i}">•••</span></td></tr>`).join('')}
+ </tbody></table><div class="pager"><span>Show <span class="dd">10 ⇕</span> entries 1 - ${rows.length} of ${rows.length}</span><span><span class="btn">1</span></span></div></div>`;
+const trackerPage=(o={})=>shell('lic',`${head('License Tracker','View and manage all of your workspace licenses and view on on-demand booking in one place.')}${licCards(o.k)}${licTable(o.rows||LICS)}`,o.over||'');
+const licMenu=(x,y,ext,hi)=>`<div class="menu" style="left:${x}px;top:${y}px;width:150px">${['View Details','View Payments','View Tasks','Edit',...(ext?['Remove']:[]),'Create collection'].map(t=>`<div class="${t===hi?'on':''}" data-t="m-${t.replace(/ /g,'')}">${t}</div>`).join('')}</div>`;
+const rateCard=(x,y)=>`<div class="hov" style="left:${x}px;top:${y}px;width:250px"><div style="padding:10px 14px;background:#f8fafc;border-bottom:1px solid #f0f2f5"><span class="stars">★★★★<s>★</s></span> <b style="font-size:12px">High confidence</b></div>
+ <div style="padding:12px 14px;font-size:13px">You're paying <b>$497.92/seat</b> vs. market median <b>$436.80/seat</b><div style="color:#dc3545;font-weight:600;font-size:12px;margin-top:4px">+$61.12/seat more</div></div>
+ <div style="padding:9px 14px 12px;border-top:1px solid #f0f2f5"><div class="cap2">Suggestion</div><div style="font-size:12px">Above market; consider renegotiation at renewal.</div></div></div>`;
+const modal=(x,y,w,inner)=>`<div class="veil"></div><div class="modal" style="left:${x}px;top:${y}px;width:${w}px">${inner}</div>`;
+const field=(l,v,o={})=>`<div><div class="lbl">${l}</div><div class="inp ${v?'':'ph'} ${o.lock?'lock':''} ${o.sel?'sel':''} ${o.f?'focus':''}" data-t="${o.t||''}" style="${o.h?`min-height:${o.h}px`:''}">${v||o.ph||''}</div></div>`;
+const row2=(a,b)=>`<div class="g2">${a}${b}</div>`;
+const LOCKED={id:'NWA-2026-001',op:'Harbor Works',a1:'600 Congress Avenue',a2:'Floor 9',city:'Austin',st:'Texas',zip:'78701',co:'UNITED STATES',ty:'Dedicated (LiquidSpace License)',s:'Active',own:'alex.morgan@northwind.example',pc:'',sz:'2,400',seats:'28',mc:'14200',ac:'170400',dep:'0',cur:'USD - US Dollar',pb:'LiquidSpace',fs:'',rm:'No Automatic Renewal',ct:'Fixed-Term',ts:'02/01/2026',tend:'01/31/2028',np:'90 days'};
+const EXT={id:'NWA-2024-002',op:'Meridian Offices',a1:'225 West Wacker Drive',a2:'Suite 1400',city:'Chicago',st:'Illinois',zip:'60606',co:'UNITED STATES',ty:'Dedicated (External License)',s:'Expiring Soon',own:'alex.morgan@northwind.example',pc:'leasing@meridian.example',sz:'1,800',seats:'22',mc:'11400',ac:'136800',dep:'11400',cur:'USD - US Dollar',pb:'Customer',fs:'',rm:'Renewal by Mutual Agreement',ct:'Fixed-Term',ts:'03/01/2024',tend:'02/28/2027',np:'60 days'};
+const licHead=(L,tab)=>`<div class="mh" style="font-size:19px;display:block;padding:14px 20px"><div style="display:flex;justify-content:space-between;align-items:center">License Details <span>${pill(L.s)} ×</span></div>${L===EXT?'<div style="font-size:11.5px;font-weight:400;color:#dbeaf6">Last updated Nov 20 by Alex Morgan</div>':''}</div><div class="tabs">${['Overview','Timeline','Payments','Documents'].map(t=>`<span class="${t===tab?'on':''}" data-t="tab${t}">${t}</span>`).join('')}</div>`;
+const overview=(L,part=0)=>{const lk=L===LOCKED,F=(l,v,o={})=>field(l,v,{lock:lk&&!o.open,...o});return `<div class="mb" style="padding-top:6px">${part===0?`<b style="font-size:15px">Basic Information</b>${row2(F('License Id',L.id),F('Operator',L.op))}${F('Address 1',L.a1)}${F('Address 2',L.a2)}${row2(F('City',L.city),F('State',L.st,{sel:1}))}${row2(F('Zip',L.zip),F('Country',L.co,{sel:1}))}${row2(F('Agreement Type',L.ty,{sel:1}),F('Status',L.s,{sel:1}))}${row2(F('License Owner',L.own),F('Primary Contact',L.pc))}${row2(F('Size',L.sz),F('Seats',L.seats))}`
+ :`<b style="font-size:15px">Financial Information</b>${row2(F('Monthly Cost','$ '+L.mc),F('Annualized Cost','$ '+L.ac))}${row2(F('Security Deposit','$ '+L.dep),F('Currency',L.cur,{sel:1,open:1,t:'cur'}))}${row2(F('Paid By',L.pb,{sel:1,t:'paidBy'}),F('Funding Source',L.fs,{ph:'Select Funding Source (optional)'}))}
+ <b style="font-size:15px;display:block;margin-top:16px">Contract Details</b>${row2(F('Renewal Mechanism',L.rm,{sel:1}),F('Contract Type',L.ct,{sel:1}))}${row2(F('Term Start',L.ts),F('Term End',L.tend))}${row2(F('Notification Period',L.np,{sel:1,open:1,t:'np'}),'<div></div>')}<div style="margin-top:16px"><span class="btn" data-t="save">Save</span> <span class="btn ghost">Cancel</span></div>`}</div>`};
+const EV=[['License Created','License created','Mar 1, 2024','#005b94','▤'],['First Payment Processed','36 payments created','Mar 1, 2024','#28a745','$'],['License Attachment Added','License document added: Meridian Chicago License Agreement.pdf','Mar 2, 2024','#f0ad1c','▣'],['License Attachment Added','License document added: Invoice MO-11873 (Nov 2026).pdf','Nov 20, 2026','#f0ad1c','▣']];
+const timeline=`<div class="mb">${EV.map(e=>`<div class="ev"><span class="evi" style="background:${e[3]};display:grid;place-items:center;color:#fff;font-size:13px">${e[4]}</span><div><b>${e[0]}</b><div style="font-size:12px;color:#6b7280">${e[1]}</div></div><div style="text-align:right;font-size:11.5px;color:#6b7280">${e[2]}<br>alex.morgan@northwind.example</div></div>`).join('')}</div>`;
+const HIST=[['Feb 1, 2027','$11,400','Due','Bank Transfer',''],['Jan 1, 2027','$11,400','Due Soon','Bank Transfer',''],['Dec 1, 2026','$11,400','Overdue','Bank Transfer',''],['Nov 1, 2026','$11,400','Paid','Bank Transfer','MO-11873'],['Oct 1, 2026','$11,400','Paid','Bank Transfer','MO-11702'],['Sep 1, 2026','$11,400','Paid','Bank Transfer','MO-11544']];
+const payTab=`<div class="mb"><div class="sum3"><div><small style="color:#6b7280">Total Paid</small><b style="display:block;font-size:20px;color:#28a745">$365,800</b></div><div><small style="color:#6b7280">Next Payment</small><b style="display:block;font-size:20px;color:#f0ad1c">$11,400</b></div><div><small style="color:#6b7280">Due Date</small><b style="display:block;font-size:20px">Dec 1</b></div></div>
+ <b style="display:block;margin:16px 0 8px">Payment History</b><table><thead><tr><th>Date</th><th>Amount</th><th>Status</th><th>Method</th><th>Reference</th></tr></thead><tbody>${HIST.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td><td>${pill(h[2])}</td><td>⇄ ${h[3]}</td><td>${h[4]}</td></tr>`).join('')}</tbody></table></div>`;
+const docsTab=(menu)=>`<div class="mb"><div class="drop" style="padding:22px"><div style="font-size:24px">⇪</div><b>Upload Document</b><div style="font-size:12px;color:#6b7280;margin:4px 0 10px">Drag and drop a file here or click to browse</div><span class="btn ghost">Choose File</span></div>
+ <b style="display:block;margin:16px 0 4px">Associated Documents</b>${[['Meridian Chicago License Agreement.pdf','812.40 KB • Mar 2, 2024'],['License Abstract — NWA-2024-002.docx','7.46 KB • Mar 2, 2024'],['Invoice MO-11873 (Nov 2026).pdf','96.12 KB • Nov 20, 2026']].map((d,i)=>`<div class="doc" style="position:relative"><span style="font-size:20px;color:#005b94">▤</span><div><b style="font-weight:600">${d[0]}</b><div style="font-size:11px;color:#6b7280">${d[1]}</div></div><span class="dots3" data-t="doc${i}">•••</span>${menu&&i===2?'<div class="menu" style="right:8px;top:36px;width:110px"><div class="on">Download</div><div>Remove</div></div>':''}</div>`).join('')}</div>`;
+const licDetail=(tab,L=EXT,o={})=>`<div class="ui" style="width:760px;height:100%;background:#fff">${licHead(L,tab)}${tab==='Overview'?overview(L,o.part||0):tab==='Timeline'?timeline:tab==='Payments'?payTab:docsTab(o.menu)}</div>`;
+const inModal=(inner,w=760,x=240,y=14)=>modal(x,y,w,`<div style="height:${860-y*2}px;overflow:hidden">${inner}</div>`);
+const addForm=(v={})=>{const L=(l,k,o={})=>`<div style="display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin-top:8px"><span style="font-size:12px;font-weight:600">${l}</span><div class="inp ${v[k]?'':'ph'} ${o.sel?'sel':''} ${v.f===k?'focus':''}" data-t="a-${k}">${v[k]||o.ph||''}</div></div>`;
+ return `<div class="mh" style="font-size:17px">Add External License <span>×</span></div><div class="mb" style="padding-top:6px"><div class="g2">${L('License Id','id')}${L('Operator','op')}</div><hr style="border:0;border-top:1px solid #e5e7eb;margin:12px 0 4px">${L('Address 1','a1')}${L('Address 2','a2')}<div class="g2">${L('City','city')}${L('State','st',{sel:1})}${L('Zip','zip')}${L('Country','co',{sel:1})}</div><hr style="border:0;border-top:1px solid #e5e7eb;margin:12px 0 4px">
+ <div class="g2">${L('Agreement Type','ty',{sel:1})}${L('Size','sz')}<div></div>${L('Seats','seats')}${L('Renewal Mechanism','rm',{sel:1})}${L('Contract Type','ct',{sel:1})}${L('Term Start','ts',{ph:'mm/dd/yyyy'})}${L('Term End','te',{ph:'mm/dd/yyyy'})}${L('Currency','cur',{sel:1})}${L('Monthly Cost','mc',{ph:'$'})}${L('Security Deposit','dep',{ph:'$'})}${L('Paid By','pb',{sel:1})}${L('License Owner','own')}${L('Primary Contact','pc')}${L('Funding Source','fs',{ph:'Select Funding Source (optional)'})}</div>
+ <div style="margin-top:14px"><span class="btn" data-t="addSave">Save</span> <span class="btn ghost">Cancel</span></div></div>`};
+const ADD0={ty:'Dedicated (External License)',rm:'Not Specified',ct:'Fixed-Term',cur:'USD - US Dollar',pb:'LiquidSpace',st:'Massachusetts',co:'UNITED STATES'};
+const importModal=`<div class="mh" style="font-size:17px">Import licenses <span>×</span></div><div class="mb"><div style="font-size:13px">To get started, <span style="color:#005b94" data-t="template">download the template.</span></div><div class="drop" style="margin-top:12px"><div style="font-size:26px">⇪</div><b>Upload Document</b><div style="font-size:12px;color:#6b7280;margin:4px 0 10px">Drag and drop a file here or click to browse</div><span class="btn ghost">Choose File</span></div><div style="margin-top:14px"><span class="btn">Import</span> <span class="btn ghost">Cancel</span></div></div>`;
+const payCards=(o={})=>`<div class="kpis3" style="margin-top:-78px">${[['$','#005b94','TOTAL AMOUNT DUE',o.due||'$59,350.00','Across all venues'],['✓','#28a745','TOTAL PAID',o.paid||'$7,850','This billing cycle']].map(k=>`<div class="lc" style="min-height:0;display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center"><span class="lkic" style="background:${k[1]};grid-row:span 3">${k[0]}</span><small style="font-size:10.5px;color:#6b7280;letter-spacing:.04em">${k[2]}</small><b style="font-size:22px">${k[3]}</b><small style="font-size:11px;color:#6b7280">${k[4]}</small></div>`).join('')}
+ <div class="lc" style="min-height:0;display:grid;grid-template-columns:44px 1fr;gap:0 14px;align-items:center"><span class="lkic" style="background:#f3f4f6;color:#374151;grid-row:span 2">▭</span><small style="font-size:10.5px;color:#6b7280;letter-spacing:.04em">PAYMENT STATUS</small><span style="display:flex;gap:12px;align-items:center"><span class="pie" style="background:conic-gradient(#28a745 0 ${o.pct||12}%,#f0ad1c ${o.pct||12}% 100%)"></span><span style="font-size:11.5px"><span style="color:#28a745">●</span> Paid<br><span style="color:#f0ad1c">●</span> Due</span></span></div></div>`;
+const payTable=(rows)=>`<div class="card"><div class="bar"><div data-t="payFilters"><span class="dd">All Statuses ⇕</span><span class="dd">All Licenses ⇕</span><span class="dd">All Types ⇕</span><span class="dd">All Operators ⇕</span><span class="dd" data-t="dueFilter">All Due Dates ⇕</span></div></div>
+ <table><thead><tr><th>STATUS</th><th>LICENSE ID</th><th>LOCATION</th><th>TYPE</th><th>OPERATOR</th><th>AMOUNT DUE</th><th>DUE DATE</th><th data-t="paidByHead">PAID BY</th><th></th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td>${pill(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td><span class="dots3" data-t="pmenu${i}">•••</span></td></tr>`).join('')}</tbody></table><div class="pager"><span>Show <span class="dd">10 ⇕</span> entries 1 - ${rows.length} of ${rows.length}</span><span><span class="btn">1</span></span></div></div>`;
+const paymentsPage=(o={})=>shell('pay',`${head('Payments','View and manage all upcoming workspace payment obligations in one place.')}${payCards(o.k)}${payTable(o.rows||PAYS)}`,o.over||'');
+const payDetail=(o={})=>`<div class="mh" style="display:block;padding:14px 20px"><div style="display:flex;justify-content:space-between">Payment Details <span>×</span></div><div style="font-size:11.5px;font-weight:400;color:#dbeaf6">7c2e91d4-5a0b-4f6e-9d3a-1e84b2c6f017</div></div><div class="mb">
+ <div class="ptop"><div>${pill(o.paid?'Paid':'Due Soon')}<div style="font-size:12px;color:#6b7280;margin-top:6px">▦ Due Dec 15, 2026</div></div><div style="text-align:right"><b style="font-size:26px" data-t="amt">$14,200.00</b> <span style="color:#9ca3af">✎</span><div class="cap2">AMOUNT DUE</div></div></div>
+ ${o.paid?'<div class="okbox" data-t="paidNote">✓ <b>Marked as Paid</b><div style="color:#4b5563;margin-left:16px">by alex.morgan@northwind.example on Dec 14, 2026, 9:12 AM</div></div>':''}
+ <div class="box"><div class="cap2">PAYMENT ID</div><div style="margin-top:4px" data-t="pid">${o.pid?`<span class="inp ${o.typing?'focus':''}" style="display:inline-block;min-width:220px" data-t="pidIn">${o.pid}</span>`:'Not set <span style="color:#9ca3af">✎</span>'}</div></div>
+ <div class="st" style="color:#0f2a3d">BASIC INFORMATION</div><div class="cap2" style="margin-top:8px">LICENSE ID</div><div>NWA-2026-001</div><div class="cap2" style="margin-top:8px">LOCATION</div><div>Austin, TX</div><div class="g2" style="margin-top:8px"><div><div class="cap2">OPERATOR</div>Harbor Works</div><div><div class="cap2">PAID BY</div>LiquidSpace</div></div>
+ <div class="st" style="color:#0f2a3d">PAYMENT DETAILS</div><div class="note2" style="margin-top:8px">▢ <b>This payment is managed externally.</b><div style="color:#6b7280;margin-left:16px">The customer handles payment processing independently. Contact the license holder for payment details.</div></div></div>
+ <div class="mf" style="justify-content:space-between;background:#fff"><span class="btn" data-t="markPaid">${o.paid?'Mark as Unpaid':'Mark as Paid'}</span><span class="btn ghost">Close</span></div>`;
+const payMenu=(x,y)=>`<div class="menu" style="left:${x}px;top:${y}px;width:120px"><div class="on" data-t="pView">View Details</div></div>`;
+const fundPage=(over='')=>shell('fund',`${head('Funding Sources','Manage the funding sources used to pay for workspace licenses.',60)}<div class="card" style="margin-top:-40px;position:relative;text-align:center;padding:40px"><div style="font-size:34px;color:#9ca3af">$</div><b style="font-size:18px">No funding sources configured</b><div style="color:#6b7280;margin:8px 0 16px">Set up your first funding source to track budget allocations and spending across your workspace portfolio.</div><span class="btn" data-t="addFund">Add Funding Source</span></div>`,over);
+const fundModal=`<div class="mh white" style="font-weight:500">Add Payment Method <span>×</span></div><div class="mb" style="display:flex;gap:14px;justify-content:center;padding:20px">${['▭ Credit Card','⌂ Bank Account'].map(t=>`<div style="border:1px solid #005b94;border-radius:10px;width:150px;padding:20px 8px;text-align:center;color:#005b94;font-weight:500"><div style="font-size:24px">${t[0]}</div>${t.slice(2)}</div>`).join('')}</div>`;
+const taskCards=`<div class="card" style="margin-top:-60px;position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;padding:16px"><div style="background:#e8f3fb;border:1px solid #005b94;border-radius:12px;padding:14px;position:relative" data-t="setup"><span style="position:absolute;right:10px;top:6px">×</span><div style="display:flex;justify-content:space-between;align-items:center"><span><span class="lkic" style="background:#005b94;display:inline-grid;vertical-align:middle;margin-right:10px">✓</span><b>Setup Complete!</b></span><b style="font-size:22px">100%</b></div><div style="height:7px;background:#005b94;border-radius:6px;margin:14px 0 8px"></div><div style="font-size:11.5px">All setup tasks completed successfully. Click × to dismiss this card.</div></div>
+ ${[['!','#fde8d4','#ea6a1c','Open Tasks','4','#0f2a3d'],['⚠','#fde2e2','#dc3545','Overdue Tasks','1','#dc3545']].map(c=>`<div style="border:1px solid #e5e7eb;border-radius:12px;text-align:center;padding:14px" data-t="${c[3].split(' ')[0].toLowerCase()}"><span class="lkic" style="background:${c[1]};color:${c[2]};margin:0 auto 8px">${c[0]}</span><div style="font-size:13px">${c[3]}</div><b style="font-size:26px;color:${c[5]}">${c[4]}</b></div>`).join('')}</div>`;
+const tasksPage=(o={})=>{const rows=o.rows||TASKS;return shell('tasks',`${head('Tasks','Review upcoming expirations, overdue payments, and setup tasks that require your attention.',80)}${taskCards}<div class="card"><div class="bar"><div data-t="taskFilters"><span class="dd">All Licenses ⇕</span><span class="dd">All Types ⇕</span><span class="dd">All Assignees ⇕</span><span class="dd">All Statuses ⇕</span></div><span class="btn" data-t="addTask">Add Task</span></div>
+ <table><thead><tr><th>LICENSE ID</th><th>TASK TYPE</th><th>LOCATION</th><th>DETAIL</th><th>DUE DATE</th><th>ASSIGNED TO</th><th>STATUS</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${r[0]}</td><td class="wr" style="max-width:120px">${r[1]}</td><td>${r[2]}</td><td class="wr" style="max-width:250px">${r[3]}</td><td style="${r[7]?'color:#dc3545;font-weight:600':''}">${r[4]}</td><td>${r[5]?r[5].replace('@northwind.example','@…'):`<span class="mk" data-t="assign${i}">⚇ Assign</span>`}</td><td>${pill(r[6])}</td><td><span class="dots3" data-t="tmenu${i}">•••</span></td></tr>`).join('')}</tbody></table></div>`,o.over||'')};
+const newTask=(v={})=>`<div class="mh" style="font-size:17px">New Task <span>×</span></div><div class="mb" style="padding-top:4px">${row2(field('Task Type',v.ty||'Review License Terms',{sel:1,t:'nt-ty',f:v.f==='ty'}),field('License Id',v.lic,{ph:'Select license (optional)',t:'nt-lic',f:v.f==='lic'}))}${row2(field('Due Date',v.due,{ph:'mm/dd/yyyy',t:'nt-due',f:v.f==='due'}),field('Assign To',v.who,{ph:'email@company.com',t:'nt-who',f:v.f==='who'}))}${field('Description',v.desc,{ph:'Add task context or instructions...',h:56,t:'nt-desc',f:v.f==='desc'})}<div style="margin-top:14px"><span class="btn" data-t="ntCreate">Create Task</span> <span class="btn ghost">Cancel</span></div></div>`;
+const taskDetail=(o={})=>`<div class="mh" style="display:block;padding:14px 20px"><div style="display:flex;justify-content:space-between">Task Details <span>×</span></div><div style="font-size:11.5px;font-weight:400;color:#dbeaf6">NWA-2024-002</div></div><div class="mb" style="font-size:13px">
+ <div style="display:flex;justify-content:space-between"><b>Status</b>${pill(o.done?'Complete':'Open')}</div><div style="display:flex;justify-content:space-between;margin-top:10px"><b>Due Date</b><span>Dec 20, 2026 ▦</span></div><div style="display:flex;justify-content:space-between;margin-top:10px"><b>Assigned To</b><span>alex.morgan@northwind.example <span style="color:#005b94;font-weight:600">Assign</span></span></div>
+ <div style="background:#eef5fb;border-radius:10px;padding:12px 14px;margin-top:14px"><b>Prepare Renewal Proposal</b><div>Review this license for Chicago. Notification date is 12/31/26.</div></div>
+ <b style="display:block;margin-top:12px">Location</b><div>Chicago, IL</div><b style="display:block;margin-top:12px">Notes</b>${o.note?`<div style="border-left:3px solid #005b94;padding:4px 10px;margin:6px 0;font-size:12.5px">${o.note}<div style="color:#6b7280;font-size:11px">alex.morgan@northwind.example · Dec 14, 2026</div></div>`:''}
+ <div class="inp ${o.typing?'focus':'ph'}" style="min-height:52px;margin-top:6px" data-t="noteIn">${o.typing||'Enter note'}</div><div class="btn ghost" style="display:block;text-align:center;margin-top:8px;background:#f3f4f6;border:0" data-t="addNote">Add Note</div>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><span class="btn" style="background:#28a745" data-t="complete">Complete</span><span class="btn ghost">Close</span></div></div>`;
+const colConfirm=`<div class="mh white" style="font-weight:500;font-size:15px">Create collection</div><div class="mb" style="padding-top:0;font-size:13px">NWA-2024-002 Collection - Chicago, IL will be created.</div><div class="mf" style="background:#fff;border:0"><span class="btn" data-t="colCreate">Create</span><span class="btn ghost">Cancel</span></div>`;
+
+/* ───── static screens ───── */
+const SCR={
+  nav:()=>`<div class="ui" style="width:520px;height:100%;display:grid;grid-template-columns:230px 1fr"><div class="side" style="min-height:0"><div class="grp">WORKPLACE STRATEGIST</div><div class="grp sel">WORKPLACE OPERATIONS ˄</div><div class="grp">WORKPLACE MANAGER ˅</div><div class="grp sel">LICENSE ADMINISTRATOR ˄</div><div class="nav on">≋ License Tracker</div><div class="nav">▭ Payments</div><div class="nav">$ Funding Sources</div><div class="nav">☑ Tasks</div><div class="grp">TRANSACTION MANAGER ˅</div></div><div style="background:#005b94;color:#fff;padding:26px 20px"><b style="font-size:24px">License Tracker</b><p style="font-size:13px;color:#e2eef8">View and manage all of your workspace licenses and view on on-demand booking in one place.</p></div></div>`,
+  trackerMenu:()=>trackerPage({over:licMenu(1030,617,false,'View Details')}),
+  locked:()=>licDetail('Overview',LOCKED,{part:1}),
+  rate:()=>`<div class="ui" style="width:820px;height:100%;padding:24px;background:#f5f7fa;position:relative"><div class="card" style="margin:0"><table><thead><tr><th>LICENSE ID</th><th>LOCATION</th><th>COST/MONTH</th><th>RATE VS MARKET</th><th>OPERATOR</th></tr></thead><tbody>${LICS.slice(0,4).map(r=>`<tr><td>${r.id}</td><td>${r.loc.split(' (')[0]}</td><td>${r.c}</td><td style="text-align:center">${rateCol(r.r)}</td><td>${r.op}</td></tr>`).join('')}</tbody></table></div>${rateCard(420,230)}</div>`,
+  collection:()=>trackerPage({over:modal(420,140,420,colConfirm)})
+};
+const DET={Overview:()=>licDetail('Overview',EXT),Financial:()=>licDetail('Overview',EXT,{part:1}),Timeline:()=>licDetail('Timeline'),Payments:()=>licDetail('Payments'),Documents:()=>licDetail('Documents',EXT,{menu:1})};
+const ADDS={'Add License':()=>`<div class="ui" style="width:820px;height:100%;background:#fff">${addForm({...ADD0,id:'NWA-2026-009',op:'Seaport Studios',a1:'88 Seaport Boulevard',city:'Boston',zip:'02210',sz:'900',seats:'12',ts:'12/01/2026',te:'11/30/2027',mc:'$ 9,800',dep:'$ 9,800',pb:'LiquidSpace',own:'alex.morgan@northwind.example'})}</div>`,'Import licenses':()=>`<div class="ui" style="width:820px;height:100%;background:#dfe6ee;position:relative">${modal(150,120,520,importModal).replace('<div class="veil"></div>','')}</div>`};
+const PAYS_G={'Payments page':()=>paymentsPage(),'Payment details':()=>paymentsPage({over:modal(320,20,600,payDetail())}),'Marked as paid':()=>paymentsPage({over:modal(320,20,600,payDetail({paid:1,pid:'HW-INV-20412'}))}),'Funding Sources':()=>fundPage(modal(380,120,480,fundModal))};
+const TASK_G={'Tasks page':()=>tasksPage(),'New Task':()=>tasksPage({over:modal(320,60,560,newTask({ty:'Prepare Renewal Proposal',lic:'NWA-2025-004',due:'04/01/2027',who:'alex.morgan@northwind.example',desc:'Draft the Denver renewal proposal. Notification date is 04/30/27.'}))}),'Task Details':()=>tasksPage({over:modal(380,40,480,taskDetail({note:'Asked Meridian for renewal terms; reply due Dec 18.'}))})};
+
+/* ───── stage scaling ───── */
+const fit=(st)=>{const W=+st.dataset.w,H=+st.dataset.h,s=st.clientWidth/W;st.style.height=(H*s)+'px';const c=st.querySelector('.scr');if(c){c.style.width=W+'px';c.style.height=H+'px';c.style.transform=`scale(${s})`}st._s=s};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const mount=(st,html)=>{let c=st.querySelector('.scr');if(!c){c=document.createElement('div');c.className='scr';st.prepend(c)}c.innerHTML=html;fit(st)};
+document.querySelectorAll('.stage[data-scr]').forEach(st=>{mount(st,SCR[st.dataset.scr]());ro.observe(st)});
+const posOf=(st,t)=>{const el=st.querySelector(`[data-t="${t}"]`);if(!el)return null;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:(r.left-sr.left+r.width/2)/st._s,y:(r.top-sr.top+r.height/2)/st._s}};
+
+/* ───── hero tour ───── */
+const hero=document.getElementById('heroStage');
+mount(hero,trackerPage({over:rateCard(750,592)}));ro.observe(hero);
+const TOUR=[['nav-lic','License Administrator menu','License Tracker, Payments, Funding Sources and Tasks.'],['spend','Spend Summary','Monthly flex spend: LiquidSpace dedicated, external dedicated and on-demand.'],['breakdown','Dedicated License Breakdown','Total monthly dedicated spend, active licenses and average cost per license.'],['activity','License Activity','How many licenses are active, expiring soon or pending review.'],['filters','Filters','Narrow by status, type, term end or operator. Click a column heading to sort.'],['addLic','Add and import','Add one license, import many from a spreadsheet, or download the table as CSV or Excel.'],['rate0','Rate vs market','Hover to compare your per-seat cost with the local market median.'],['menu0','Row actions','View details, payments and tasks, edit, remove, or create a collection.']];
+const tt=document.getElementById('tourTxt');
+const placeHots=()=>{hero.querySelectorAll('.hot').forEach(h=>h.remove());TOUR.forEach((t,i)=>{const p=posOf(hero,t[0]);if(!p)return;const b=document.createElement('button');b.type='button';b.className='hot';b.textContent=i+1;b.setAttribute('aria-label',`${i+1}: ${t[1]}`);b.setAttribute('aria-pressed','false');b.style.left=(p.x*hero._s)+'px';b.style.top=(p.y*hero._s)+'px';b.addEventListener('click',()=>{hero.querySelectorAll('.hot').forEach(h=>h.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');tt.innerHTML=`<span class="n">${i+1}</span><b></b><span></span>`;tt.querySelector('b').textContent=t[1];tt.querySelectorAll('span')[1].textContent=t[2]});hero.appendChild(b)})};
+const heroRO=new ResizeObserver(()=>{fit(hero);placeHots()});heroRO.observe(hero);
+
+/* ───── tab galleries ───── */
+const gallery=(btnBox,stage,map,start)=>{const box=document.getElementById(btnBox),st=document.getElementById(stage);box.innerHTML=Object.keys(map).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');const show=k=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));mount(st,map[k]())};box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(start);ro.observe(st)};
+gallery('detTabs','detStage',DET,'Overview');
+gallery('addTabs','addStage',ADDS,'Add License');
+gallery('payTabs','payStage',PAYS_G,'Payments page');
+gallery('taskTabs','taskStage',TASK_G,'Tasks page');
+
+/* ───── walkthrough player ───── */
+const inDet=(tab,L,o)=>trackerPage({over:inModal(licDetail(tab,L,o))});
+const addAt=(v,f)=>trackerPage({over:inModal(`<div class="ui" style="width:760px;background:#fff">${addForm({...ADD0,...v,f})}</div>`,760,240,14)});
+const A1={id:'NWA-2026-009'},A2={...A1,op:'Seaport Studios'},A3={...A2,a1:'88 Seaport Boulevard',city:'Boston',zip:'02210'},A4={...A3,sz:'900',seats:'12',ts:'12/01/2026',te:'11/30/2027'},A5={...A4,mc:'$ 9,800',dep:'$ 9,800',own:'alex.morgan@northwind.example'};
+const ROWS2=[NEWLIC,...LICS];
+const DEMOS={
+ 'Add a license':[
+  {s:()=>trackerPage(),at:'addLic',c:'On the License Tracker, choose Add License.'},
+  {s:()=>addAt({},'id'),at:'a-id',c:'Enter your license reference.',type:['a-id','NWA-2026-009']},
+  {s:()=>addAt(A1,'op'),at:'a-op',c:'Name the operator.',type:['a-op','Seaport Studios']},
+  {s:()=>addAt(A2,'city'),at:'a-city',c:'Add the address.',type:['a-city','Boston']},
+  {s:()=>addAt(A3,'te'),at:'a-te',c:'Set size, seats and the term dates.',type:['a-te','11/30/2027']},
+  {s:()=>addAt(A4,'mc'),at:'a-mc',c:'Enter the monthly cost.',type:['a-mc','$ 9,800']},
+  {s:()=>addAt(A5),at:'a-pb',c:'Choose who pays the operator: LiquidSpace or Customer.'},
+  {s:()=>addAt(A5),at:'addSave',c:'Choose Save.'},
+  {s:()=>trackerPage({rows:ROWS2,k:{ext:'$33,350',tot:'$47,550',act:5,avg:'$9,510'}}),at:'menu0',c:'The license is in the tracker, with its payment schedule created.',noClick:1}],
+ 'Review a license':[
+  {s:()=>trackerPage({over:licMenu(1030,562,true,'View Details')}),at:'m-ViewDetails',c:'Choose View Details from a license\'s menu.'},
+  {s:()=>inDet('Overview',EXT),at:'tabOverview',c:'Overview: the agreement\'s basic information.',noClick:1},
+  {s:()=>inDet('Overview',EXT,{part:1}),at:'np',c:'Further down: money, terms and the notification period.',noClick:1},
+  {s:()=>inDet('Overview',EXT,{part:1}),at:'tabTimeline',c:'Timeline shows what happened, and who did it.'},
+  {s:()=>inDet('Timeline'),at:'tabPayments',c:'Payments shows what\'s been paid and what\'s next.'},
+  {s:()=>inDet('Payments'),at:'tabDocuments',c:'Documents holds the agreement and invoices.'},
+  {s:()=>inDet('Documents',EXT,{menu:1}),at:'doc2',c:'Download or remove any file from its menu.',noClick:1}],
+ 'Record a payment':[
+  {s:()=>paymentsPage(),at:'nav-pay',c:'Open Payments to see every obligation.',noClick:1},
+  {s:()=>paymentsPage(),at:'pmenu1',c:'Find the payment and open its menu.'},
+  {s:()=>paymentsPage({over:payMenu(1060,482)}),at:'pView',c:'Choose View Details.'},
+  {s:()=>paymentsPage({over:modal(320,20,600,payDetail())}),at:'pid',c:'Add the invoice number as the Payment Id.'},
+  {s:()=>paymentsPage({over:modal(320,20,600,payDetail({pid:' ',typing:1}))}),at:'pidIn',c:'Type the reference.',type:['pidIn','HW-INV-20412']},
+  {s:()=>paymentsPage({over:modal(320,20,600,payDetail({pid:'HW-INV-20412'}))}),at:'markPaid',c:'Choose Mark as Paid.'},
+  {s:()=>paymentsPage({over:modal(320,20,600,payDetail({paid:1,pid:'HW-INV-20412'}))}),at:'paidNote',c:'It records who marked it paid, and when.',noClick:1},
+  {s:()=>paymentsPage({rows:PAYS.map((r,i)=>i===1?['Paid',...r.slice(1)]:r),k:{due:'$45,150.00',paid:'$22,050',pct:33}}),at:'pmenu1',c:'The payment shows Paid. Keep the invoice on the license\'s Documents tab.',noClick:1}],
+ 'Check rate vs market':[
+  {s:()=>trackerPage(),at:'rateHead',c:'Rate vs Market compares each license with the local market.',noClick:1},
+  {s:()=>trackerPage(),at:'rate2',c:'Hover over a figure. Red means above market.',noClick:1},
+  {s:()=>trackerPage({over:rateCard(750,556)}),at:'rate2',c:'See your rate, the market median and a suggestion.',noClick:1},
+  {s:()=>trackerPage({over:licMenu(1030,562,true,'Create collection')}),at:'m-Createcollection',c:'Above market and nearing renewal? Choose Create collection.'},
+  {s:()=>trackerPage({over:modal(420,140,420,colConfirm)}),at:'colCreate',c:'Confirm, and LiquidSpace builds a collection of alternatives.'}],
+ 'Plan a renewal':[
+  {s:()=>tasksPage(),at:'addTask',c:'On Tasks, choose Add Task.'},
+  {s:()=>tasksPage({over:modal(320,60,560,newTask({ty:'Prepare Renewal Proposal',f:'lic'}))}),at:'nt-lic',c:'Pick the type and link the license.',type:['nt-lic','NWA-2025-004']},
+  {s:()=>tasksPage({over:modal(320,60,560,newTask({ty:'Prepare Renewal Proposal',lic:'NWA-2025-004',due:'04/01/2027',f:'who'}))}),at:'nt-who',c:'Set the due date and assign it.',type:['nt-who','alex.morgan@northwind.example']},
+  {s:()=>tasksPage({over:modal(320,60,560,newTask({ty:'Prepare Renewal Proposal',lic:'NWA-2025-004',due:'04/01/2027',who:'alex.morgan@northwind.example',desc:'Draft the Denver renewal proposal. Notification date is 04/30/27.'}))}),at:'ntCreate',c:'Add a description and choose Create Task.'},
+  {s:()=>tasksPage({over:modal(380,40,480,taskDetail({typing:' '}))}),at:'noteIn',c:'Later, open a task to add notes as it moves.',type:['noteIn','Asked Meridian for renewal terms; reply due Dec 18.']},
+  {s:()=>tasksPage({over:modal(380,40,480,taskDetail({note:'Asked Meridian for renewal terms; reply due Dec 18.'}))}),at:'complete',c:'Choose Complete when it\'s done.'},
+  {s:()=>tasksPage({rows:TASKS.map((r,i)=>i===0?[...r.slice(0,6),'Complete']:r)}),at:'tmenu0',c:'The task shows Complete.',noClick:1}]
+};
+const dst=document.getElementById('demoStage'),cap=document.getElementById('demoCap'),prog=document.getElementById('demoProg'),dots=document.getElementById('demoDots'),playB=document.getElementById('demoPlay');
+const cur=document.createElement('div');cur.className='cursor';cur.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.8L4 20z" fill="#fff" stroke="#0f2a3d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+dst.appendChild(cur);ro.observe(dst);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let demo=Object.keys(DEMOS)[0],i=0,playing=false,timer=null,run=0;
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,reduce?Math.min(ms,300):ms)});
+const moveTo=(t)=>{const p=posOf(dst,t);if(!p)return null;cur.style.transform=`translate(${p.x*dst._s-4}px,${p.y*dst._s-3}px)`;return p};
+const ripple=p=>{const r=document.createElement('span');r.className='ripple';r.style.left=p.x*dst._s+'px';r.style.top=p.y*dst._s+'px';dst.appendChild(r);setTimeout(()=>r.remove(),650)};
+const steps=()=>DEMOS[demo];
+const paint=()=>{const S=steps()[i];mount(dst,S.s());cap.textContent=`${i+1}/${steps().length} · ${S.c}`;prog.style.width=((i+1)/steps().length*100)+'%';dots.innerHTML=steps().map((_,k)=>`<b class="${k<=i?'on':''}"></b>`).join('');return S};
+const typeIn=async(t,txt,my)=>{const el=dst.querySelector(`[data-t="${t}"]`);if(!el)return;el.classList.remove('ph');el.classList.add('focus');for(let k=1;k<=txt.length;k++){if(my!==run)return;el.textContent=txt.slice(0,k);await sleep(40)}};
+const playStep=async(my)=>{const S=paint();await sleep(350);if(my!==run)return;const p=moveTo(S.at);await sleep(800);if(my!==run)return;if(S.type){await typeIn(S.type[0],S.type[1],my);if(my!==run)return;await sleep(300)}if(p&&!S.noClick)ripple(p);await sleep(S.noClick?1800:900)};
+const play=async()=>{const my=++run;playing=true;playB.textContent='Pause';while(playing&&my===run){await playStep(my);if(my!==run)return;if(i<steps().length-1)i++;else{playing=false;playB.textContent='Replay';return}}};
+const stop=()=>{run++;playing=false;clearTimeout(timer);playB.textContent='Play'};
+const still=()=>{const S=paint();setTimeout(()=>moveTo(S.at),30)};
+playB.addEventListener('click',()=>{if(playing){stop();return}if(playB.textContent==='Replay')i=0;play()});
+document.getElementById('demoNext').addEventListener('click',()=>{stop();i=Math.min(i+1,steps().length-1);still()});
+document.getElementById('demoPrev').addEventListener('click',()=>{stop();i=Math.max(i-1,0);still()});
+const dt=document.getElementById('demoTabs');
+dt.innerHTML=Object.keys(DEMOS).map(k=>`<button type="button" aria-pressed="${k===demo}">${k}</button>`).join('');
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();demo=b.textContent;i=0;dt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));still()});
+document.addEventListener('keydown',e=>{if(!dst.closest('.player').contains(document.activeElement))return;if(e.key==='ArrowRight')document.getElementById('demoNext').click();if(e.key==='ArrowLeft')document.getElementById('demoPrev').click()});
+still();
+}
+</script>
+</body>
+</html>

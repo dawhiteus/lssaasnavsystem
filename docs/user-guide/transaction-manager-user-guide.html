@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction Manager User Guide</title>
+<meta name="claude:search" content="A user guide for LiquidSpace Transaction Manager. It explains requirements, collections, workflow stages, team, documents, timeline and tasks, with recreated product screens, a clickable tour and animated walkthroughs that play like short videos. Also known as a help center, product manual or how-to guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product help center, calm and exact, for customers and the LiquidSpace team
+   IDEA the product's own screens, live: every lesson shows the real screen, clickable or playing
+   PICTURE a full-width working replica of the Requirements page with a numbered tour, then walkthrough players
+   COLOUR LiquidSpace deep blue #005b94 band, white page, ink #0f2a3d, one green #2e9d4a for done states
+   TYPE DM Sans throughout (the product's own face), 4 sizes
+   LAYOUT blue band with title and the live replica full width; sections alternate text and screen; phones stack title, screen, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1520);--ink:light-dark(#0f2a3d,#e6eef5);--soft:light-dark(#4b5b6b,#a9b8c6);--line:light-dark(#e3e8ee,#213244);--panel:light-dark(#f4f7fa,#112130);--blue:#005b94;--deep:light-dark(#004a7c,#06263f);--acc:light-dark(#005b94,#6cb4e8);--ok:#2e9d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#004a7c,#005b94 55%,#0a6fae);color:#fff}
+.hero p{color:#dbeaf6;font-size:17px}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hero .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:#dbeaf6}
+.note{font-size:13px;color:var(--soft)}
+.hero .note{color:#bcd6ea}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--panel);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.split.wide{grid-template-columns:minmax(0,1fr)}
+.split.wide>.txt{columns:2 24em;column-gap:clamp(24px,4vw,56px)}
+.split.wide>.txt>h2{column-span:all}
+.split.wide>.txt>*{break-inside:avoid}
+.split.wide>.txt h3{break-after:avoid}
+.split.wide.flip>.txt{order:0}
+.split.flip{grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr)}
+.split.flip>.txt{order:2}
+.sec{border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:var(--panel)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 14px}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+dl.defs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 14px}
+dl.defs dt{font-weight:700}
+dl.defs dd{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.sec:nth-of-type(even) .chip{background:var(--bg)}
+.tip{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--soft);margin:14px 0}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#dfe6ee;box-shadow:0 1px 2px rgba(15,42,61,.08),0 12px 32px rgba(15,42,61,.12)}
+.hero .stage{box-shadow:0 18px 50px rgba(0,20,40,.35)}
+.scr{position:absolute;left:0;top:0;transform-origin:0 0}
+.player{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pbtn{height:40px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.pbtn:focus-visible,.hot:focus-visible,nav.toc a:focus-visible,.tabsel button:focus-visible{outline:3px solid #6cb4e8;outline-offset:2px}
+.pbtn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.cap{flex:1 1 220px;font-size:15px;font-weight:600}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:4px;width:0;background:var(--acc);transition:width .3s}
+.dots{display:flex;gap:4px}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots b.on{background:var(--acc)}
+.tabsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabsel button{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.tabsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:#f59e0b;color:#0f2a3d;font:700 14px "DM Sans",sans-serif;cursor:pointer;z-index:5;box-shadow:0 0 0 4px rgba(245,158,11,.35)}
+.hot[aria-pressed=true]{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45)}
+.tourtxt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;min-height:76px}
+.tourtxt b{font-size:17px}
+.tourtxt .n{width:30px;height:30px;border-radius:50%;background:#f59e0b;color:#0f2a3d;display:grid;place-items:center;font-weight:700;grid-row:span 2}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;transition:transform .7s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #f59e0b;z-index:49;pointer-events:none;animation:rp .6s ease-out forwards}
+@keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{margin-top:8px;color:var(--soft)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.gloss div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gloss b{display:block}
+.gloss span{color:var(--soft);font-size:15px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.cursor{transition:none}.ripple{animation:none;display:none}}
+@media(max-width:860px){.hero .lead,.split,.split.flip{grid-template-columns:minmax(0,1fr)}.split.flip>.txt{order:0}.hero .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}.hot{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}}
+/* ── Product replica: always light, values taken from production ── */
+.ui{font-family:"DM Sans",sans-serif;color:#0f2a3d;background:#f5f7fa;color-scheme:light;font-size:14px;line-height:1.4}
+.ui *{box-sizing:border-box}
+.ui .top{height:64px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.ui .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;color:#0f2a3d;letter-spacing:-.02em}
+.ui .logo i{width:30px;height:30px;border-radius:8px;background:#0f2a3d;display:inline-block;position:relative}
+.ui .logo i::after{content:"N";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:16px}
+.ui .pw{font-size:11px;color:#9ca3af;font-weight:600;border-left:1px solid #e5e7eb;padding-left:12px}
+.ui .icons{display:flex;gap:16px;align-items:center;color:#0f2a3d}
+.ui .usr{width:60px;height:34px;border:2px solid #0f2a3d;border-radius:999px}
+.ui .body{display:grid;grid-template-columns:180px minmax(0,1fr)}
+.ui .side{background:#fff;border-right:1px solid #e5e7eb;padding:12px 10px;min-height:760px}
+.ui .grp{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#374151;padding:10px 4px 6px}
+.ui .grp.sel{color:#005b94}
+.ui .nav{font-size:12.5px;padding:8px 10px;border-radius:8px;color:#374151;margin:2px 0}
+.ui .nav.on{background:#005b94;color:#fff;font-weight:600}
+.ui .main{position:relative}
+.ui .head{background:#005b94;color:#fff;padding:26px 24px 96px}
+.ui .head h4{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.ui .head p{margin:4px 0 0;font-size:14px;color:#e2eef8}
+.ui .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:-78px 24px 0;position:relative}
+.ui .kpi{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:grid;grid-template-columns:40px 1fr;gap:4px 12px}
+.ui .kpi .ic{width:38px;height:38px;border-radius:9px;grid-row:span 3}
+.ui .kpi small{font-size:10.5px;color:#6b7280;letter-spacing:.03em}
+.ui .kpi b{font-size:22px}
+.ui .kpi em{font-style:normal;font-size:10.5px;color:#6b7280;grid-column:1/-1}
+.ui .card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin:20px 24px 24px;padding:20px}
+.ui .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.ui .dd{border:1.5px solid #0f2a3d;border-radius:4px;padding:5px 10px;font-size:12px;display:inline-flex;gap:14px;margin-right:6px}
+.ui .btn{background:#005b94;color:#fff;border-radius:6px;padding:9px 14px;font-weight:600;font-size:13px;display:inline-block;white-space:nowrap}
+.ui .btn.ghost{background:#fff;color:#0f2a3d;border:1px solid #d1d5db}
+.ui table{width:100%;border-collapse:collapse;font-size:13px}
+.ui th{text-align:left;font-size:10.5px;letter-spacing:.04em;color:#374151;background:#f3f4f6;padding:10px 12px;font-weight:700}
+.ui td{padding:11px 12px;border-top:1px solid #eef0f3;white-space:nowrap}
+.ui .pill{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:600}
+.ui .col{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f0fe;color:#1d4ed8;font-size:12px;font-weight:600;border:1px solid #d5e3fb}
+.ui .mk{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid #d1d5db;font-size:12px;font-weight:600}
+.ui .dots3{color:#9ca3af;font-weight:700;letter-spacing:1px}
+.ui .pager{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#6b7280}
+.ui .veil{position:absolute;inset:0;background:rgba(15,42,61,.45);z-index:8}
+.ui .modal{position:absolute;z-index:9;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(15,42,61,.3);overflow:hidden}
+.ui .mh{background:#005b94;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+.ui .mh.white{background:#fff;color:#0f2a3d}
+.ui .mb{padding:16px 20px}
+.ui .lbl{font-size:12.5px;font-weight:600;margin:10px 0 5px}
+.ui .inp{border:1px solid #d1d5db;border-radius:8px;padding:8px 10px;min-height:36px;font-size:13px;background:#fff}
+.ui .inp.ph{color:#9ca3af}
+.ui .inp.focus{border-color:#005b94;box-shadow:0 0 0 3px rgba(0,91,148,.15)}
+.ui .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ui .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.ui .st{font-size:11px;font-weight:700;letter-spacing:.05em;color:#005b94;border-bottom:1px solid #e5e7eb;padding-bottom:5px;margin:14px 0 4px}
+.ui .wt{display:flex;gap:6px;flex-wrap:wrap}
+.ui .wt span{border:1px solid #d1d5db;border-radius:999px;padding:5px 11px;font-size:12px}
+.ui .wt span.on{border-color:#005b94;background:#eaf3fb;color:#005b94;font-weight:600}
+.ui .mf{white-space:nowrap;display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e5e7eb;background:#f9fafb;align-items:center}
+.ui .tabs{display:flex;gap:26px;padding:0 20px;border-bottom:1px solid #e5e7eb;font-size:14px}
+.ui .tabs span{padding:12px 0 10px;color:#6b7280}
+.ui .tabs span.on{color:#005b94;font-weight:600;border-bottom:2px solid #005b94}
+.ui .hov{position:absolute;z-index:7;width:240px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:12.5px}
+.ui .menu{position:absolute;z-index:7;width:170px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:5px;font-size:12.5px}
+.ui .menu div{padding:6px 8px;border-radius:5px}
+.ui .menu div.on{background:#eef4fa}
+.ui .menu hr{border:0;border-top:1px solid #e5e7eb;margin:4px 0}
+.ui .task{border:1px solid #e5e7eb;border-radius:10px;padding:11px 12px;display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;margin-bottom:8px}
+.ui .cb{width:18px;height:18px;border:1.5px solid #d1d5db;border-radius:4px;margin-top:2px}
+.ui .cb.on{background:#2e9d4a;border-color:#2e9d4a;position:relative}
+.ui .cb.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ui .sp{display:flex;justify-content:space-between;position:relative;margin:14px 6px 6px}
+.ui .sp::before{content:"";position:absolute;left:18px;right:18px;top:17px;height:2px;background:#e5e7eb}
+.ui .sp .done-line{position:absolute;left:18px;top:17px;height:2px;background:#2e9d4a}
+.ui .node{position:relative;z-index:1;text-align:center;font-size:11.5px;width:70px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ui .node i{width:36px;height:36px;border-radius:50%;border:2px solid #d1d5db;background:#fff;display:block}
+.ui .node.d i{background:#2e9d4a;border-color:#2e9d4a}
+.ui .node.c i{border:6px solid #0b4f7f}
+.ui .mem{border:1px solid #e5e7eb;border-radius:10px;padding:12px;display:grid;grid-template-columns:34px 1fr;gap:10px;margin-bottom:8px}
+.ui .av{width:32px;height:32px;border-radius:50%;background:#e6f1f8;display:grid;place-items:center;font-weight:700;color:#005b94;font-size:12px}
+.ui .av.ag{background:#e6f4ec;color:#0f7b4f;border-radius:8px}
+.ui .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;color:#fff;margin-left:6px}
+.ui .ev{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6}
+.ui .evi{width:30px;height:30px;border-radius:50%;background:#1d4ed8}
+.ui .drop{border:2px dashed #d1d5db;border-radius:12px;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h1>Transaction Manager User Guide</h1>
+        <p>Run every dedicated office requirement in one place: capture what the customer needs, build a collection of candidate spaces, and move the deal through each stage with your team and tasks in view.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Requirements</b><span>One record per customer need</span></div>
+        <div class="fact"><b>Collections</b><span>Candidate spaces, built by an agent</span></div>
+        <div class="fact"><b>Workflow</b><span>Stages and tasks to close</span></div>
+      </div>
+    </div>
+    <div class="stage" id="heroStage" data-w="1240" data-h="780"></div>
+    <div class="tourtxt" id="tourTxt" aria-live="polite"><span class="n">?</span><b>Take the tour</b><span>Select a numbered marker on the screen to see what that part of the Requirements page does.</span></div>
+    <p class="note" style="margin-top:10px">Screens in this guide are recreated from the product and show sample data for a fictional company, Northwind Analytics.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#start">Getting started</a><a href="#requirements">Requirements</a><a href="#create">Create a requirement</a><a href="#details">Requirement details</a><a href="#collections">Collections</a><a href="#workflow">Workflow</a><a href="#tasks">Tasks</a><a href="#team">Team, documents, timeline</a><a href="#watch">Watch</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a>
+</div></nav>
+
+<section class="band sec" id="start"><div class="wrap split">
+  <div class="txt">
+    <h2>Getting started</h2>
+    <p>Transaction Manager lives inside your company's LiquidSpace workplace management area.</p>
+    <ol class="steps">
+      <li>Sign in to LiquidSpace and open your company's workplace management area.</li>
+      <li>In the left menu, open <b>Workplace Operations</b>, then <b>Transaction Manager</b>.</li>
+      <li>Choose <b>Requirements</b> to see every requirement, or <b>Tasks</b> to see the work across all of them.</li>
+    </ol>
+    <p>A <b>requirement</b> is one customer need for space in one location. Everything else in Transaction Manager hangs off it: its collection of candidate spaces, its workflow stages and tasks, its team, documents and timeline.</p>
+    <div class="tip">Can't see Transaction Manager in the menu? Ask your LiquidSpace administrator to turn it on for your account.</div>
+  </div>
+  <div class="stage" data-scr="nav" data-w="520" data-h="420"></div>
+</div></section>
+
+<section class="band sec" id="requirements"><div class="wrap split wide">
+  <div class="txt">
+    <h2>The Requirements page</h2>
+    <p>Your home base. The four cards at the top summarize everything in view:</p>
+    <dl class="defs">
+      <dt>Requirement costs</dt><dd>Total estimated value of active requirements.</dd>
+      <dt>Active requirements</dt><dd>Requirements currently moving through the workflow.</dd>
+      <dt>Collections created</dt><dd>Collections generated for requirements.</dd>
+      <dt>Agent tasks completed</dt><dd>Tasks carried out by agents.</dd>
+    </dl>
+    <h3>Find a requirement</h3>
+    <p>Narrow the table with <b>All Statuses</b>, <b>All Stages</b> and <b>All Cities</b>. Click any column heading to sort, and use <b>Show</b> to choose 10, 25, 50 or 100 rows per page.</p>
+    <h3>Each row</h3>
+    <p>Shows the requirement, company, status, stage, budget, its collection and when it last changed. The <b>⋯</b> menu at the end of the row holds the actions:</p>
+    <div class="chips"><span class="chip">View Requirement</span><span class="chip">Remove Requirement</span><span class="chip">View collection</span><span class="chip">Update collection</span><span class="chip">Remove collection</span></div>
+    <p>Statuses are <b>Active</b>, <b>Draft</b>, <b>Executed</b> and <b>Archived</b>.</p>
+  </div>
+  <div class="stage" data-scr="reqMenu" data-w="1240" data-h="700"></div>
+</div></section>
+
+<section class="band sec" id="create"><div class="wrap split">
+  <div class="txt">
+    <h2>Create a requirement</h2>
+    <ol class="steps">
+      <li>On the Requirements page, choose <b>New Requirement</b>.</li>
+      <li>Fill in the deal details: <b>Company</b> and <b>Status</b>.</li>
+      <li>Describe the space: <b>Requirement Name</b>, <b>Location</b>, <b>Workspace Type</b>, <b>Capacity / Headcount</b> and, if known, size, program and amenity needs, and configuration.</li>
+      <li>Add the commercial terms: <b>Start Date</b>, <b>Term Length</b>, <b>Budget ($/mo)</b>, and optionally the expected close date.</li>
+      <li>Choose <b>Create Requirement</b>.</li>
+    </ol>
+    <p>Fields marked with an asterisk are required: Company, Status, Requirement Name, Location, Capacity / Headcount, Start Date, Term Length and Budget.</p>
+    <div class="tip">Location, headcount and workspace type are what the collection agent searches on, so set them carefully.</div>
+    <div class="chips"><span class="chip">Office Suite</span><span class="chip">Private Office</span><span class="chip">Team Office</span><span class="chip">Coworking</span><span class="chip">Meeting Space</span></div>
+  </div>
+  <div class="stage" data-scr="newReq" data-w="760" data-h="760"></div>
+</div></section>
+
+<section class="band sec" id="details"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Requirement details</h2>
+    <p>Choose <b>View Requirement</b> from a row's menu to open the requirement. Five tabs hold everything about it:</p>
+    <dl class="defs">
+      <dt>Overview</dt><dd>The authoritative summary: deal details, business requirements and commercial terms. Edit any field and choose <b>Save Changes</b>. Notes sit underneath; choose <b>Add Note</b> to add one.</dd>
+      <dt>Workflow</dt><dd>Stage progress and the tasks for each stage.</dd>
+      <dt>Team</dt><dd>The people and agents working the requirement.</dd>
+      <dt>Documents</dt><dd>Files for the deal: briefs, floor plans, proposals.</dd>
+      <dt>Timeline</dt><dd>A running record of everything that happened.</dd>
+    </dl>
+    <p>The badge in the title bar shows the requirement's status. The Overview also shows the <b>Current Stage</b>: Intake, Evaluation, Proposal, Negotiation, Contracting or Execution. You can't pick a stage here. The requirement moves to the next stage when every task in its current stage is complete (see <a href="#workflow">Workflow</a>).</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Requirement tabs" id="detTabs"></div>
+    <div class="stage" id="detStage" data-w="820" data-h="700"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="collections"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Collections</h2>
+    <p>A collection is a LiquidSpace list of candidate spaces for a requirement. The <b>Market Sourcing Agent</b> builds it for you: it searches the LiquidSpace marketplace for spaces that match the requirement's location, headcount and workspace type, and gives you a full first-pass set of options to review. It isn't a curated shortlist; you and your team decide what makes the cut.</p>
+    <h3>Build a collection with the agent</h3>
+    <ol class="steps">
+      <li>In the Collection column, choose <b>Create</b> on a requirement without a collection.</li>
+      <li>Keep or edit the suggested <b>Collection name</b>.</li>
+      <li>Choose <b>Create Collection</b>. When it's done you'll see <b>Collection Populated</b>; choose <b>View Collection</b> to open it in LiquidSpace, or <b>Close</b>.</li>
+    </ol>
+    <h3>Link a collection you already have</h3>
+    <ol class="steps">
+      <li>In New Collection, choose <b>Link an Existing Collection</b>.</li>
+      <li>Paste the collection's LiquidSpace link and choose <b>Link Collection</b>. Its contents aren't changed.</li>
+    </ol>
+    <h3>See a collection at a glance</h3>
+    <p>Hover over the space count in the Collection column. The card shows how many spaces are in the location, within budget and right for the headcount, plus how many are saved and shortlisted. <b>View Collection</b> opens it in LiquidSpace.</p>
+    <h3>Refresh or remove</h3>
+    <p><b>Update collection</b> asks you to confirm, then searches again with the requirement as it stands now. <b>Remove collection</b> takes the collection off the requirement.</p>
+  </div>
+  <div>
+    <div class="tabsel" role="group" aria-label="Collection screens" id="colTabs"></div>
+    <div class="stage" id="colStage" data-w="1240" data-h="700"></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="workflow"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Workflow: stages and tasks</h2>
+    <p>Every requirement moves through stages, and each stage comes with a standard set of tasks. The Workflow tab shows where the requirement is and what's left.</p>
+    <div class="tip"><b>How a requirement moves forward:</b> complete every task in the current stage and the requirement moves to the next stage automatically. You can't choose a stage and jump to it, or skip ahead, while tasks in the current stage are still open.</div>
+    <dl class="defs" id="stageList"></dl>
+    <h3>Work the tasks</h3>
+    <ol class="steps">
+      <li>Tick a task's box to mark it complete. The stage's <b>Work Completed</b> bar fills as tasks are done.</li>
+      <li>When the last task in the current stage is complete, the requirement moves on to the next stage.</li>
+      <li>Choose <b>+ Add Task</b> on a stage to add your own: name, due date, who it's assigned to, what it depends on, and a description.</li>
+      <li>Use the bin icon to remove a task you don't need.</li>
+    </ol>
+    <p>Task statuses are <b>Not Started</b>, <b>In Progress</b> and <b>Completed</b>. Changes are recorded on the Timeline.</p>
+  </div>
+  <div class="stage" data-scr="workflow" data-w="820" data-h="760"></div>
+</div></section>
+
+<section class="band sec" id="tasks"><div class="wrap split wide">
+  <div class="txt">
+    <h2>Tasks across all requirements</h2>
+    <p>Choose <b>Tasks</b> in the left menu to see every task from every requirement in one table: requirement, stage, task name, due date, who it's assigned to and status.</p>
+    <ol class="steps">
+      <li>Filter with <b>All Requirements</b>, <b>All Stages</b>, <b>All Assignees</b> and <b>All Statuses</b>.</li>
+      <li>Choose <b>Assign</b> on a task to open <b>Edit Task</b>: rename it, set its status and due date, assign it to a team member or an agent, set what it depends on, and add a description. Choose <b>Save Changes</b>.</li>
+      <li>Use the row's <b>⋯</b> menu to <b>View Details</b> or <b>Remove</b> a task.</li>
+    </ol>
+    <div class="tip">The Tasks page is the quickest way to run a weekly review: filter to <b>Not Started</b> and work down the list.</div>
+  </div>
+  <div class="stage" data-scr="tasks" data-w="1240" data-h="700"></div>
+</div></section>
+
+<section class="band sec" id="team"><div class="wrap split flip">
+  <div class="txt">
+    <h2>Team, documents and timeline</h2>
+    <h3>Team</h3>
+    <p>Everyone working the requirement, including agents. Filter by role or type, and choose <b>+ Add Member</b> to add a person: name, email, role, type (Internal or External), organization and phone.</p>
+    <div class="chips"><span class="chip">Service Provider</span><span class="chip">Client Contact</span><span class="chip">Legal Counsel</span><span class="chip">Deal Coordinator</span><span class="chip">Requirements Lead</span><span class="chip">Market Lead</span><span class="chip">Other</span></div>
+    <h3>Documents</h3>
+    <p>Drag files onto <b>Upload Document</b>, or choose <b>Choose Files</b>.</p>
+    <h3>Timeline</h3>
+    <p>An automatic record of who did what and when: requirement created or modified, team members added, collections created, tasks added, updated or removed, and stage changes.</p>
+  </div>
+  <div class="stage" data-scr="timeline" data-w="820" data-h="620"></div>
+</div></section>
+
+<section class="band sec" id="watch"><div class="wrap">
+  <h2>Watch it work</h2>
+  <p>Short animated walkthroughs of the most common jobs. Press play, or step through at your own pace. Prefer a video? <a href="https://claude.ai/artifact/VPUPfTCnZBKKhfWsHL1efL">Watch all six walkthroughs as one video</a>, which you can also download as an MP4.</p>
+  <div class="tabsel" role="group" aria-label="Walkthroughs" id="demoTabs"></div>
+  <div class="player">
+    <div class="stage" id="demoStage" data-w="1240" data-h="760" style="border-radius:0;box-shadow:none"></div>
+    <div class="prog"><i id="demoProg"></i></div>
+    <div class="pbar">
+      <button class="pbtn main" id="demoPlay" type="button">Play</button>
+      <button class="pbtn" id="demoPrev" type="button" aria-label="Previous step">‹</button>
+      <button class="pbtn" id="demoNext" type="button" aria-label="Next step">›</button>
+      <span class="cap" id="demoCap" aria-live="polite"></span>
+      <span class="dots" id="demoDots"></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec faq" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>My new collection has 0 spaces. What happened?</summary><p>The agent found no listings that match the requirement's location, headcount and workspace type. Check that the location is a real city and the headcount is right, then choose Update collection from the row menu, or link a collection you've built yourself.</p></details>
+  <details><summary>I see "Collection Creation Conflict".</summary><p>A collection with that name already exists. Close the message and give the new collection a different name before choosing Create Collection again.</p></details>
+  <details><summary>Does Update collection lose spaces I've reviewed?</summary><p>Update collection searches again with the requirement as it is now and repopulates the collection. If you've curated a collection by hand, review it in LiquidSpace after updating.</p></details>
+  <details><summary>How do I move a requirement to the next stage?</summary><p>Complete every task in its current stage on the Workflow tab. When the last one is done, the requirement moves to the next stage. You can't select a stage and move the requirement there directly, and you can't skip a stage with tasks still open.</p></details>
+  <details><summary>Does finishing the collection complete the Create Collection task?</summary><p>Not automatically. Tick the task on the Workflow tab when your team is happy with the collection.</p></details>
+  <details><summary>Who can see a requirement?</summary><p>People in your company's workplace management area with access to Transaction Manager. Add the people working the deal on the Team tab so everyone knows who's involved.</p></details>
+  <details><summary>Can I change a requirement after creating it?</summary><p>Yes. Open it, edit any field on the Overview tab and choose Save Changes. The change is recorded on the Timeline.</p></details>
+</div></section>
+
+<section class="band sec" id="glossary"><div class="wrap">
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <div><b>Requirement</b><span>One customer need for space in one location.</span></div>
+    <div><b>Collection</b><span>A LiquidSpace list of candidate spaces for a requirement.</span></div>
+    <div><b>Market Sourcing Agent</b><span>Searches the marketplace and builds the collection.</span></div>
+    <div><b>Stage</b><span>Where the deal is: Intake through Execution.</span></div>
+    <div><b>Task</b><span>A unit of work in a stage, done by a person or an agent.</span></div>
+    <div><b>Status</b><span>Active, Draft, Executed or Archived.</span></div>
+    <div><b>Saved</b><span>Spaces in the collection.</span></div>
+    <div><b>Shortlisted</b><span>Spaces your team has picked for a closer look.</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Transaction Manager User Guide · Reflects the product as of December 2026. Screens show sample data.</div></footer>
+
+<script>
+{
+/* ───── data (sample) ───── */
+const REQS=[
+  {n:'Austin',co:'Northwind Analytics',st:'Active',sg:'Evaluation',b:'$14,000',col:'8 spaces',u:'12/02/2026'},
+  {n:'Denver',co:'Northwind Analytics',st:'Active',sg:'Intake',b:'$9,500',col:'',u:'12/05/2026'},
+  {n:'Chicago',co:'Northwind Analytics',st:'Draft',sg:'Intake',b:'$22,000',col:'',u:'12/06/2026'},
+  {n:'Lisbon',co:'Northwind Analytics',st:'Active',sg:'Proposal',b:'$6,200',col:'12 spaces',u:'11/18/2026'}];
+const STAGES=[['Intake',['Requirement intake'],'Capture business and commercial requirements.'],['Evaluation',['Create Collection','Assess Collection','Shortlist','Tour'],'Build the collection, evaluate it and tour the best options.'],['Proposal',['Review proposal(s)','Negotiate','Site selection'],'Compare proposals and choose the space.'],['Contracting',['Legal review'],'Route the agreement and resolve legal points.'],['Execution',['Contract execution','Onboarding','License Administration'],'Sign, onboard and hand off to license administration.']];
+const STC={Active:'#2e9d4a',Draft:'#e0a91c',Intake:'#0b4f7f',Evaluation:'#e8a91c',Proposal:'#9b4dca',Contracting:'#5b5bd6',Execution:'#14a6b8'};
+const pill=t=>`<span class="pill" style="background:${STC[t]||'#6b7280'}">${t}</span>`;
+
+/* ───── screen builders ───── */
+const KCOL=['#2e9d4a','#14b8c4','#6d5bd0','#0b4f7f'];
+const shell=(page,inner,extra='')=>`<div class="ui" style="width:1240px;height:100%;position:relative">
+ <div class="top"><div class="logo"><i></i>Northwind <span class="pw">powered by LiquidSpace</span></div><div class="icons">⌕ ⚙ <span class="usr"></span></div></div>
+ <div class="body"><div class="side">
+  <div class="grp">WORKPLACE STRATEGIST</div><div class="grp sel">WORKPLACE OPERATIONS</div>
+  <div class="grp">WORKPLACE MANAGER</div><div class="grp">LICENSE ADMINISTRATOR</div><div class="grp sel">TRANSACTION MANAGER</div>
+  <div class="nav ${page==='req'?'on':''}" data-t="navReq">Requirements</div><div class="nav ${page==='tasks'?'on':''}" data-t="navTasks">Tasks</div>
+ </div><div class="main">${inner}</div></div>${extra}</div>`;
+const kpis=(o={})=>`<div class="kpis" data-t="kpis">${[['REQUIREMENT COSTS',o.cost||'$29,700','Total estimated value of active requirements'],['ACTIVE REQUIREMENTS',o.act||'3','Number of requirements currently moving through workflow'],['COLLECTIONS CREATED',o.cols||'2','Total collections generated for requirements'],['AGENT TASKS COMPLETED',o.ag||'2','Total tasks executed by agents']].map((k,i)=>`<div class="kpi"><span class="ic" style="background:${KCOL[i]}"></span><small>${k[0]}</small><b>${k[1]}</b><em>${k[2]}</em></div>`).join('')}</div>`;
+const reqTable=(rows,o={})=>`<div class="card"><div class="bar"><div data-t="filters"><span class="dd">All Statuses ⇕</span><span class="dd">All Stages ⇕</span><span class="dd">All Cities ⇕</span></div><span class="btn" data-t="newReq">New Requirement</span></div>
+ <table><thead><tr><th>REQUIREMENT ↑</th><th>COMPANY</th><th>STATUS</th><th>STAGE</th><th>BUDGET</th><th data-t="colHead">COLLECTION</th><th>LAST UPDATED</th><th></th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td><b style="font-weight:600">${r.n}</b></td><td>${r.co}</td><td>${pill(r.st)}</td><td>${pill(r.sg)}</td><td>${r.b}</td><td>${r.col?`<span class="col" data-t="pill${i}">🗀 ${r.col}</span>`:`<span class="mk" data-t="create${i}">⊞ Create</span>`}</td><td>${r.u}</td><td><span class="dots3" data-t="menu${i}">•••</span></td></tr>`).join('')}
+ </tbody></table><div class="pager"><span>Show <span class="dd">10 ⇕</span> entries 1 – ${rows.length} of ${rows.length}</span><span><span class="btn ghost">Previous</span> <span class="btn">1</span> <span class="btn ghost">Next</span></span></div></div>`;
+const reqPage=(o={})=>shell('req',`<div class="head"><h4>Requirements</h4><p>Manage your workspace requirements and track opportunities.</p></div>${kpis(o.k)}${reqTable(o.rows||REQS)}${o.over||''}`);
+const hoverCard=(x,y,o={})=>`<div class="hov" style="left:${x}px;top:${y}px"><div style="padding:12px"><b style="font-size:14px">${o.name||'Austin Collection'}</b><div style="color:#6b7280;font-size:11.5px">${o.tot||'8'} spaces total</div></div>
+ <div style="border-top:1px solid #e5e7eb;padding:8px 12px">${[['In '+(o.city||'Austin, TX'),o.a||6],['Within '+(o.bud||'$14,000/mo'),o.b||3],['For '+(o.ppl||'18-31 people'),o.c||4]].map(r=>`<div style="display:flex;justify-content:space-between;padding:3px 0"><span style="color:#9ca3af">${r[0]}</span><b>${r[1]} spaces</b></div>`).join('')}</div>
+ <div style="border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr 1fr"><div style="padding:8px 12px;border-right:1px solid #e5e7eb"><b style="font-size:19px">${o.tot||8}</b><div style="color:#6b7280;font-size:11px">Saved</div></div><div style="padding:8px 12px"><b style="font-size:19px">${o.sl||2}</b><div style="color:#6b7280;font-size:11px">Shortlisted</div></div></div>
+ <div style="border-top:1px solid #e5e7eb;padding:10px 12px"><div style="font-size:11px;color:#6b7280;margin-bottom:6px">Updated ${o.up||'Dec 2, 2026'}</div><div class="btn" style="display:block;text-align:center" data-t="viewCol">View Collection →</div></div></div>`;
+const rowMenu=(x,y,hi)=>`<div class="menu" style="left:${x}px;top:${y}px">${['View Requirement','Remove Requirement','','View collection','Update collection','Remove collection'].map(t=>t?`<div class="${t===hi?'on':''}" data-t="m-${t.replace(/ /g,'')}">${t}</div>`:'<hr>').join('')}</div>`;
+const modal=(x,y,w,inner)=>`<div class="veil"></div><div class="modal" style="left:${x}px;top:${y}px;width:${w}px">${inner}</div>`;
+const field=(l,v,o={})=>`<div><div class="lbl">${l}</div><div class="inp ${v?'':'ph'} ${o.f?'focus':''}" data-t="${o.t||''}" style="${o.h?`min-height:${o.h}px`:''}">${v||o.ph||''}</div></div>`;
+const newReqModal=(v={})=>`<div class="mh">Create New Requirement <span>×</span></div><div class="mb" style="max-height:560px;overflow:hidden">
+ <div class="st">DEAL DETAILS</div><div class="g2">${field('Company *',v.co,{t:'fCo',f:v.f==='co'})}${field('Status *','Active')}</div>
+ <div class="st">BUSINESS REQUIREMENTS</div>${field('Requirement Name *',v.n,{t:'fName',f:v.f==='n'})}${field('Location *',v.l,{t:'fLoc',f:v.f==='l'})}
+ <div class="lbl">Workspace Type</div><div class="wt" data-t="fType">${['Office Suite','Private Office','Team Office','Coworking','Meeting Space'].map(t=>`<span class="${t===v.wt?'on':''}">${t}</span>`).join('')}</div>
+ <div class="g2">${field('Capacity / Headcount *',v.c,{t:'fCap',f:v.f==='c'})}${field('Size (sq ft)','')}</div>
+ <div class="st">COMMERCIAL TERMS</div><div class="g3">${field('Start Date *',v.sd,{ph:'mm/dd/yyyy',t:'fStart',f:v.f==='sd'})}${field('Term Length (mos) *',v.tl,{t:'fTerm',f:v.f==='tl'})}${field('Budget ($/mo) *',v.bu,{t:'fBud',f:v.f==='bu'})}</div></div>
+ <div class="mf"><span class="btn ghost">Cancel</span><span class="btn" data-t="createReq">Create Requirement</span></div>`;
+const newColModal=(o={})=>`<div class="mh white" style="padding-bottom:4px">New Collection <span>×</span></div><div style="padding:0 20px;color:#6b7280;font-size:12.5px">For ${o.for||'Denver · Northwind Analytics'}</div><div class="mb">
+ ${field('Collection name',o.name||'Denver Collection',{t:'colName',f:o.f})}
+ <div style="background:#f5f9fd;border:1px solid #dce8f5;border-radius:10px;padding:12px;margin-top:14px;font-size:12.5px;color:#1e3a5f;display:grid;grid-template-columns:22px 1fr;gap:8px"><span style="color:#005b94">⚡</span><span><b>The Create Collection Agent</b> searches LiquidSpace for spaces that match this requirement's location, headcount and workspace type, and builds the collection for you. You can add or remove spaces at any time.</span></div></div>
+ <div class="mf" style="justify-content:space-between"><span style="color:#005b94;font-weight:600;font-size:12.5px" data-t="linkExisting">Link an Existing Collection</span><span><span class="btn ghost">Cancel</span> <span class="btn" data-t="createCol">${o.busy?'Creating…':'Create Collection'}</span></span></div>`;
+const linkModal=(v)=>`<div class="mh white" style="padding-bottom:4px">Link a Collection <span>×</span></div><div style="padding:0 20px;color:#6b7280;font-size:12.5px">For Chicago · Northwind Analytics</div><div class="mb"><div style="color:#6b7280;font-size:12.5px">Paste the link to a Collection in LiquidSpace. Its contents aren't changed.</div>${field('Collection URL',v,{ph:'https://liquidspace.com/collections/…',t:'colUrl',f:true})}</div>
+ <div class="mf" style="justify-content:space-between"><span style="color:#005b94;font-weight:600;font-size:12.5px">‹ Back</span><span><span class="btn ghost">Cancel</span> <span class="btn" data-t="linkCol">Link Collection</span></span></div>`;
+const msgModal=(t,b,btns)=>`<div class="mh white">${t}</div><div class="mb" style="padding-top:0;font-size:13px">${b}</div><div class="mf">${btns}</div>`;
+const detTabs=on=>`<div class="mh" style="font-size:20px">Requirement Details <span><span class="pill" style="background:#2e9d4a">Active</span> ×</span></div><div class="tabs">${['Overview','Workflow','Team','Documents','Timeline'].map(t=>`<span class="${t===on?'on':''}" data-t="tab${t}">${t}</span>`).join('')}</div>`;
+const overviewBody=`<div class="mb"><b style="font-size:16px">Requirement Details</b><div style="color:#6b7280;font-size:12.5px">Authoritative summary of client requirements and deal parameters</div>
+ <div class="st">DEAL DETAILS</div><div class="g3">${field('Company','Northwind Analytics')}${field('Deal ID','')}${field('Status','Active ⇕')}</div><div class="g3">${field('Current Stage','Evaluation')}${field('Created Date','11/20/2026')}<div></div></div>
+ <div class="st">BUSINESS REQUIREMENTS</div>${field('Requirement Name','Austin')}<div class="g3">${field('Location','Austin')}${field('Capacity / Headcount','22')}${field('Size (sq ft)','3,300')}</div>
+ <div class="lbl">Workspace Type</div><div class="wt">${['Office Suite','Private Office','Team Office','Coworking','Meeting Space'].map(t=>`<span class="${t==='Team Office'?'on':''}">${t}</span>`).join('')}</div>
+ <div class="st">COMMERCIAL TERMS</div><div class="g3">${field('Start Date','02/01/2027')}${field('Term Length (mos)','24')}${field('Budget','$ 14,000')}</div></div>`;
+const progress=(cur)=>{const names=STAGES.map(s=>s[0]);const ci=names.indexOf(cur);return `<div class="sp"><span class="done-line" style="width:${ci/(names.length-1)*100}%;max-width:calc(100% - 36px)"></span>${STAGES.map((s,i)=>`<div class="node ${i<ci?'d':i===ci?'c':''}"><i></i>${s[0]}<span>${s[1].length}</span></div>`).join('')}</div>`};
+const workflowBody=(o={})=>{const done=o.done||{};return `<div class="mb"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Workflow Details</b><span style="font-size:12px;color:#6b7280">${pill('Active')} • Last updated Dec 2, 2026</span></div><div style="color:#6b7280;font-size:12.5px">Tasks are the unit of work. Tasks can be completed by people or by agents.</div>
+ <div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:#6b7280">REQUIREMENT STAGE PROGRESS</div>${progress('Evaluation')}</div>
+ ${STAGES.slice(0,2).map(([sg,ts])=>{const n=ts.filter(t=>sg==='Intake'||done[t]).length;return `<div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Stage Tasks: ${sg} <span style="color:#6b7280;font-weight:400">(${ts.length})</span> ${n===ts.length?pill('Complete').replace('#6b7280','#2e9d4a'):''}</b><span class="btn" style="padding:6px 10px;font-size:12px" data-t="add${sg}">+ Add Task</span></div>
+ ${ts.map(t=>{const d=sg==='Intake'||done[t];return `<div class="task"><span class="cb ${d?'on':''}" data-t="cb-${t.replace(/\W/g,'')}"></span><div><b style="font-weight:600">${t}</b><div style="font-size:11.5px;color:#6b7280">${{'Requirement intake':'Define business and commercial requirements','Create Collection':'Build Compliant Collection and Confirm Availability','Assess Collection':'Evaluate Collection Against Requirement Criteria','Shortlist':'Evaluate Alternatives and Recommend Shortlist','Tour':'Coordinate and Document Tour Evaluations'}[t]||''}</div></div><span class="pill" style="background:${d?'#2e9d4a':'#ea6a1c'}">${d?'Completed':'Not Started'}</span></div>`}).join('')}
+ <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;margin-top:4px"><span>Work Completed</span><b style="color:#0f2a3d">${n} of ${ts.length} task${ts.length>1?'s':''}</b></div><div style="height:6px;background:#e5e7eb;border-radius:9px;margin-top:4px"><div style="height:6px;border-radius:9px;background:#2e9d4a;width:${n/ts.length*100}%"></div></div></div>`}).join('')}</div>`};
+const teamBody=`<div class="mb"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><span><span class="dd">All Roles ⇕</span><span class="dd">All Types ⇕</span></span><span class="btn" style="padding:6px 10px;font-size:12px">+ Add Member</span></div>
+ ${[['PR','Priya Raman','Client Contact','External','#6b7280','priya.raman@northwind.example'],['AM','Alex Morgan','Requirements Lead','Internal','#0b4f7f','alex.morgan@liquidspace.example']].map(m=>`<div class="mem"><span class="av">${m[0]}</span><div><b>${m[1]}</b><span class="tag" style="background:${m[4]}">${m[3]}</span><div style="font-size:12px;color:#005b94">${m[2]}</div><div style="font-size:12px;color:#6b7280">✉ ${m[5]}</div></div></div>`).join('')}
+ <div class="mem"><span class="av ag">⚙</span><div><b>Market Sourcing Agent</b><span class="tag" style="background:#2e9d4a">Agent</span><div style="font-size:12px;color:#005b94">Build collection</div><div style="font-size:12px;color:#6b7280">Searches the LiquidSpace marketplace and builds a comprehensive first-pass candidate set, not a curated shortlist.</div></div></div></div>`;
+const docsBody=`<div class="mb"><div class="drop"><div style="font-size:26px">⇪</div><b>Upload Document</b><div style="font-size:12px;color:#6b7280;margin:4px 0 10px">Drag and drop files here or click to browse</div><span class="btn ghost">Choose Files</span></div></div>`;
+const EVENTS=[['Requirement Created','Austin requirement created for Northwind Analytics','Nov 20, 2026','#1d4ed8'],['Team Member Added','Alex Morgan added to the requirement team.','Nov 20, 2026','#2563eb'],['Collection Created','Austin Collection collection created for Austin requirement.','Nov 21, 2026','#0f7b4f'],['Task Updated',"'Requirement intake' updated in Intake: Status was changed from Not Started to Completed",'Nov 24, 2026','#2563eb'],['Workflow State Changed','Requirement moved from state Intake to Evaluation','Nov 24, 2026','#6d5bd0'],['Requirement Modified','Requirement modified: Budget was changed from 12000 to 14000','Dec 2, 2026','#e0a91c']];
+const timelineBody=`<div class="mb">${EVENTS.map(e=>`<div class="ev"><span class="evi" style="background:${e[3]}"></span><div><b>${e[0]}</b><div style="font-size:12px;color:#6b7280">${e[1]}</div></div><div style="text-align:right;font-size:11.5px;color:#6b7280">${e[2]}<br>alex.morgan@liquidspace.example</div></div>`).join('')}</div>`;
+const detail=(tab,body)=>`<div class="ui" style="width:820px;height:100%;background:#fff">${detTabs(tab)}${body}</div>`;
+const TASKROWS=[['Austin','Intake','Requirement intake','Nov 24','Alex Morgan','Completed'],['Austin','Evaluation','Create Collection','Nov 28','Market Sourcing Agent','Completed'],['Austin','Evaluation','Assess Collection','Dec 9','','Not Started'],['Austin','Evaluation','Shortlist','Dec 12','Alex Morgan','In Progress'],['Austin','Evaluation','Tour','Dec 16','','Not Started'],['Lisbon','Proposal','Review proposal(s)','Dec 10','Alex Morgan','In Progress'],['Lisbon','Proposal','Negotiate','Dec 18','','Not Started'],['Denver','Intake','Requirement intake','Dec 8','','Not Started']];
+const SC={Completed:'#2e9d4a','In Progress':'#1d4ed8','Not Started':'#ea6a1c'};
+const tasksPage=(over='',assign={})=>shell('tasks',`<div class="head" style="padding-bottom:70px"><h4>Requirement Tasks</h4><p>Review and manage tasks across all your requirements.</p></div><div class="card" style="margin-top:-50px;position:relative"><div class="bar"><div><span class="dd">All Requirements ⇕</span><span class="dd">All Stages ⇕</span><span class="dd">All Assignees ⇕</span><span class="dd">All Statuses ⇕</span></div></div>
+ <table><thead><tr><th>REQUIREMENT ↑</th><th>STAGE</th><th>NAME</th><th>DUE DATE</th><th>ASSIGNED TO</th><th>STATUS</th><th></th></tr></thead><tbody>${TASKROWS.map((r,i)=>{const who=assign[i]||r[4];return `<tr><td>${r[0]}</td><td>${pill(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td><td>${who?`<b style="font-weight:600">${who}</b>`:`<span class="mk" data-t="assign${i}">👤 Assign</span>`}</td><td><span class="pill" style="background:${SC[assign[i]?'In Progress':r[5]]}">${assign[i]?'In Progress':r[5]}</span></td><td><span class="dots3">•••</span></td></tr>`}).join('')}</tbody></table></div>${over}`);
+const editTask=(o={})=>`<div class="mh white" style="display:block;padding-bottom:6px">Edit Task from Evaluation<div style="font-size:12px;font-weight:400;color:#6b7280;margin-top:2px">Assign work to team members or delegate to an agent for automated execution</div></div><div class="mb" style="padding-top:4px">${field('Task Name','Assess Collection')}${field('Task Status',(o.status||'Not Started')+' ⇕',{t:'tStatus'})}${field('Due Date','12/09/2026')}${field('Assigned To',(o.who||'Unassigned')+' ⇕',{t:'tWho',f:o.f})}${field('Depends On Task','Create Collection')}${field('Description','Evaluate Collection Against Requirement Criteria',{h:52})}</div><div class="mf"><span class="btn ghost">Cancel</span><span class="btn" data-t="tSave">Save Changes</span></div>`;
+
+/* ───── static screens ───── */
+const SCR={
+  nav:()=>`<div class="ui" style="width:520px;height:100%;display:grid;grid-template-columns:230px 1fr"><div class="side" style="min-height:0"><div class="grp">WORKPLACE STRATEGIST</div><div class="grp sel">WORKPLACE OPERATIONS ˄</div><div class="grp">WORKPLACE MANAGER ˅</div><div class="grp">LICENSE ADMINISTRATOR ˅</div><div class="grp sel">TRANSACTION MANAGER ˄</div><div class="nav on">▤ Requirements</div><div class="nav">☑ Tasks</div></div><div style="background:#005b94;color:#fff;padding:26px 20px"><b style="font-size:24px">Requirements</b><p style="font-size:13px;color:#e2eef8">Manage your workspace requirements and track opportunities.</p></div></div>`,
+  reqMenu:()=>reqPage({over:rowMenu(1040,360,'View Requirement')}),
+  newReq:()=>`<div class="ui" style="width:760px;height:100%;background:#fff">${newReqModal({co:'Northwind Analytics',n:'Austin',l:'Austin',wt:'Team Office',c:'22',sd:'02/01/2027',tl:'24',bu:'14000'})}</div>`,
+  workflow:()=>detail('Workflow',workflowBody({done:{'Create Collection':1}})),
+  tasks:()=>tasksPage(),
+  timeline:()=>detail('Timeline',timelineBody)
+};
+const DET={Overview:overviewBody,Workflow:workflowBody({done:{'Create Collection':1}}),Team:teamBody,Documents:docsBody,Timeline:timelineBody};
+const COLS={
+  'New Collection':()=>reqPage({over:modal(400,170,470,newColModal())}),
+  'Collection Populated':()=>reqPage({rows:REQS.map((r,i)=>i===1?{...r,col:'7 spaces'}:r),k:{cols:'3'},over:modal(440,230,380,msgModal('Collection Populated','The collection for the requirement "Denver" has been populated successfully. You can view the collection by clicking the button below.','<span class="btn ghost">Close</span><span class="btn">View Collection</span>'))}),
+  'Hover card':()=>reqPage({over:hoverCard(880,300)}),
+  'Link existing':()=>reqPage({over:modal(400,200,470,linkModal('https://liquidspace.com/collections/9c41e2…'))}),
+  'Update collection':()=>reqPage({over:modal(440,250,380,msgModal('Update collection','Are you sure you want to repopulate collection from Austin?','<span class="btn ghost">Cancel</span><span class="btn">Update</span>'))})
+};
+
+/* ───── stage scaling ───── */
+const fit=(st)=>{const W=+st.dataset.w,H=+st.dataset.h,s=st.clientWidth/W;st.style.height=(H*s)+'px';const c=st.querySelector('.scr');if(c){c.style.width=W+'px';c.style.height=H+'px';c.style.transform=`scale(${s})`}st._s=s};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const mount=(st,html)=>{let c=st.querySelector('.scr');if(!c){c=document.createElement('div');c.className='scr';st.prepend(c)}c.innerHTML=html;fit(st)};
+document.querySelectorAll('.stage[data-scr]').forEach(st=>{mount(st,SCR[st.dataset.scr]());ro.observe(st)});
+const posOf=(st,t)=>{const el=st.querySelector(`[data-t="${t}"]`);if(!el)return null;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect();return {x:(r.left-sr.left+r.width/2)/st._s,y:(r.top-sr.top+r.height/2)/st._s}};
+
+/* ───── hero tour ───── */
+const hero=document.getElementById('heroStage');
+mount(hero,reqPage({over:hoverCard(880,300)}));ro.observe(hero);
+const TOUR=[['navReq','Transaction Manager menu','Requirements lists every requirement; Tasks shows the work across all of them.'],['kpis','Summary cards','Costs, active requirements, collections created and agent tasks completed, at a glance.'],['filters','Filters','Narrow the list by status, stage or city. Click a column heading to sort.'],['newReq','New Requirement','Start a new requirement for a customer need.'],['pill0','Collection','The space count opens a summary card on hover. Requirements without one show Create.'],['viewCol','View Collection','Opens the collection in LiquidSpace to review the spaces.'],['menu0','Row actions','View or remove the requirement, and view, update or remove its collection.']];
+const tt=document.getElementById('tourTxt');
+const placeHots=()=>{hero.querySelectorAll('.hot').forEach(h=>h.remove());TOUR.forEach((t,i)=>{const p=posOf(hero,t[0]);if(!p)return;const b=document.createElement('button');b.type='button';b.className='hot';b.textContent=i+1;b.setAttribute('aria-label',`${i+1}: ${t[1]}`);b.setAttribute('aria-pressed','false');b.style.left=(p.x*hero._s)+'px';b.style.top=(p.y*hero._s)+'px';b.addEventListener('click',()=>{hero.querySelectorAll('.hot').forEach(h=>h.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');tt.innerHTML=`<span class="n">${i+1}</span><b></b><span></span>`;tt.querySelector('b').textContent=t[1];tt.querySelectorAll('span')[1].textContent=t[2]});hero.appendChild(b)})};
+const heroRO=new ResizeObserver(()=>{fit(hero);placeHots()});heroRO.observe(hero);
+
+/* ───── tab galleries ───── */
+const gallery=(btnBox,stage,map,start)=>{const box=document.getElementById(btnBox),st=document.getElementById(stage);box.innerHTML=Object.keys(map).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');const show=k=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));mount(st,typeof map[k]==='function'?map[k]():detail(k,map[k]))};box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.textContent)});show(start);ro.observe(st)};
+gallery('detTabs','detStage',DET,'Overview');
+gallery('colTabs','colStage',COLS,'New Collection');
+document.getElementById('stageList').innerHTML=STAGES.map(s=>`<dt>${s[0]}</dt><dd>${s[2]} Tasks: ${s[1].join(', ')}.</dd>`).join('');
+
+/* ───── walkthrough player ───── */
+const R2=REQS.map((r,i)=>i===1?{...r,col:'7 spaces',u:'12/07/2026'}:r);
+const DEMOS={
+ 'Create a requirement':[
+  {s:()=>reqPage(),at:'newReq',c:'Choose New Requirement on the Requirements page.'},
+  {s:()=>reqPage({over:modal(240,40,760,newReqModal({f:'co'}))}),at:'fCo',c:'Enter the company.',type:['fCo','Northwind Analytics']},
+  {s:()=>reqPage({over:modal(240,40,760,newReqModal({co:'Northwind Analytics',f:'n'}))}),at:'fName',c:'Name the requirement, usually after the city.',type:['fName','Denver']},
+  {s:()=>reqPage({over:modal(240,40,760,newReqModal({co:'Northwind Analytics',n:'Denver',f:'l'}))}),at:'fLoc',c:'Set the location the agent will search.',type:['fLoc','Denver']},
+  {s:()=>reqPage({over:modal(240,40,760,newReqModal({co:'Northwind Analytics',n:'Denver',l:'Denver',wt:'Private Office',f:'c'}))}),at:'fCap',c:'Pick the workspace type and headcount.',type:['fCap','12']},
+  {s:()=>reqPage({over:modal(240,40,760,newReqModal({co:'Northwind Analytics',n:'Denver',l:'Denver',wt:'Private Office',c:'12',sd:'03/01/2027',tl:'12',bu:'9500'}))}),at:'createReq',c:'Add start date, term and budget, then choose Create Requirement.'},
+  {s:()=>reqPage(),at:'pill0',c:'The new requirement appears in the list, ready for a collection.',noClick:1}],
+ 'Build a collection':[
+  {s:()=>reqPage(),at:'create1',c:'Choose Create in the Collection column.'},
+  {s:()=>reqPage({over:modal(400,170,470,newColModal())}),at:'colName',c:'Keep or change the suggested collection name.'},
+  {s:()=>reqPage({over:modal(400,170,470,newColModal())}),at:'createCol',c:'Choose Create Collection. The Market Sourcing Agent searches the marketplace.'},
+  {s:()=>reqPage({over:modal(400,170,470,newColModal({busy:1}))}),at:'createCol',c:'The agent builds the collection.',noClick:1},
+  {s:()=>reqPage({rows:R2,k:{cols:'3'},over:modal(440,230,380,msgModal('Collection Populated','The collection for the requirement "Denver" has been populated successfully. You can view the collection by clicking the button below.','<span class="btn ghost" data-t="closeMsg">Close</span><span class="btn">View Collection</span>'))}),at:'closeMsg',c:'Collection Populated. View it in LiquidSpace, or close.'},
+  {s:()=>reqPage({rows:R2,k:{cols:'3'}}),at:'pill1',c:'The row now shows the collection and its space count.',noClick:1},
+  {s:()=>reqPage({rows:R2,k:{cols:'3'},over:hoverCard(880,330,{name:'Denver Collection',tot:7,city:'Denver, CO',bud:'$9,500/mo',ppl:'10-17 people',a:7,b:4,c:5,sl:0,up:'Dec 7, 2026'})}),at:'viewCol',c:'Hover the count for a summary; View Collection opens it.',noClick:1}],
+ 'Link an existing collection':[
+  {s:()=>reqPage(),at:'create2',c:'On a requirement without a collection, choose Create.'},
+  {s:()=>reqPage({over:modal(400,170,470,newColModal({for:'Chicago · Northwind Analytics',name:'Chicago Collection'}))}),at:'linkExisting',c:'Choose Link an Existing Collection.'},
+  {s:()=>reqPage({over:modal(400,200,470,linkModal(''))}),at:'colUrl',c:'Paste the collection\'s LiquidSpace link.',type:['colUrl','https://liquidspace.com/collections/9c41e2…']},
+  {s:()=>reqPage({over:modal(400,200,470,linkModal('https://liquidspace.com/collections/9c41e2…'))}),at:'linkCol',c:'Choose Link Collection. Its contents aren\'t changed.'},
+  {s:()=>reqPage({rows:REQS.map((r,i)=>i===2?{...r,col:'5 spaces'}:r),k:{cols:'3'}}),at:'pill2',c:'The requirement now uses your collection.',noClick:1}],
+ 'Work the workflow':[
+  {s:()=>reqPage({over:rowMenu(1040,262,'View Requirement')}),at:'m-ViewRequirement',c:'Open a requirement from its row menu.'},
+  {s:()=>`<div class="ui" style="width:1240px;height:100%;background:#dfe6ee;padding:20px 210px">${detail('Overview',overviewBody)}</div>`,at:'tabWorkflow',c:'Go to the Workflow tab.'},
+  {s:()=>`<div class="ui" style="width:1240px;height:100%;background:#dfe6ee;padding:20px 210px">${detail('Workflow',workflowBody())}</div>`,at:'cb-CreateCollection',c:'Tick a task when it\'s done.'},
+  {s:()=>`<div class="ui" style="width:1240px;height:100%;background:#dfe6ee;padding:20px 210px">${detail('Workflow',workflowBody({done:{'Create Collection':1}}))}</div>`,at:'cb-AssessCollection',c:'Work Completed fills as tasks are finished. When every task in the stage is done, the requirement moves to the next stage.',noClick:1},
+  {s:()=>`<div class="ui" style="width:1240px;height:100%;background:#dfe6ee;padding:20px 210px">${detail('Workflow',workflowBody({done:{'Create Collection':1}}))}</div>`,at:'addEvaluation',c:'Need something extra? Choose + Add Task on any stage.',noClick:1}],
+ 'Assign a task':[
+  {s:()=>tasksPage(),at:'navTasks',c:'Open Tasks to see work across every requirement.',noClick:1},
+  {s:()=>tasksPage(),at:'assign2',c:'Choose Assign on an unassigned task.'},
+  {s:()=>tasksPage(modal(440,40,400,editTask())),at:'tWho',c:'Pick a team member or an agent.'},
+  {s:()=>tasksPage(modal(440,40,400,editTask({who:'Alex Morgan',status:'In Progress',f:1}))),at:'tSave',c:'Set the status and choose Save Changes.'},
+  {s:()=>tasksPage('',{2:'Alex Morgan'}),at:'assign4',c:'The task now shows who owns it.',noClick:1}]
+};
+const dst=document.getElementById('demoStage'),cap=document.getElementById('demoCap'),prog=document.getElementById('demoProg'),dots=document.getElementById('demoDots'),playB=document.getElementById('demoPlay');
+const cur=document.createElement('div');cur.className='cursor';cur.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.8L4 20z" fill="#fff" stroke="#0f2a3d" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+dst.appendChild(cur);ro.observe(dst);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let demo='Create a requirement',i=0,playing=false,timer=null,run=0;
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,reduce?Math.min(ms,300):ms)});
+const moveTo=(t)=>{const p=posOf(dst,t);if(!p)return null;cur.style.transform=`translate(${p.x*dst._s-4}px,${p.y*dst._s-3}px)`;return p};
+const ripple=p=>{const r=document.createElement('span');r.className='ripple';r.style.left=p.x*dst._s+'px';r.style.top=p.y*dst._s+'px';dst.appendChild(r);setTimeout(()=>r.remove(),650)};
+const steps=()=>DEMOS[demo];
+const paint=()=>{const S=steps()[i];mount(dst,S.s());cap.textContent=`${i+1}/${steps().length} · ${S.c}`;prog.style.width=((i+1)/steps().length*100)+'%';dots.innerHTML=steps().map((_,k)=>`<b class="${k<=i?'on':''}"></b>`).join('');return S};
+const typeIn=async(t,txt,my)=>{const el=dst.querySelector(`[data-t="${t}"]`);if(!el)return;el.classList.remove('ph');el.classList.add('focus');for(let k=1;k<=txt.length;k++){if(my!==run)return;el.textContent=txt.slice(0,k);await sleep(45)}};
+const playStep=async(my)=>{const S=paint();await sleep(350);if(my!==run)return;const p=moveTo(S.at);await sleep(800);if(my!==run)return;if(S.type){await typeIn(S.type[0],S.type[1],my);if(my!==run)return;await sleep(300)}if(p&&!S.noClick)ripple(p);await sleep(S.noClick?1700:900)};
+const play=async()=>{const my=++run;playing=true;playB.textContent='Pause';while(playing&&my===run){await playStep(my);if(my!==run)return;if(i<steps().length-1)i++;else{playing=false;playB.textContent='Replay';return}}};
+const stop=()=>{run++;playing=false;clearTimeout(timer);playB.textContent='Play'};
+const still=()=>{const S=paint();setTimeout(()=>moveTo(S.at),30)};
+playB.addEventListener('click',()=>{if(playing){stop();return}if(playB.textContent==='Replay')i=0;play()});
+document.getElementById('demoNext').addEventListener('click',()=>{stop();i=Math.min(i+1,steps().length-1);still()});
+document.getElementById('demoPrev').addEventListener('click',()=>{stop();i=Math.max(i-1,0);still()});
+const dt=document.getElementById('demoTabs');
+dt.innerHTML=Object.keys(DEMOS).map(k=>`<button type="button" aria-pressed="${k===demo}">${k}</button>`).join('');
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();demo=b.textContent;i=0;dt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));still()});
+document.addEventListener('keydown',e=>{if(!dst.closest('.player').contains(document.activeElement))return;if(e.key==='ArrowRight')document.getElementById('demoNext').click();if(e.key==='ArrowLeft')document.getElementById('demoPrev').click()});
+still();
+}
+</script>
+</body>
+</html>
