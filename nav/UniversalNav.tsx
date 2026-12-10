@@ -27,7 +27,11 @@ export function UniversalNav() {
     if (item?.url) {
       const itemUrl = new URL(item.url);
       const isDev = window.location.hostname === 'localhost';
-      const sameHost = isDev || itemUrl.hostname === window.location.hostname;
+      // Any Transaction Manager deployment (main or a branch preview) serves the same app,
+      // so its links stay on the current host instead of jumping to main.
+      const isTm = (h: string) => h.startsWith('transaction-manager') && h.endsWith('.vercel.app');
+      const sameHost = isDev || itemUrl.hostname === window.location.hostname
+        || (isTm(itemUrl.hostname) && isTm(window.location.hostname));
       if (sameHost) {
         navigate(itemUrl.pathname);
       } else {
