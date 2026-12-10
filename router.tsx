@@ -21,6 +21,17 @@ import BrandingPage          from './pages/workplace-ops/BrandingPage';
 import TransactionsPage           from './pages/transaction-manager/TransactionsPage';
 import TransactionTasksPage       from './pages/transaction-manager/TransactionTasksPage';
 
+import MarketplaceLayout     from './marketplace/Layout';
+import MkHomePage            from './pages/marketplace/HomePage';
+import MkSearchPage          from './pages/marketplace/SearchPage';
+import MkSpacePage           from './pages/marketplace/SpacePage';
+import MkReservationsPage    from './pages/marketplace/ReservationsPage';
+import { CollectionsPage as MkCollectionsPage, CollectionPage as MkCollectionPage } from './pages/marketplace/CollectionsPage';
+import MkTeamPage            from './pages/marketplace/TeamPage';
+import MkMessagesPage        from './pages/marketplace/MessagesPage';
+import MkSettingsPage        from './pages/marketplace/SettingsPage';
+import MkHelpPage            from './pages/marketplace/HelpPage';
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -49,6 +60,25 @@ export const router = createBrowserRouter([
       // Transaction Manager
       { path: 'transactions/list',           element: <TransactionsPage />           },
       { path: 'transactions/tasks',          element: <TransactionTasksPage />       },
+
+      // Marketplace: Search & Browse on v5.2
+      {
+        path: 'marketplace',
+        element: <MarketplaceLayout />,
+        children: [
+          { index: true,                      element: <Navigate to="/marketplace/home" replace /> },
+          { path: 'home',                     element: <MkHomePage /> },
+          { path: 'search',                   element: <MkSearchPage /> },
+          { path: 'search/space/:id',         element: <MkSpacePage /> },
+          { path: 'collections',              element: <MkCollectionsPage /> },
+          { path: 'collections/:id',          element: <MkCollectionPage /> },
+          { path: 'reservations',             element: <MkReservationsPage /> },
+          { path: 'team',                     element: <MkTeamPage /> },
+          { path: 'messages',                 element: <MkMessagesPage /> },
+          { path: 'settings',                 element: <MkSettingsPage /> },
+          { path: 'help',                     element: <MkHelpPage /> },
+        ],
+      },
     ],
   },
 ]);

@@ -11,6 +11,7 @@ function LayoutInner() {
   const { isOpen, isExpanded, agentCard, dealContext, closeDrawer, toggleExpand } = useAIDrawer();
 
   const isFullscreen = location.pathname === '/workplace/liquid-ai';
+  const isMarketplace = location.pathname.startsWith('/marketplace');
 
   if (isFullscreen) {
     return (
@@ -22,13 +23,13 @@ function LayoutInner() {
   }
 
   return (
-    <div style={{
+    <div className={isMarketplace ? 'app-shell is-mk' : 'app-shell'} style={{
       display: 'flex',
       height: '100vh',
       overflow: 'hidden',
       fontFamily: 'Inter, sans-serif',
     }}>
-      <UniversalNav />
+      <div className="app-nav" style={{ display: 'contents' }}><UniversalNav /></div>
 
       <div
         style={{

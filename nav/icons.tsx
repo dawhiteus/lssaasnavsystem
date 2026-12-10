@@ -37,6 +37,9 @@ import {
   X,
   Zap,
   Store,
+  Heart,
+  MessageSquare,
+  CircleHelp,
 } from 'lucide-react';
 
 type IconComponent = React.FC<LucideProps>;
@@ -77,6 +80,9 @@ const ICON_MAP: Record<string, IconComponent> = {
   'x':                X,
   'zap':              Zap,
   'store':            Store,
+  'heart':            Heart,
+  'message-square':   MessageSquare,
+  'help':             CircleHelp,
 };
 
 interface IconProps {

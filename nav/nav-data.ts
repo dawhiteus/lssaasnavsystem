@@ -136,13 +136,20 @@ export const IA: Record<string, Product> = {
     color: '#005b94',
     tagline: 'Book space on demand',
     description: 'Search and book workspace across the LiquidSpace marketplace.',
-    defaultPage: 'search-browse',
+    defaultPage: 'mk-home',
     groups: [
       {
         id: 'marketplace-group',
         label: 'Marketplace',
         items: [
-          { id: 'search-browse', icon: 'search', label: 'Search & Browse', url: 'https://liquidspace.com/search?Address=Palo%20Alto%2C%20CA%2C%20USA&Latitude=37.4418834&Longitude=-122.1430195&IsCurrentLocationSearch=true&ReservationMethod=0&ReservationLengthMinutes=60&Zoom=15&SortOrder=0&OverrideDefaultMemberGroups=true&LastModifiedUtc=0001-01-01T00%3A00%3A00' },
+          { id: 'mk-home', icon: 'home', label: 'Home', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/home' },
+          { id: 'search-browse', icon: 'search', label: 'Search & Browse', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/search' },
+          { id: 'mk-collections', icon: 'heart', label: 'Collections', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/collections' },
+          { id: 'mk-reservations', icon: 'calendar', label: 'Reservations', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/reservations' },
+          { id: 'mk-team', icon: 'users', label: 'Team', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/team' },
+          { id: 'mk-messages', icon: 'message-square', label: 'Messages', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/messages' },
+          { id: 'mk-settings', icon: 'settings', label: 'Settings', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/settings' },
+          { id: 'mk-help', icon: 'help', label: 'Help', url: 'https://transaction-manager-git-main-david-4453s-projects.vercel.app/marketplace/help' },
         ],
       },
     ],
@@ -271,7 +278,7 @@ export function findPageByUrlPath(pathname: string): { pageId: string; productId
         if (item.url) {
           try {
             const itemPath = new URL(item.url).pathname;
-            if (itemPath === pathname) return { pageId: item.id, productId };
+            if (itemPath === pathname || (itemPath.startsWith('/marketplace/') && pathname.startsWith(itemPath + '/'))) return { pageId: item.id, productId };
           } catch {}
         }
         for (const child of item.children ?? []) {
